@@ -898,6 +898,7 @@ function renderLinks(){
 let gLoading=false;
 async function loadGoals(fresh){
   if(gLoading)return;const u=S.cfg.gurl;
+  if(u&&/macros\/echo|googleusercontent/.test(u)){GERR='日曆接口網址是一次性的結果網址，請到「系統設定 → 日曆目標」換成 /exec 結尾的網址。';render();return}
   if(!u){GERR=(S.auto||S.raw)?'':'還沒連上日曆。到「系統設定 → 日曆目標」貼上 Apps Script 網址。';render();return}
   gLoading=true;
   try{const r=await fetch(u+(u.includes('?')?'&':'?')+(fresh?'fresh=1&':'')+'t='+Date.now(),{cache:'no-store',redirect:'follow'});
@@ -1307,7 +1308,7 @@ $('sleepman').onsubmit=e=>{e.preventDefault();const k=TK(),[bh,bm]=$('sbed').val
 $('qform').onsubmit=e=>{e.preventDefault();const n=$('qname').value.trim();if(!n)return;act(()=>S.quests.unshift({id:uid(),name:n,xp:Math.max(10,+$('qxp').value||100),attr:$('qattr').value,done:null,steps:[]}));$('qname').value=''};
 $('gform').onsubmit=e=>{e.preventDefault();const n=$('gname').value.trim(),dt=$('gdate').value;if(!n||!dt)return;act(()=>S.goals.push({id:'m'+uid(),title:n,due:dt+'T'+($('gtime').value||'23:59')+':00',cat:'自訂',plan:[]}));$('gname').value='';toast('已加入倒數')};
 $('lform').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim(),u=$('lurl').value.trim();if(!okUrl(u)){toast('網址要以 https:// 或 App 的 xxx:// 開頭');return}act(()=>S.links.push({id:uid(),name:n,url:u}));$('lname').value='';$('lurl').value=''};
-$('gkeybtn').onclick=()=>{const u=$('gurl').value.trim();if(u&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){$('gkmsg').textContent='網址要是 https://script.google.com/ 開頭';return}S.cfg.gurl=u;save();$('gkmsg').textContent=u?'已儲存，正在讀日曆…':'已清除';loadGoals(true)};
+$('gkeybtn').onclick=()=>{const u=$('gurl').value.trim();if(u&&/macros\/echo|googleusercontent/.test(u)){$('gkmsg').textContent='這是 Google 跳轉後的一次性結果網址，不會重新執行。請到 Apps Script →「部署 → 管理部署作業」複製 /exec 結尾的網址，再加上 ?token=…';return}if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec\?token=/.test(u)){$('gkmsg').textContent='網址格式應該是 https://script.google.com/macros/s/…/exec?token=…';return}S.cfg.gurl=u;save();$('gkmsg').textContent=u?'已儲存，正在讀日曆…':'已清除';loadGoals(true)};
 $('evq').oninput=()=>renderEvents();
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.bal)e.target.nextElementSibling.textContent=e.target.value});
 $('holdbtn').addEventListener('pointerdown',holdStart);for(const ev of['pointerup','pointerleave','pointercancel'])$('holdbtn').addEventListener(ev,holdEnd);
