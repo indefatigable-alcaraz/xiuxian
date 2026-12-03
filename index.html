@@ -246,9 +246,14 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
     </div>
   </div>
   <div class="panel mt">
-    <h2>睡眠</h2>
+    <h2>睡眠與午睡</h2>
     <p class="note">睡前按「我要睡了」，起床再按「起床」。睡眠會算進起床那一天，同時檢查時數和入睡時間。</p>
     <div class="row"><button class="main" id="sleepbtn">我要睡了</button><span id="lastsleep" class="muted"></span></div>
+    <h3>午睡</h3>
+    <p class="note">午睡另外記錄，不影響晚上的睡眠判定。建議 10 到 30 分鐘，太久醒來容易更昏沉。</p>
+    <div class="row"><button class="main" id="napbtn">小睡一下</button><label class="row muted" style="gap:6px">鬧鐘<input type="number" id="napal" min="0" max="120" style="width:5.5em" aria-label="小睡鬧鐘分鐘">分鐘後（0 = 不設）</label></div>
+    <p class="muted" id="napinfo"></p>
+    <p class="muted">App 在前景時鬧鐘會響；鎖屏或切到別的 App 時 iOS 不會叫你，請另外設手機鬧鐘。</p>
     <h3>補登睡眠</h3>
     <form class="row" id="sleepman"><label class="f" style="width:auto">入睡<input type="time" id="sbed" value="23:30" required></label><label class="f" style="width:auto">起床<input type="time" id="swake" value="07:00" required></label><button class="sm" style="align-self:flex-end">記錄昨晚</button></form>
   </div>
@@ -333,6 +338,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
           <label class="f" id="ltarget"><span id="ttl">目標</span><input type="number" id="ttarget" min="0.5" step="0.5" value="1"></label>
           <label class="f" id="lunit">單位<input type="text" id="tunit" maxlength="6" placeholder="杯"></label>
           <label class="f" id="lsubj">計入科目<select id="tsubj"></select></label>
+          <label class="f" id="lmax">最長分鐘（超過不算，0 = 不限）<input type="number" id="tmax" min="0" max="240" value="40"></label>
           <label class="f" id="lbed">最晚入睡<input type="time" id="tbed" value="00:30"></label>
           <label class="f">屬性<select id="tattr"></select></label>
           <label class="f">修為<input type="number" id="txp" min="1" max="500" value="20"></label>
@@ -373,12 +379,12 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 </div>
 
 <div id="runbar"><span class="pulse"></span><span class="rn" id="rn"></span><span class="tm" id="rt"></span><button class="sm" id="rdrop">放棄</button><button class="sm main" id="rstop">停止</button></div>
-<div id="night"><div><div class="moon"></div><p id="nbed"></p><div class="clock" id="nclock">0:00:00</div><p>手機放遠一點，系統會替你記錄。晚安。</p><div class="row" style="justify-content:center"><button id="ndrop">取消（按錯了）</button><button class="main" id="nwake">起床</button></div></div></div>
+<div id="night"><div><div class="moon"></div><p id="nbed"></p><div class="clock" id="nclock">0:00:00</div><p id="nalarm" style="color:#e9d9a6;font-weight:700"></p><p id="nmsg">手機放遠一點，系統會替你記錄。晚安。</p><div class="row" style="justify-content:center"><button id="ndrop">取消（按錯了）</button><button class="main" id="nwake">起床</button></div></div></div>
 
 <script>
 {
 const ATTR={wis:'悟性',body:'體魄',vital:'元氣',mind:'心境',bond:'人脈'};
-const TYPES={check:'勾選完成',count:'計數達標',timer:'計時達標',study:'讀書時數',sleep:'睡眠'};
+const TYPES={check:'勾選完成',count:'計數達標',timer:'計時達標',study:'讀書時數',sleep:'睡眠',nap:'午睡'};
 const REALMS=['練氣','築基','金丹','元嬰','化神','煉虛','合體','大乘','渡劫'];
 const NUM=['一','二','三','四','五','六','七','八','九'];
 const WD=['日','一','二','三','四','五','六'];
@@ -394,7 +400,7 @@ const clk=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return pad(Math.floo
 const fm=min=>{min=Math.floor(min);return min>=60?`${Math.floor(min/60)} 時 ${min%60} 分`:`${min} 分`};
 
 function fresh(){return{v:2,identity:'我是一個說到做到、每天都在變強的人。',
- cfg:{ds:4,pomo:{on:false,f:50,b:10}},
+ cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1},
  subjects:[{id:'s1',name:'醫學課業',c:'#0f7d59'},{id:'s2',name:'Anki',c:'#2e6f8e'},{id:'s3',name:'研究',c:'#9c6700'},{id:'s4',name:'語言',c:'#b5446e'}],
  tasks:[
   {id:'d1',name:'讀書',type:'study',target:120,subj:'',attr:'wis',xp:40,cue:'吃完早餐後，打開計時器',mini:'先讀 10 分鐘'},
@@ -406,6 +412,7 @@ function fresh(){return{v:2,identity:'我是一個說到做到、每天都在變
   {id:'d7',name:'蔬菜水果',type:'count',target:3,unit:'份',attr:'vital',xp:15,cue:'每一餐先夾菜',mini:''},
   {id:'d8',name:'不喝含糖飲料',type:'check',attr:'vital',xp:15,cue:'',mini:''},
   {id:'d9',name:'睡眠',type:'sleep',target:7,bed:'00:30',attr:'vital',xp:30,cue:'23:30 手機放到書桌外',mini:''},
+  {id:'d12',name:'午睡',type:'nap',target:10,max:40,attr:'vital',xp:15,cue:'吃完午餐後',mini:''},
   {id:'d10',name:'冥想 / 放空',type:'timer',target:10,attr:'mind',xp:15,cue:'睡前刷完牙後',mini:'深呼吸 5 次'},
   {id:'d11',name:'主動聯絡一個人',type:'check',attr:'bond',xp:15,cue:'午餐時',mini:'傳一句問候'}],
  quests:[{id:'q1',name:'讀完一本書',xp:200,attr:'wis',done:null,steps:[{t:'讀到一半',d:0},{t:'寫三點心得',d:0}]}],
@@ -416,7 +423,9 @@ function migrate(o){
   if(!o||typeof o!=='object')return fresh();
   const n=fresh();
   if(o.v===2){const r=Object.assign(n,o);r.cfg=Object.assign(fresh().cfg,o.cfg||{});r.cfg.pomo=Object.assign(fresh().cfg.pomo,(o.cfg||{}).pomo||{});
-    for(const k of['tasks','subjects','quests','rewards'])if(!Array.isArray(r[k]))r[k]=[];r.days=r.days||{};return r}
+    for(const k of['tasks','subjects','quests','rewards'])if(!Array.isArray(r[k]))r[k]=[];r.days=r.days||{};
+    if(!(o.cfg||{}).napv){r.cfg.napv=1;if(!r.tasks.some(t=>t.type==='nap')){const i=r.tasks.findIndex(t=>t.type==='sleep');r.tasks.splice(i<0?r.tasks.length:i+1,0,{id:'d12',name:'午睡',type:'nap',target:10,max:40,attr:'vital',xp:15,cue:'吃完午餐後',mini:''})}}
+    return r}
   n.days=o.days||{};
   const old=new Set(['t1','t2','t3','t4','t5','t6','t7']);
   for(const t of o.tasks||[])if(!old.has(t.id))n.tasks.push({id:t.id,name:t.name,type:'check',attr:ATTR[t.attr]?t.attr:'wis',xp:t.xp||10,cue:'',mini:''});
@@ -440,7 +449,10 @@ function sesMs(k,kind,id){let ms=0;for(const s of R(k).ses||[])if(s.k===kind&&(!
   const r=S.run;if(r&&r.k===kind&&(!id||r.id===id)&&dk(r.a)===k)ms+=Date.now()-r.a;return ms}
 function sleepOf(k){const z=R(k).sleep;if(!z)return null;const st=new Date(z.a);let m=st.getHours()*60+st.getMinutes();if(m<720)m+=1440;return{h:(z.b-z.a)/H,bed:m,bs:hm(st),ws:hm(new Date(z.b)),m:z.m}}
 
+const napsOf=k=>(R(k).naps||[]).map(n=>({...n,min:(n.b-n.a)/M}));
+const napOk=(t,n)=>n.min>=t.target&&(!t.max||n.min<=t.max);
 function metric(t,k){const d=R(k),done=(d.done||{})[t.id];
+  if(t.type==='nap'){const ns=napsOf(k),ok=ns.filter(n=>napOk(t,n)),rng=`${t.target}${t.max?'–'+t.max:'+'} 分`;if(!ns.length)return{met:false,txt:`目標 ${rng}`,p:0};const best=ok.length?ok[0]:ns[ns.length-1];return{met:ok.length>0,txt:`${ns.map(n=>Math.round(n.min)+' 分').join('、')} · 目標 ${rng}${ok.length?'':(t.max&&best.min>t.max?' · 睡太久':' · 太短')}`,p:ok.length?1:Math.min(.95,best.min/t.target)}}
   if(t.type==='count'){const v=(d.cnt||{})[t.id]||0;return{met:v>=t.target,txt:`${v} / ${t.target} ${t.unit||''}`,p:v/t.target}}
   if(t.type==='timer'||t.type==='study'){const v=(t.type==='timer'?sesMs(k,'t',t.id):sesMs(k,'s',t.subj||''))/M;return{met:v>=t.target,txt:`${fm(v)} / ${t.target} 分`,p:v/t.target}}
   if(t.type==='sleep'){const z=sleepOf(k);if(!z)return{met:false,txt:`目標 ${t.target} 小時、${t.bed||'--:--'} 前入睡`,p:0};
@@ -505,12 +517,13 @@ function act(fn,noRender){
 }
 
 // ---------- timers ----------
-const runName=r=>r.k==='s'?(S.subjects.find(x=>x.id===r.id)||{name:'讀書'}).name:r.k==='t'?(S.tasks.find(x=>x.id===r.id)||{name:'計時'}).name:'睡眠';
+const runName=r=>r.k==='s'?(S.subjects.find(x=>x.id===r.id)||{name:'讀書'}).name:r.k==='t'?(S.tasks.find(x=>x.id===r.id)||{name:'計時'}).name:r.k==='n'?'午睡':'睡眠';
 function stopRaw(end){const r=S.run;if(!r)return;S.run=null;const b=typeof end==='number'?end:Date.now(),len=b-r.a;
+  if(r.k==='n'){if(len<3*M){toast('不到 3 分鐘，沒有記錄。');return}const k=dk(b),d=D(k);(d.naps||(d.naps=[])).push({a:r.a,b});settle(k);toast(`小睡 <b>${Math.round(len/M)}</b> 分鐘，元氣回復`);return}
   if(r.k==='z'){if(len<20*M){toast('睡不到 20 分鐘，沒有記錄。');return}const k=dk(b),d=D(k);if(!d.sleep||len>(d.sleep.b-d.sleep.a))d.sleep={a:r.a,b};settle(k);toast(`早安！睡了 <b>${(len/H).toFixed(1)}</b> 小時`);return}
   if(len<30e3){toast('不到 30 秒，沒有記錄。');return}
   const k=dk(r.a);D(k).ses.push({k:r.k,id:r.id,a:r.a,b});settle(k);toast(`${esc(runName(r))} 專注 <b>${fm(len/M)}</b>，已記錄`)}
-function start(k,id){act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k,id,a:Date.now()}})}
+function start(k,id){if(k==='n')unlockAudio();act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k,id,a:Date.now()}})}
 
 // ---------- render ----------
 function radar(a){const keys=Object.keys(ATTR),vals=keys.map(k=>Math.floor((a[k]||0)/10)),mx=Math.max(10,...vals)*1.15,cx=150,cy=140,r=92;
@@ -530,6 +543,7 @@ function rowTask(t,k){
   if(t.type==='count')ctl=`<button class="sm" data-dec="${t.id}" aria-label="減一">−</button><span class="cnt">${(d.cnt||{})[t.id]||0}</span><button class="sm main" data-inc="${t.id}" aria-label="加一">+1</button>`;
   else if(t.type==='timer')ctl=running?`<button class="sm warn" data-stop="1">停止</button>`:`<button class="sm main" data-tt="${t.id}">開始計時</button>`;
   else if(t.type==='study')ctl=running?`<button class="sm warn" data-stop="1">停止</button>`:(t.subj?`<button class="sm main" data-ss="${t.subj}">開始讀書</button>`:`<a class="btn sm" href="#focus" style="min-height:36px">去專注</a>`);
+  else if(t.type==='nap')ctl=S.run&&(S.run.k==='n'||S.run.k==='z')?'':`<button class="sm" data-nap="1">小睡一下</button>`;
   else if(t.type==='sleep')ctl=S.run&&S.run.k==='z'?'':`<button class="sm" data-sleep="1">我要睡了</button>`;
   if(t.mini&&!done)ctl+=`<button class="sm" data-mini="${t.id}" title="${esc(t.mini)}">保底</button>`;
   if(done&&done.mini)ctl+=`<button class="x" data-unmini="${t.id}">取消保底</button>`;
@@ -581,7 +595,7 @@ function renderFocus(k){
   // timeline
   const base=new Date(k+'T00:00').getTime()+S.cfg.ds*H,span=24*H;
   const blk=(a,b,c,cls)=>{a=Math.max(a,base);b=Math.min(b,base+span);if(b<=a)return'';return`<i class="${cls||''}" style="left:${(a-base)/span*100}%;width:${(b-a)/span*100}%;background-color:${c}" title="${hm(new Date(a))}–${hm(new Date(b))}"></i>`};
-  let tl='';const z=R(k).sleep;if(z)tl+=blk(z.a,z.b,'','z');
+  let tl='';const z=R(k).sleep;if(z)tl+=blk(z.a,z.b,'','z');for(const n of R(k).naps||[])tl+=blk(n.a,n.b,'','z');
   for(const s of R(k).ses||[])tl+=blk(s.a,s.b,s.k==='s'?col((S.subjects.find(x=>x.id===s.id)||{}).c):'var(--mute)',s.m?'m':'');
   if(r&&r.k!=='z'&&dk(r.a)===k)tl+=blk(r.a,Date.now(),r.k==='s'?col((S.subjects.find(x=>x.id===r.id)||{}).c):'var(--mute)','');
   $('tl').innerHTML=tl;
@@ -591,7 +605,9 @@ function renderFocus(k){
   $('mansub').innerHTML=S.subjects.map(s=>`<option value="s:${s.id}">${esc(s.name)}</option>`).join('')+S.tasks.filter(t=>t.type==='timer').map(t=>`<option value="t:${t.id}">${esc(t.name)}（任務）</option>`).join('');
   const ls=sleepOf(k);
   $('lastsleep').textContent=ls?`最近一次：${ls.bs} 入睡、${ls.ws} 起床，共 ${ls.h.toFixed(1)} 小時${ls.m?'（補登）':''}`:'今天還沒有睡眠紀錄';
-  $('sleepbtn').disabled=!!(S.run&&S.run.k==='z');
+  const sleeping=!!(S.run&&(S.run.k==='z'||S.run.k==='n'));$('sleepbtn').disabled=sleeping;$('napbtn').disabled=sleeping;
+  const ns=napsOf(k);$('napinfo').textContent=ns.length?'今天午睡：'+ns.map(n=>`${hm(new Date(n.a))} 起 ${Math.round(n.min)} 分`).join('、'):'今天還沒有午睡';
+  if(document.activeElement!==$('napal'))$('napal').value=S.cfg.napAlarm||0;
 }
 
 function weekDays(k){const d=new Date(k+'T12:00'),off=(d.getDay()+6)%7;return Array.from({length:7},(_,i)=>shift(k,i-off))}
@@ -635,7 +651,7 @@ function renderShop(v){
   $('buylog').innerHTML=log.length?log.slice(0,30).map(([w,b])=>`<div class="ses"><span>${esc(b.n)}</span><span class="muted">${w}</span><span class="stone">−${b.c}</span></div>`).join(''):'<p class="muted">還沒有兌換紀錄。</p>';
 }
 
-function tdesc(t){if(t.type==='count')return`${t.target} ${t.unit||'次'}`;if(t.type==='timer')return`計時 ${t.target} 分`;if(t.type==='study')return`讀書 ${t.target} 分${t.subj?'（'+((S.subjects.find(s=>s.id===t.subj)||{}).name||'?')+'）':''}`;if(t.type==='sleep')return`睡 ${t.target} 時、${t.bed||'--'} 前`;return'勾選'}
+function tdesc(t){if(t.type==='count')return`${t.target} ${t.unit||'次'}`;if(t.type==='timer')return`計時 ${t.target} 分`;if(t.type==='study')return`讀書 ${t.target} 分${t.subj?'（'+((S.subjects.find(s=>s.id===t.subj)||{}).name||'?')+'）':''}`;if(t.type==='nap')return`午睡 ${t.target}${t.max?'–'+t.max:'+'} 分`;if(t.type==='sleep')return`睡 ${t.target} 時、${t.bed||'--'} 前`;return'勾選'}
 function renderSetup(){
   $('tasked').innerHTML=S.tasks.map((t,i)=>`<li><div><b>${esc(t.name)}</b><div class="meta"><span>${tdesc(t)}</span><span>${ATTR[t.attr]}</span><span class="xp">+${t.xp}</span></div></div><div class="ctl"><button data-up="${i}" aria-label="上移"${i?'':' disabled'}>↑</button><button data-down="${i}" aria-label="下移"${i<S.tasks.length-1?'':' disabled'}>↓</button><button data-edit="${t.id}">修改</button><button data-del="${t.id}" class="warn">刪除</button></div></li>`).join('');
   $('subed').innerHTML=S.subjects.map(s=>`<li><div class="row" style="flex-wrap:nowrap"><input type="color" value="${col(s.c)}" data-sc="${s.id}" aria-label="顏色" style="flex:none"><input type="text" value="${esc(s.name)}" data-sn="${s.id}" maxlength="20" aria-label="科目名稱"></div><div class="ctl"><button data-sdel="${s.id}" class="warn">刪除</button></div></li>`).join('');
@@ -646,9 +662,9 @@ function renderSetup(){
 
 function renderRun(){
   const r=S.run;
-  $('night').classList.toggle('on',!!(r&&r.k==='z'));
+  $('night').classList.toggle('on',!!(r&&(r.k==='z'||r.k==='n')));if(r&&r.k==='n'){$('nmsg').textContent='小睡一下，醒來按「起床」。超過設定時間的午睡不算達標。';$('nwake').textContent='起床'}else if(r){$('nmsg').textContent='手機放遠一點，系統會替你記錄。晚安。'}
   const bar=$('runbar');
-  if(r&&r.k!=='z'){bar.classList.add('on');$('rn').textContent=runName(r)+(r.k==='s'&&S.cfg.pomo.on?' · 番茄鐘':'');$('rdrop').hidden=false;$('rstop').textContent='停止'}
+  if(r&&r.k!=='z'&&r.k!=='n'){bar.classList.add('on');$('rn').textContent=runName(r)+(r.k==='s'&&S.cfg.pomo.on?' · 番茄鐘':'');$('rdrop').hidden=false;$('rstop').textContent='停止'}
   else if(S.brk&&S.brk.until>Date.now()){bar.classList.add('on');$('rn').textContent='休息中';$('rdrop').hidden=false;$('rstop').textContent='開始下一輪'}
   else bar.classList.remove('on');
   live();
@@ -656,7 +672,8 @@ function renderRun(){
 
 function live(){
   const r=S.run,k=TK(),now=Date.now();
-  if(r&&r.k==='z'){$('nclock').textContent=clk(now-r.a);$('nbed').textContent=`${hm(new Date(r.a))} 入睡`}
+  if(r&&r.k==='z'){$('nclock').textContent=clk(now-r.a);$('nbed').textContent=`${hm(new Date(r.a))} 入睡`;$('nalarm').textContent=''}
+  else if(r&&r.k==='n'){$('nclock').textContent=clk(now-r.a);$('nbed').textContent=`${hm(new Date(r.a))} 開始小睡`;const al=S.cfg.napAlarm;$('nalarm').textContent=al?(now-r.a>=al*M?'時間到了，起來吧！':`鬧鐘 ${hm(new Date(r.a+al*M))}`):''}
   else if(r){$('rt').textContent=clk(now-r.a)}
   else if(S.brk&&S.brk.until>now){$('rt').textContent=clk(S.brk.until-now)}
   if(r&&r.k==='s'){$('clocklab').textContent='正在專注：'+runName(r);$('clock').textContent=clk(now-r.a)}
@@ -675,7 +692,8 @@ function tick(){
   if(S.brk&&S.brk.until<=now&&!S.run){const id=S.brk.id;S.brk=null;toast(`休息結束，準備下一輪 ${esc(runName({k:'s',id}))}`);save();renderRun()}
   const k=TK();
   if(lastDay&&lastDay!==k){render();}lastDay=k;
-  if(r&&r.k!=='z'){if(settle(dk(r.a))){save();render();return}}
+  if(r&&r.k==='n'&&S.cfg.napAlarm&&!r.rang&&now-r.a>=S.cfg.napAlarm*M){r.rang=1;save();beep();toast('叮！小睡時間到，起來吧',1)}
+  if(r&&r.k!=='z'&&r.k!=='n'){if(settle(dk(r.a))){save();render();return}}
   live();
 }
 
@@ -689,6 +707,7 @@ document.addEventListener('click',e=>{
   else if(ds.ss)start('s',ds.ss);
   else if(ds.stop)act(()=>stopRaw());
   else if(ds.sleep){start('z',null)}
+  else if(ds.nap){start('n',null)}
   else if(ds.mini)act(()=>{const t=S.tasks.find(x=>x.id===ds.mini);D(k).done[t.id]={xp:miniXp(t.xp),attr:t.attr,mini:1};toast(`保底完成【${esc(t.name)}】：${esc(t.mini)}，連勝保住了`)});
   else if(ds.unmini)act(()=>{delete D(k).done[ds.unmini]});
   else if(ds.dses)act(()=>{D(k).ses.splice(+ds.dses,1);settle(k)});
@@ -723,6 +742,10 @@ $('rdrop').onclick=()=>{if(S.run){act(()=>{S.run=null});toast('已放棄這段�
 $('nwake').onclick=()=>act(()=>stopRaw());
 $('ndrop').onclick=()=>act(()=>{S.run=null});
 $('sleepbtn').onclick=()=>start('z',null);
+$('napbtn').onclick=()=>start('n',null);
+$('napal').onchange=e=>act(()=>{S.cfg.napAlarm=Math.min(120,Math.max(0,Math.round(+e.target.value||0)))});
+let AC=null;function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch{}}
+function beep(){try{if(!AC)return;const t0=AC.currentTime;for(let i=0;i<6;i++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t0+i*.5);g.gain.exponentialRampToValueAtTime(.4,t0+i*.5+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.5+.35);o.start(t0+i*.5);o.stop(t0+i*.5+.4)}}catch{}}
 $('pomo').onchange=e=>act(()=>{S.cfg.pomo.on=e.target.checked});
 $('manual').onsubmit=e=>{e.preventDefault();const[kind,id]=$('mansub').value.split(':'),min=Math.min(600,Math.max(1,+$('manmin').value||0));if(!id)return;
   act(()=>{const b=Date.now();D(TK()).ses.push({k:kind,id,a:b-min*M,b,m:1});toast(`已補登 ${esc(runName({k:kind,id}))} ${min} 分鐘`)})};
@@ -743,16 +766,16 @@ $('pb').onchange=e=>act(()=>{S.cfg.pomo.b=Math.min(60,Math.max(1,+e.target.value
 const opts=Object.entries(ATTR).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('qattr').innerHTML=opts;$('tattr').innerHTML=opts;
 $('ttype').innerHTML=Object.entries(TYPES).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 $('ds').innerHTML=[0,1,2,3,4,5,6].map(h=>`<option value="${h}">${pad(h)}:00</option>`).join('');
-function syncForm(){const ty=$('ttype').value;$('ltarget').hidden=ty==='check';$('lunit').hidden=ty!=='count';$('lsubj').hidden=ty!=='study';$('lbed').hidden=ty!=='sleep';
-  $('ttl').textContent={count:'目標次數',timer:'目標分鐘',study:'目標分鐘',sleep:'目標小時'}[ty]||'目標'}
-$('ttype').onchange=()=>{const ty=$('ttype').value;$('ttarget').value={count:8,timer:30,study:60,sleep:7}[ty]||1;syncForm()};
+function syncForm(){const ty=$('ttype').value;$('ltarget').hidden=ty==='check';$('lunit').hidden=ty!=='count';$('lsubj').hidden=ty!=='study';$('lbed').hidden=ty!=='sleep';$('lmax').hidden=ty!=='nap';
+  $('ttl').textContent={count:'目標次數',timer:'目標分鐘',study:'目標分鐘',sleep:'目標小時',nap:'最短分鐘'}[ty]||'目標'}
+$('ttype').onchange=()=>{const ty=$('ttype').value;$('ttarget').value={count:8,timer:30,study:60,sleep:7,nap:10}[ty]||1;syncForm()};
 function clearForm(){$('tform').reset();$('tid').value='';$('tfh').textContent='新增任務';$('tsave').textContent='新增';$('tbed').value='00:30';syncForm()}
-function loadTask(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;$('tid').value=t.id;$('tname').value=t.name;$('ttype').value=t.type;$('ttarget').value=t.target||1;$('tunit').value=t.unit||'';$('tsubj').value=t.subj||'';$('tbed').value=t.bed||'00:30';$('tattr').value=t.attr;$('txp').value=t.xp;$('tcue').value=t.cue||'';$('tmini').value=t.mini||'';
+function loadTask(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;$('tid').value=t.id;$('tname').value=t.name;$('ttype').value=t.type;$('ttarget').value=t.target||1;$('tmax').value=t.max||0;$('tunit').value=t.unit||'';$('tsubj').value=t.subj||'';$('tbed').value=t.bed||'00:30';$('tattr').value=t.attr;$('txp').value=t.xp;$('tcue').value=t.cue||'';$('tmini').value=t.mini||'';
   $('tfh').textContent='修改：'+t.name;$('tsave').textContent='儲存修改';syncForm();$('tform').scrollIntoView({behavior:'smooth',block:'center'});$('tname').focus({preventScroll:true})}
 $('tcancel').onclick=clearForm;
 $('tform').onsubmit=e=>{e.preventDefault();const name=$('tname').value.trim();if(!name)return;const ty=$('ttype').value;
   const t={id:$('tid').value||uid(),name,type:ty,attr:$('tattr').value,xp:Math.min(500,Math.max(1,Math.round(+$('txp').value||10))),cue:$('tcue').value.trim(),mini:$('tmini').value.trim()};
-  if(ty!=='check')t.target=Math.max(.5,+$('ttarget').value||1);if(ty==='count'){t.unit=$('tunit').value.trim();t.target=Math.max(1,Math.round(t.target))}if(ty==='study')t.subj=$('tsubj').value;if(ty==='sleep')t.bed=$('tbed').value;
+  if(ty!=='check')t.target=Math.max(.5,+$('ttarget').value||1);if(ty==='count'){t.unit=$('tunit').value.trim();t.target=Math.max(1,Math.round(t.target))}if(ty==='study')t.subj=$('tsubj').value;if(ty==='nap')t.max=Math.max(0,Math.round(+$('tmax').value||0));if(ty==='sleep')t.bed=$('tbed').value;
   const i=S.tasks.findIndex(x=>x.id===t.id);act(()=>{if(i>=0)S.tasks[i]=t;else S.tasks.push(t)});toast(i>=0?`已修改【${esc(name)}】`:`已新增【${esc(name)}】`);clearForm()};
 syncForm();
 
