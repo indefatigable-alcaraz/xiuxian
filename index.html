@@ -174,6 +174,40 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .chip{display:inline-block;font-size:12px;border-radius:10px;padding:1px 8px;border:1px solid var(--line);color:var(--mute);margin-left:4px}
 .chip.on{background:var(--jade);border-color:var(--jade);color:var(--onj)}
 .tg{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px}.tg input{width:22px;height:22px;accent-color:var(--jade)}
+.deepbar{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:8px;margin-bottom:16px;align-items:stretch}
+.deepbar button{min-height:52px;font-weight:700;flex-direction:column;gap:0;line-height:1.1;padding:0 14px}
+.deepbar button small{font-weight:400;font-size:11px;opacity:.85}
+@media(max-width:600px){.deepbar{grid-template-columns:repeat(3,minmax(0,1fr))}.deepbar input{grid-column:1/-1}}
+#deep{position:fixed;inset:0;z-index:11;background:#0b1210;color:#e6efe9;display:none;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));overflow:auto}
+#deep.on{display:grid;align-content:center;justify-items:center;text-align:center;gap:12px}
+#deep .clock{color:#fff;margin:0}
+#deep .dt{font-family:"Noto Serif TC";font-size:clamp(20px,5vw,28px);font-weight:900;max-width:640px}
+#deep .dsub{color:#9fb3a8;font-size:15px}
+#deep .dbar{width:min(520px,86vw);height:8px;border-radius:6px;background:#ffffff1a;overflow:hidden}#deep .dbar i{display:block;height:100%;background:#4cc79a}
+#deep .apps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:560px;margin-top:8px}
+#deep .apps a{background:#ffffff12;color:#e6efe9;border-color:#ffffff26;min-height:44px}
+#holdbtn{position:relative;overflow:hidden;background:transparent;color:#e6efe9;border-color:#ffffff40;min-width:220px;margin-top:10px;user-select:none;-webkit-user-select:none;touch-action:none}
+#holdbtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:#cf3a2766}
+#holdbtn span{position:relative}
+.modal{position:fixed;inset:0;z-index:13;background:#0009;display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal .card{background:var(--panel);color:var(--ink);border-radius:18px;max-width:540px;width:100%;padding:clamp(20px,5vw,30px);max-height:88vh;overflow:auto}
+.quote{font-family:"Noto Serif TC";font-size:clamp(20px,5vw,26px);line-height:1.5;font-weight:600}
+.qa{color:var(--mute);margin-top:6px}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}.slot .tm{font-size:17px}
+.bal{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:4px 0}
+.bal input[type=range]{min-height:32px;padding:0;accent-color:var(--jade);background:none;border:0}
+.bal b{text-align:right;font-variant-numeric:tabular-nums}
+.hist{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:90px;margin-top:8px}
+.hist i{background:var(--seal);border-radius:2px 2px 0 0;min-height:1px;display:block}
+.histx{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));font-size:10px;color:var(--mute);text-align:center}
+.trend{border-collapse:collapse;font-size:13px;width:100%}.trend td,.trend th{padding:4px;text-align:center;border-bottom:1px solid var(--line)}.trend td:first-child,.trend th:first-child{text-align:left}
+.guide ol{padding-left:22px;margin:6px 0}.guide li{margin:6px 0;line-height:1.6}.guide b{font-weight:700}
+.guide .act{background:var(--jade2);border-radius:6px;padding:1px 6px;font-weight:700;white-space:nowrap}
+.code{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;margin:6px 0}
+.code code{flex:1;font-size:12px;overflow-wrap:anywhere}
+.warnbox{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
 #runbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 18px;display:none;gap:12px;align-items:center;box-shadow:0 10px 40px #0005;width:min(94vw,560px)}
 #runbar.on{display:flex}
 #runbar .rn{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -232,12 +266,18 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
 <!-- TODAY -->
 <section class="view" id="v-today">
+  <div class="deepbar" id="deepbar"><input type="text" id="deeptask" placeholder="這段閉關要做什麼？" maxlength="60" aria-label="閉關任務"><button class="main" data-deep="25">閉關<small>25 分</small></button><button class="main" data-deep="50">閉關<small>50 分</small></button><button class="main" data-deep="90">閉關<small>90 分</small></button></div>
   <div class="links" id="links"></div>
   <div class="panel" id="gpanel" style="margin-bottom:16px">
     <div class="row" style="justify-content:space-between"><h2>目標倒數</h2><a class="btn sm" href="#quest" style="min-height:36px">全部目標</a></div>
     <p class="note" id="gsrc"></p>
     <div class="gl" id="gl"></div>
     <div id="gfocus"></div>
+  </div>
+  <div class="panel" id="slotbox" style="margin-bottom:16px">
+    <h2 id="sloth">今日可閉關時段</h2>
+    <p class="note" id="slotnote"></p>
+    <div id="slotlist"></div>
   </div>
   <details class="panel mail" id="mailbox" style="margin-bottom:16px" hidden><summary id="mailsum">昨日未讀信件</summary><ul id="maillist" class="mt"></ul><div class="row mt"><a class="btn sm" href="https://mail.google.com/" target="_blank" rel="noopener" style="min-height:36px">打開 Gmail</a></div></details>
   <div class="cols">
@@ -257,6 +297,13 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
     <div class="row" style="justify-content:space-between"><h2>每日任務</h2><a class="btn" href="#setup">編輯任務</a></div>
     <p class="note">計數、計時、讀書時數、睡眠會按客觀數字自動判定是否達標。卡住的時候可以按「保底」，用兩分鐘版本保住連勝（修為 30%）。</p>
     <ul id="daily"></ul>
+  </div>
+  <div class="panel mt" id="shutbox">
+    <h2>收工儀式</h2>
+    <p class="note" id="shutnote"></p>
+    <div id="shutlist"></div>
+    <div id="tmrev" class="mt"></div>
+    <button class="main mt" id="shutbtn" style="width:100%">收工</button>
   </div>
   <div class="panel mt love" id="lovebox">
     <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C7 22 1 16.5 1 9.6 1 4.8 4.8 1 9.4 1c2.7 0 5 1.3 6.6 3.4C17.6 2.3 19.9 1 22.6 1 27.2 1 31 4.8 31 9.6 31 16.5 25 22 16 29Z" fill="var(--seal)"/></svg>
@@ -338,6 +385,30 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
     <div class="heat" id="heat"></div>
     <div class="legend">少 <span style="display:inline-flex;gap:4px" id="lg"></span> 多 · <span id="best"></span></div>
   </div>
+  <div class="cols mt">
+    <div class="panel" id="weekpanel">
+      <h2>每週覆盤：生活平衡輪</h2>
+      <p class="note" id="weeknote"></p>
+      <div id="balin"></div>
+      <label class="f mt">這週最大的收穫<textarea id="wgood" maxlength="300"></textarea></label>
+      <label class="f mt">下週要調整的一件事<textarea id="wnext" maxlength="300"></textarea></label>
+      <button class="main mt" id="wsave" style="width:100%">儲存本週覆盤</button>
+    </div>
+    <div class="panel">
+      <h2>平衡輪</h2>
+      <p class="note">實線是本週，虛線是上週。</p>
+      <svg id="balradar" viewBox="0 0 320 300" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="生活平衡輪"></svg>
+      <h3>近 8 週趨勢</h3>
+      <div class="scroll"><table class="trend" id="baltrend"></table></div>
+    </div>
+  </div>
+  <div class="panel mt">
+    <h2>分心統計</h2>
+    <p class="note" id="dsum"></p>
+    <div id="dapps"></div>
+    <h3>本週想滑手機的時段</h3>
+    <div class="hist" id="dhist"></div><div class="histx" id="dhistx"></div>
+  </div>
   <div class="panel mt"><h2>過往覆盤</h2><div id="revlog"></div></div>
 </section>
 
@@ -379,11 +450,41 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   </div>
 </section>
 
+<!-- GUIDE -->
+<section class="view guide" id="v-guide"><div class="panel" id="guidebox"></div></section>
+
 <!-- ACH -->
 <section class="view" id="v-ach"><div class="panel"><h2>成就</h2><p class="note" id="achn"></p><ul class="ach" id="ach"></ul></div></section>
 
 <!-- SETUP -->
 <section class="view" id="v-setup">
+  <div class="panel" style="margin-bottom:16px;border-color:var(--jade)">
+    <div class="row" style="justify-content:space-between"><div><h2>捷徑設定教學</h2><p class="note" style="margin:0">鎖定畫面按鈕、攔截分心 App、數位日落、早晨啟動，都要用「捷徑」App 設定一次。</p></div><a class="btn main" href="#guide">打開教學</a></div>
+  </div>
+  <div class="cols" style="margin-bottom:16px">
+    <div class="panel">
+      <h2>閉關與時間</h2>
+      <div class="grid2">
+        <label class="f">平常幾點起床<input type="time" id="cwake"></label>
+        <label class="f">每天保留給吃飯雜事（小時）<input type="number" id="cbuf" min="0" max="8" step="0.5"></label>
+        <label class="f">收工時間<input type="time" id="cshut"></label>
+        <label class="f">閉關時記到哪個科目<select id="cdsubj"></select></label>
+      </div>
+      <label class="tg mt"><input type="checkbox" id="cusesc"><span>按閉關／出關／收工時，同時執行捷徑（需要先照教學設定）</span></label>
+      <label class="tg"><input type="checkbox" id="cmorn"><span>每天第一次在中午前打開時，跳出早晨名言</span></label>
+      <h3>保護時段（不可犧牲）</h3>
+      <p class="muted">標題有這些字的活動不會被排閉關，也不算進可讀時間。全天活動（例如出遊）會整天保留。也可以在「主線任務 → 日曆活動」逐一設定。</p>
+      <textarea id="rprot" data-rule="protect"></textarea>
+    </div>
+    <div class="panel">
+      <h2>名言庫</h2>
+      <p class="note" id="qinfo"></p>
+      <ul class="ed" id="qlist"></ul>
+      <form id="qaform" style="display:grid;gap:8px" class="mt"><textarea id="qat" placeholder="名言內容" maxlength="200" required></textarea><div class="grid2"><input type="text" id="qaa" placeholder="出處／作者" maxlength="40"><select id="qatp"></select></div><button class="sm main">加入名言庫</button></form>
+      <button class="sm mt" id="qfetch">現在抓一批新名言</button>
+      <p class="muted">部分名言來自 <a href="https://zenquotes.io/" target="_blank" rel="noopener">ZenQuotes API</a>。</p>
+    </div>
+  </div>
   <div class="cols">
     <div class="panel">
       <h2>每日任務</h2>
@@ -459,6 +560,8 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 </section>
 </div>
 
+<div id="deep" role="dialog" aria-label="閉關中"><div class="dsub" id="dlabel">閉關中</div><div class="dt" id="dtask"></div><div class="clock" id="dclock">50:00</div><div class="dbar"><i id="dpbar" style="width:0"></i></div><div class="dsub" id="dinfo"></div><div class="apps" id="dapps2"></div><button id="holdbtn"><i></i><span>按住 3 秒出關</span></button><div class="dsub" style="font-size:13px">手機放遠一點。時間到會自動出關，並記錄這段時間。</div></div>
+<div class="modal" id="morning" role="dialog" aria-label="早晨"><div class="card"><div class="sub" id="mdate"></div><p class="quote" id="mquote"></p><div class="qa" id="mauthor"></div><p class="muted" id="mwhy"></p><div id="mbody"></div><div class="row mt"><button class="main" id="mgo" style="flex:1">開始今天</button><button id="manother">換一句</button></div></div></div>
 <div id="runbar"><span class="pulse"></span><span class="rn" id="rn"></span><span class="tm" id="rt"></span><button class="sm" id="rdrop">放棄</button><button class="sm main" id="rstop">停止</button></div>
 <div id="night"><div><div class="moon"></div><p id="nbed"></p><div class="clock" id="nclock">0:00:00</div><p id="nalarm" style="color:#e9d9a6;font-weight:700"></p><p id="nmsg">手機放遠一點，系統會替你記錄。晚安。</p><div class="row" style="justify-content:center"><button id="ndrop">取消（按錯了）</button><button class="main" id="nwake">起床</button></div></div></div>
 
@@ -484,9 +587,10 @@ const DEFLINKS=()=>[{id:'l1',name:'Anki',url:'https://ankiweb.net/decks'},{id:'l
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'')||(/^[a-z][a-z0-9+.-]{1,30}:\/\/[^\s"'<>]*$/i.test(u||'')&&!/^(javascript|data|vbscript|file|http):/i.test(u||''));
 const isWeb=u=>/^https:/i.test(u||'');
 const APPLINKS=()=>[{id:'a1',name:'Claude',url:'claude://'},{id:'a2',name:'ChatGPT',url:'chatgpt://'},{id:'a3',name:'CamScanner',url:'camscanner://'},{id:'a4',name:'Apple Music',url:'music://'}];
-const DEFRULES=()=>({exam:'exam, quiz, midterm, final, osce, 考試, 區段考, 期中, 期末, 小考, 測驗, 口試, 跑台, 實驗考',due:'deadline, submit, 截止, 繳交, 報告, 發表, presentation, 申請, update',skip:'review, 複習課, 進度排空, 紀念日, 放假, 聚餐',off:{},pick:{},drop:{}});
+const DEFRULES=()=>({exam:'exam, quiz, midterm, final, osce, 考試, 區段考, 期中, 期末, 小考, 測驗, 口試, 跑台, 實驗考',due:'deadline, submit, 截止, 繳交, 報告, 發表, presentation, 申請, update',skip:'review, 複習課, 進度排空, 紀念日, 放假, 聚餐',protect:'網球, 家教, 約會, 💛, 貓空, 聚餐, 生日, 家人',prot:{},busy:{},off:{},pick:{},drop:{}});
 function fresh(){return{v:2,identity:'我是一個說到做到、每天都在變強的人。',
- cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1,linkv:1,gurl:'',appv:1,love:'2025-04-27T02:22',loveName:'和女朋友在一起'},
+ cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1,linkv:1,gurl:'',appv:1,love:'2025-04-27T02:22',loveName:'和女朋友在一起',wake:'07:30',buffer:2,shut:'22:00',morning:true,useSC:true,deepSubj:''},
+ weeks:{},deep:null,
  rules:DEFRULES(),raw:null,
  links:DEFLINKS(),goals:[],gchk:{},gdone:{},auto:null,
  subjects:[{id:'s1',name:'醫學課業',c:'#0f7d59'},{id:'s2',name:'Anki',c:'#2e6f8e'},{id:'s3',name:'研究',c:'#9c6700'},{id:'s4',name:'語言',c:'#b5446e'}],
@@ -514,7 +618,7 @@ function migrate(o){
     for(const k of['tasks','subjects','quests','rewards'])if(!Array.isArray(r[k]))r[k]=[];r.days=r.days||{};
     if(!(o.cfg||{}).linkv){r.cfg.linkv=1;if(!Array.isArray(r.links)||!r.links.length)r.links=DEFLINKS();const a=r.tasks.find(t=>t.id==='d3');if(a&&!a.link)a.link='https://ankiweb.net/decks'}
     if(!(o.cfg||{}).appv){r.cfg.appv=1;r.cfg.love=r.cfg.love||'2025-04-27T02:22';r.cfg.loveName=r.cfg.loveName||'和女朋友在一起';r.links=Array.isArray(r.links)?r.links:[];for(const a of APPLINKS())if(!r.links.some(l=>l.url===a.url))r.links.push(a)}
-    r.rules=Object.assign(DEFRULES(),r.rules||{});
+    r.rules=Object.assign(DEFRULES(),r.rules||{});r.weeks=r.weeks||{};
     if(!Array.isArray(r.links))r.links=[];if(!Array.isArray(r.goals))r.goals=[];r.gchk=r.gchk||{};r.gdone=r.gdone||{};
     if(!(o.cfg||{}).napv){r.cfg.napv=1;if(!r.tasks.some(t=>t.type==='nap')){const i=r.tasks.findIndex(t=>t.type==='sleep');r.tasks.splice(i<0?r.tasks.length:i+1,0,{id:'d12',name:'午睡',type:'nap',target:10,max:40,attr:'vital',xp:15,cue:'吃完午餐後',mini:''})}}
     return r}
@@ -564,7 +668,7 @@ function settle(k){const d=D(k);let ch=false;
 
 const revDone=d=>!!d.rev&&['g','l','f'].every(x=>(d.rev[x]||'').trim().length>=2);
 const b3Done=d=>Array.isArray(d.big3)&&d.big3.length===3&&d.big3.every(x=>x&&x.t&&x.t.trim()&&x.d);
-function dayXp(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)}
+function dayXp(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)+(d.deeps||[]).filter(x=>x.done).length*20+(d.shut?30:0)}
 
 function derive(){
   const a={wis:0,body:0,vital:0,mind:0,bond:0};let total=0,tasks=0,fulls=0,spent=0,buys=0,revs=0,b3=0,studyMs=0,maxSes=0,bestStudy=0,goodSleep=0,qdone=0;const ckDays=[];
@@ -581,6 +685,8 @@ function derive(){
   }
   for(const key in S.gchk||{}){total+=5;a.wis+=5}
   for(const key in S.gdone||{}){total+=50;a.wis+=50}
+  for(const d of Object.values(S.days)){for(const x of d.deeps||[])if(x.done){total+=20;a.mind+=20}if(d.shut){total+=30;a.mind+=30}}
+  for(const w of Object.values(S.weeks||{}))if(w.at){total+=50;a.mind+=50}
   for(const q of S.quests){for(const s of q.steps||[])if(s.d){total+=10;a[q.attr]=(a[q.attr]||0)+10}if(q.done){a[q.attr]=(a[q.attr]||0)+q.xp;total+=q.xp;qdone++}}
   let L=0,rest=total;while(rest>=need(L)){rest-=need(L);L++}
   const set=new Set(ckDays);let streak=0,k=TK();if(!set.has(k))k=shift(k,-1);while(set.has(k)){streak++;k=shift(k,-1)}
@@ -677,6 +783,7 @@ function render(){
   const on=achSet(v);$('achn').textContent=`已解鎖 ${on.size} / ${ACH.length}`;
   $('ach').innerHTML=ACH.map(([n,d])=>`<li class="${on.has(n)?'on':'off'}"><b>${on.has(n)?'★ ':''}${n}</b><span>${d}</span></li>`).join('');
   renderGoals(k);renderLinks();renderMail();renderEvents();renderRules();
+  renderSlots();renderShut(k);renderWeek();renderDistract();renderQuotes();renderCfg();renderGuide();renderDeep();
   renderSetup();renderRun();
 }
 
@@ -719,7 +826,7 @@ const hit=(title,list)=>{const t=title.toLowerCase();return list.some(w=>t.inclu
 const hash36=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)};
 function cleanT(s){s=String(s).replace(/#目標|#略過/g,'').trim();const m=s.match(/^[^:：]*\[?exam\]?[^:：]*[:：]\s*(.{2,})$/i)||s.match(/^Exam_[^:：]*[:：]\s*(.{2,})$/i);if(m)s=m[1];
   return s.replace(/\s*\[exam\]\s*/ig,' ').replace(/[_\s]+0?\d+[a-z]?\b(?=\s|$|\[|:)/ig,' ').replace(/,\s*-\s*$/,'').replace(/\s{2,}/g,' ').trim()}
-function evStatus(e,R){if(R.drop[e.id]||e.tag==='skip')return'';if(R.pick[e.id]||e.tag==='goal')return'目標';if(hit(e.title,kw(R.skip)))return'';if(hit(e.title,kw(R.exam)))return'考試';if(hit(e.title,kw(R.due)))return'截止';return''}
+function evStatus(e,R){if(e.mine||R.drop[e.id]||e.tag==='skip')return'';if(R.pick[e.id]||e.tag==='goal')return'目標';if(hit(e.title,kw(R.skip)))return'';if(hit(e.title,kw(R.exam)))return'考試';if(hit(e.title,kw(R.due)))return'截止';return''}
 function planFor(cat,dueMs){const by=n=>dkey(new Date(dueMs-n*DAYMS));
   if(cat==='考試')return[{t:'列出考試範圍與講義清單',by:by(10)},{t:'第一輪：每天排一段時間讀完範圍',by:by(5)},{t:'做考古題／自我測驗，整理錯題',by:by(2)},{t:'總複習錯題與重點，早點睡',by:by(1)}];
   if(cat==='截止')return[{t:'確認要交什麼、格式與繳交方式',by:by(7)},{t:'完成初稿',by:by(3)},{t:'檢查後送出',by:by(1)}];
@@ -750,11 +857,11 @@ function renderGoals(k){
   const gs=allGoals(),au=AUTO();
   const src=au?`根據 Google 日曆分析 · ${esc(au.date||'')} 更新${au.date&&au.date!==dkey(new Date())?'（不是今天的版本）':''}`:(GERR||'還沒有日曆目標，可以先在「主線任務」自己加。');
   $('gsrc').innerHTML=src;$('gsrc2').innerHTML=src;
-  $('gl').innerHTML=gs.length?gs.slice(0,4).map(g=>{const d=dleft(g.due),pr=gprog(g);return`<a class="gc" href="#quest" style="--gc:${gcol(d)}"><span class="dd">${dlab(d)}</span><span class="gt">${esc(g.title)}</span><span class="gw"><span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</span>${pr!==null?`<div class="bar"><i style="width:${pr*100}%"></i></div>`:''}</a>`}).join(''):'<p class="muted">目前沒有倒數中的目標。</p>';
+  $('gl').innerHTML=gs.length?gs.slice(0,4).map(g=>{const d=dleft(g.due),pr=gprog(g);return`<a class="gc" href="#quest" style="--gc:${gcol(d)}">${ddHtml(g,d)}<span class="gt">${esc(g.title)}</span><span class="gw">${g.cat==='考試'&&d>=0?`<span>實際 ${dlab(d)}</span>`:''}<span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</span>${pr!==null?`<div class="bar"><i style="width:${pr*100}%"></i></div>`:''}</a>`}).join(''):'<p class="muted">目前沒有倒數中的目標。</p>';
   const foc=au&&au.date===dkey(new Date())&&Array.isArray(au.today)?au.today:[];
   $('gfocus').innerHTML=foc.length?`<h3>今日焦點</h3><ul class="focus">${foc.map((f,i)=>`<li><span>${esc(f)}</span><button class="sm" data-tob3="${i}">放進三要事</button></li>`).join('')}</ul>`:'';
   $('gsum').textContent=au&&au.summary?au.summary:'';
-  $('gfull').innerHTML=gs.length?gs.map(g=>{const d=dleft(g.due),pr=gprog(g),ps=g.plan||[];return`<div class="gbig" style="--gc:${gcol(d)}"><div class="top"><div class="dd">${d<0?'已過':d===0?'今天':d}<small>${d>0?'天後':''}</small></div><div style="flex:1"><div class="qn">${esc(g.title)}</div><div class="meta"><span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}<span>${g.src==='auto'?'日曆':'自訂'}</span>${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</div></div></div>
+  $('gfull').innerHTML=gs.length?gs.map(g=>{const d=dleft(g.due),pr=gprog(g),ps=g.plan||[];return`<div class="gbig" style="--gc:${gcol(d)}"><div class="top"><div class="dd">${g.cat==='考試'&&d>=0?studyLeft(g.due):d<0?'已過':d===0?'今天':d}<small>${g.cat==='考試'&&d>=0?'小時可讀':d>0?'天後':''}</small></div><div style="flex:1"><div class="qn">${esc(g.title)}</div><div class="meta">${g.cat==='考試'&&d>=0?`<span>實際 ${dlab(d)}</span>`:''}<span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}<span>${g.src==='auto'?'日曆':'自訂'}</span>${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</div></div></div>
    ${g.note?`<p class="muted" style="margin:8px 0 0">${esc(g.note)}</p>`:''}
    ${pr!==null?`<div class="bar"><i style="width:${pr*100}%;background:var(--gc)"></i></div>`:''}
    ${ps.map(p=>{const kk=gkey(g,p),on=!!(S.gchk||{})[kk];return`<label class="step${on?' d':''}"><input type="checkbox" data-gk="${esc(kk)}"${on?' checked':''}><span>${esc(p.t)}${p.by?` <span class="muted">（${esc(p.by.slice(5).replace('-','/'))} 前）</span>`:''}</span></label>`}).join('')}
@@ -769,10 +876,10 @@ function renderEvents(){const raw=S.raw;if(!raw){$('evlist').innerHTML='<li clas
   const q=($('evq').value||'').trim().toLowerCase(),R=S.rules,cn={};for(const c of raw.cals||[])cn[c.id]=c.name;
   const L=raw.events.filter(e=>!R.off[e.cal]&&(!q||(e.title+' '+(cn[e.cal]||'')).toLowerCase().includes(q))).slice(0,150);
   $('evlist').innerHTML=L.length?L.map(e=>{const st=evStatus(e,R),d=new Date(e.start),man=R.pick[e.id]?'pick':R.drop[e.id]?'drop':'';
-    return`<li><div><b>${esc(e.title)}</b>${st?`<span class="chip on">${st}</span>`:''}<div class="meta"><span>${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${e.allDay?'全天':hm(d)}</span><span>${esc(cn[e.cal]||'')}</span>${e.tag?`<span>#${e.tag==='goal'?'目標':'略過'}</span>`:''}</div></div>
-    <div class="ctl">${man?`<button class="x" data-evr="${esc(e.id)}">還原</button>`:st?`<button class="x" data-evd="${esc(e.id)}">排除</button>`:`<button class="sm" data-evp="${esc(e.id)}">設為目標</button>`}</div></li>`}).join(''):'<li class="muted">沒有符合的活動。</li>'}
+    return`<li><div><b>${esc(e.title)}</b>${st?`<span class="chip on">${st}</span>`:''}${isProt(e)?'<span class="chip">保護</span>':''}<div class="meta"><span>${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${e.allDay?'全天':hm(d)}</span><span>${esc(cn[e.cal]||'')}</span>${e.tag?`<span>#${e.tag==='goal'?'目標':'略過'}</span>`:''}</div></div>
+    <div class="ctl"><button class="x" data-evprot="${esc(e.id)}">${isProt(e)?'取消保護':'保護'}</button>${man?`<button class="x" data-evr="${esc(e.id)}">還原</button>`:st?`<button class="x" data-evd="${esc(e.id)}">排除</button>`:`<button class="sm" data-evp="${esc(e.id)}">設為目標</button>`}</div></li>`}).join(''):'<li class="muted">沒有符合的活動。</li>'}
 function renderRules(){const R=S.rules;for(const[id,k]of[['rexam','exam'],['rdue','due'],['rskip','skip']])if(document.activeElement!==$(id))$(id).value=R[k]||'';
-  const cs=(S.raw&&S.raw.cals)||[];if(cs.length)$('calt').innerHTML=cs.map(c=>`<label class="tg"><input type="checkbox" data-calt="${esc(c.id)}"${R.off[c.id]?'':' checked'}><span>${esc(c.name)} <span class="muted">${c.err?'讀取失敗':c.n+' 個活動'}</span></span></label>`).join('');
+  const cs=(S.raw&&S.raw.cals)||[];if(cs.length)$('calt').innerHTML=cs.map(c=>`<label class="tg"><input type="checkbox" data-calt="${esc(c.id)}"${R.off[c.id]?'':' checked'}><span>${esc(c.name)} <span class="muted">${c.err?'讀取失敗':c.n+' 個活動'}</span></span></label><label class="tg" style="padding-left:32px;font-size:13px"><input type="checkbox" data-busy="${esc(c.id)}"${busyOn(c)?' checked':''}><span class="muted">活動會佔用讀書時間</span></label>`).join('');
   if(document.activeElement!==$('lvname'))$('lvname').value=S.cfg.loveName||'';if(document.activeElement!==$('lvdate'))$('lvdate').value=S.cfg.love||''}
 function loveLive(){const st=new Date(S.cfg.love||'');if(isNaN(st)){$('lovebox').hidden=true;return}$('lovebox').hidden=false;
   const now=new Date(),ms=now-st,days=Math.floor(ms/DAYMS),r=ms-days*DAYMS;
@@ -796,10 +903,241 @@ async function loadGoals(fresh){
   try{const r=await fetch(u+(u.includes('?')?'&':'?')+(fresh?'fresh=1&':'')+'t='+Date.now(),{cache:'no-store',redirect:'follow'});
     const o=await r.json();
     if(o&&o.error){GERR=o.error==='unauthorized'?'網址裡的 token 不對，請重新複製。':'日曆接口錯誤：'+esc(o.error);$('gkmsg').textContent=GERR}
-    else if(o&&Array.isArray(o.events)){GERR='';S.raw=o;S.auto=null;AUTOC=null;const n=(AUTO().goals||[]).length;$('gkmsg').textContent=`已連上 ${(o.cals||[]).length} 個日曆，${o.date} 共 ${o.events.length} 個活動、${n} 個目標。`;save();if(fresh)toast('叮！日曆分析完成，找到 <b>'+n+'</b> 個目標',1)}
+    else if(o&&Array.isArray(o.events)){GERR='';S.raw=o;S.auto=null;AUTOC=null;const n=(AUTO().goals||[]).length;$('gkmsg').textContent=`已連上 ${(o.cals||[]).length} 個日曆，${o.date} 共 ${o.events.length} 個活動、${n} 個目標。`;save();syncDeep();if(fresh)toast('叮！日曆分析完成，找到 <b>'+n+'</b> 個目標',1)}
     else if(o&&Array.isArray(o.goals)){GERR='';S.auto=o;S.raw=null;$('gkmsg').textContent='已連上日曆（舊版接口），請換成新版 Code.gs 才能讀全部日曆。';save()}
   }catch{GERR=(S.auto||S.raw)?'':'讀不到日曆（可能離線，或網址不對）。';$('gkmsg').textContent='連線失敗：確認網址正確、部署時「誰可以存取」選了「所有人」。'}
-  gLoading=false;render()}
+  gLoading=false;render();maybeMorning()}
+// ---------- 中樞呼叫 ----------
+function gas(params){const u=S.cfg.gurl;if(!u)return Promise.reject(new Error('no url'));return fetch(u+(u.includes('?')?'&':'?')+new URLSearchParams(params).toString()+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.json())}
+function runSC(name,input){if(!S.cfg.useSC)return;let u='shortcuts://run-shortcut?name='+encodeURIComponent(name);if(input!=null)u+='&input=text&text='+encodeURIComponent(input);setTimeout(()=>{location.href=u},250)}
+// ---------- 時間計算：清醒時段、佔用、保護 ----------
+const hmMin=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
+function bedStr(){const t=S.tasks.find(x=>x.type==='sleep');return(t&&t.bed)||'00:30'}
+function dayWindow(k){const base=new Date(k+'T00:00').getTime();let w=hmMin(S.cfg.wake||'07:30'),b=hmMin(bedStr());if(b<=w)b+=1440;return[base+w*M,base+b*M]}
+function isHoliday(c){return/holiday|假日/i.test((c.id||'')+(c.name||''))}
+function busyOn(c){const R=S.rules;if(R.busy&&c.id in R.busy)return!!R.busy[c.id];return!isHoliday(c)&&!R.off[c.id]}
+function isProt(e){const R=S.rules;return!!(R.prot&&R.prot[e.id])||hit(e.title,kw(R.protect))}
+function busyIntervals(){const raw=S.raw;if(!raw||!raw.events)return[];const cmap={};for(const c of raw.cals||[])cmap[c.id]=c;const out=[];
+  for(const e of raw.events){if(e.mine)continue;const c=cmap[e.cal]||{id:e.cal},a=new Date(e.start).getTime(),b=new Date(e.end).getTime(),pr=isProt(e);
+    if(e.allDay){if(pr)out.push([a,b,1])}else if(pr||busyOn(c))out.push([a,b,pr?1:0])}
+  out.sort((x,y)=>x[0]-y[0]);const m=[];for(const x of out){const l=m[m.length-1];if(l&&x[0]<=l[1]){l[1]=Math.max(l[1],x[1]);l[2]=l[2]||x[2]}else m.push([...x])}return m}
+function freeIn(a,b,busy){let free=[[a,b]];for(const[x,y]of busy){const nf=[];for(const[p,q]of free){if(y<=p||x>=q){nf.push([p,q]);continue}if(x>p)nf.push([p,x]);if(y<q)nf.push([y,q])}free=nf}return free}
+function studyLeft(due){const dueMs=new Date(due).getTime(),now=Date.now();if(dueMs<=now)return 0;const busy=busyIntervals();let tot=0;
+  for(let k=dk(now-S.cfg.ds*H+S.cfg.ds*H),i=0;i<60;i++,k=shift(k,1)){const[w0,w1]=dayWindow(k);if(w0>=dueMs)break;const a=Math.max(w0,now),b=Math.min(w1,dueMs);if(b<=a)continue;
+    const f=freeIn(a,b,busy).reduce((s,[p,q])=>s+(q-p),0);tot+=Math.max(0,f-(S.cfg.buffer||0)*H*((b-a)/(w1-w0)))}
+  return Math.round(tot/H*2)/2}
+function ddHtml(g,d){if(g.cat==='考試'&&d>=0)return`<span class="dd">${studyLeft(g.due)}<small>時</small></span>`;return`<span class="dd">${dlab(d)}</span>`}
+// ---------- 每日可閉關時段 ----------
+function slotsFor(k,from){const[w0,w1]=dayWindow(k);return freeIn(Math.max(w0,from),w1,busyIntervals()).filter(([a,b])=>b-a>=45*M)}
+function nextGoal(){const g=allGoals().find(x=>dleft(x.due)>=0);return g?g.title:''}
+let SLOTS=[];
+function renderSlots(){const now=Date.now(),k=TK();let day=k,sl=slotsFor(k,now);
+  if(!sl.length){day=shift(k,1);sl=slotsFor(day,now)}
+  SLOTS=sl.slice(0,6);const ng=nextGoal();$('sloth').textContent=day===k?'今日可閉關時段':'明天可閉關時段';
+  const tot=sl.reduce((s,[a,b])=>s+b-a,0);
+  $('slotnote').textContent=S.raw?`扣掉課表、會議和保護時段後，${day===k?'今天':'明天'}還有 ${(tot/H).toFixed(1)} 小時空檔${ng?'，建議拿來準備「'+ng+'」':''}。`:'連上日曆後，會根據課表算出空檔。';
+  const mine=((S.raw&&S.raw.events)||[]).filter(e=>e.mine).map(e=>[new Date(e.start).getTime(),new Date(e.end).getTime()]);
+  $('slotlist').innerHTML=SLOTS.map(([a,b],i)=>{const mins=Math.round((b-a)/M),A=new Date(a),B=new Date(b),nowIn=a<=now+10*M;
+    return`<div class="slot"><span class="tm">${hm(A)}–${hm(B)}</span><span class="muted">${mins>=60?fm(mins):mins+' 分'}</span><span class="ctl">${nowIn?`<button class="sm main" data-slotgo="${i}">現在閉關</button>`:''}${mine.some(([x,y])=>x<b&&y>a)?'<span class="chip on">已寫進日曆</span>':S.cfg.gurl?`<button class="sm" data-slotcal="${i}">寫進日曆</button>`:''}</span></div>`}).join('')||'<p class="muted">今天和明天都沒有 45 分鐘以上的空檔了。</p>'}
+// ---------- 閉關 ----------
+function startDeep(min,task){min=Math.max(5,Math.min(240,+min||50));const now=Date.now(),subj=S.cfg.deepSubj||((S.subjects[0]||{}).id);
+  task=(task||'').trim()||((D(TK()).big3.find(x=>x.t&&!x.d)||{}).t)||nextGoal()||'深度工作';
+  act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k:'s',id:subj,a:now,deep:1};S.deep={start:now,end:now+min*M,min,task};toast(`叮！閉關 <b>${min}</b> 分鐘：${esc(task)}`,1)});
+  gas({action:'deep',min,task,src:'app'}).catch(()=>{});runSC('修仙閉關',min)}
+function finishDeep(done){const dp=S.deep;if(!dp)return;const end=done?dp.end:Date.now();
+  act(()=>{if(S.run&&S.run.deep)stopRaw(end);const d=D(dk(dp.start));(d.deeps||(d.deeps=[])).push({a:dp.start,b:end,min:dp.min,task:dp.task,done:done?1:0});S.deep=null});
+  toast(done?`叮！出關成功，閉關 ${dp.min} 分鐘，心境 <b>+20</b>`:'提前出關，這段時間仍有記錄。',1);
+  gas({action:'deep',state:'off'}).catch(()=>{});if(!done)runSC('修仙出關')}
+function syncDeep(){const g=S.raw&&S.raw.deep,now=Date.now();if(!g||!g.end||g.end<=now)return;
+  if(S.deep&&Math.abs(S.deep.start-g.start)<90e3)return;if(S.deep&&S.deep.end>now)return;
+  const subj=S.cfg.deepSubj||((S.subjects[0]||{}).id);act(()=>{if(S.run)stopRaw();S.run={k:'s',id:subj,a:g.start,deep:1};S.deep={start:g.start,end:g.end,min:g.min,task:g.task||'深度工作'};toast('已同步捷徑開始的閉關')})}
+function renderDeep(){const on=!!(S.deep&&S.deep.end>Date.now());$('deep').classList.toggle('on',on);if(!on)return;
+  $('dtask').textContent=S.deep.task;$('dapps2').innerHTML=(S.links||[]).filter(l=>okUrl(l.url)).map(l=>`<a class="btn sm" href="${esc(l.url)}"${isWeb(l.url)?' target="_blank" rel="noopener"':''}>${esc(l.name)}</a>`).join('');deepLive()}
+function deepLive(){if(!S.deep)return;const now=Date.now(),left=S.deep.end-now,tot=S.deep.end-S.deep.start;if(left<=0)return;
+  const s=Math.ceil(left/1e3);$('dclock').textContent=(s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+  $('dpbar').style.width=Math.min(100,(1-left/tot)*100)+'%';$('dinfo').textContent=`已專注 ${Math.floor((now-S.deep.start)/M)} 分 · ${hm(new Date(S.deep.end))} 出關`}
+let holdT=null,holdS=0;
+function holdStart(e){e.preventDefault();holdS=Date.now();const f=$('holdbtn').querySelector('i');clearInterval(holdT);holdT=setInterval(()=>{const p=Math.min(1,(Date.now()-holdS)/3000);f.style.width=p*100+'%';if(p>=1){holdEnd();finishDeep(false)}},50)}
+function holdEnd(){clearInterval(holdT);holdT=null;$('holdbtn').querySelector('i').style.width='0'}
+// ---------- 收工 ----------
+function renderShut(k){const d=D(k),t=D(shift(k,1)),items=[['覆盤三格寫完',revDone(d),'#review'],['明天的第一件要事寫好',!!(t.big3[0]&&t.big3[0].t.trim()),'#review'],['看過明天的行程',!!d.sh1,''],['信件、待辦都清空或記下來了',!!d.sh2,'']];
+  const done=items.filter(x=>x[1]).length,late=new Date().getHours()*60+new Date().getMinutes()>=hmMin(S.cfg.shut||'22:00');
+  $('shutnote').textContent=d.shut?`今天 ${d.shut} 已收工。接下來不想課業，好好休息。`:`建議 ${S.cfg.shut||'22:00'} 收工。完成 ${done}/4 項後說「收工」，心境 +30。`;
+  $('shutbox').style.borderColor=late&&!d.shut?'var(--gold)':'';
+  $('shutlist').innerHTML=items.map(([n,ok,href],i)=>`<label class="step${ok?' d':''}"><input type="checkbox" ${i<2?'disabled':`data-sh="${i-1}"`}${ok?' checked':''}><span>${n}${i<2&&!ok?` <a href="${href}">去寫</a>`:''}</span></label>`).join('');
+  const tm=((S.raw&&S.raw.events)||[]).filter(e=>dkey(new Date(e.start))===shift(k,1)&&!e.allDay&&!(S.rules.off[e.cal]));
+  $('tmrev').innerHTML=tm.length?`<div class="muted">明天：${tm.slice(0,8).map(e=>hm(new Date(e.start))+' '+esc(cleanT(e.title))).join('、')}${tm.length>8?'…':''}</div>`:'';
+  $('shutbtn').disabled=!!d.shut||done<2;$('shutbtn').textContent=d.shut?'今日已收工':'收工'}
+// ---------- 每週覆盤 ----------
+const AREAS=['學業','研究','身體','睡眠','感情','家人','朋友','玩樂'];
+const weekKey=k=>weekDays(k)[0];
+function renderWeek(){const wk=weekKey(TK()),pw=shift(wk,-7),W=S.weeks[wk]||{},P=S.weeks[pw]||{};
+  const cur=W.s||P.s||{};$('weeknote').textContent=`${wk.slice(5).replace('-','/')} 這週。每個面向 1–10 分，憑感覺打就好。${W.at?'已儲存，可以再修改。':'第一次儲存 +50。'}`;
+  if(!$('balin').contains(document.activeElement))$('balin').innerHTML=AREAS.map(a=>`<div class="bal"><span>${a}</span><input type="range" min="1" max="10" value="${cur[a]||5}" data-bal="${a}" aria-label="${a}"><b>${cur[a]||5}</b></div>`).join('');
+  if(document.activeElement!==$('wgood'))$('wgood').value=W.good||'';if(document.activeElement!==$('wnext'))$('wnext').value=W.next||'';
+  balRadar(W.s||null,P.s||null);
+  const wks=Array.from({length:8},(_,i)=>shift(wk,-7*(7-i)));
+  $('baltrend').innerHTML=`<tr><th></th>${wks.map(w=>`<th>${w.slice(5).replace('-','/')}</th>`).join('')}</tr>`+AREAS.map(a=>`<tr><td>${a}</td>${wks.map(w=>{const v=((S.weeks[w]||{}).s||{})[a];return`<td style="${v?`background:color-mix(in srgb,${v<=4?'var(--seal)':v>=8?'var(--jade)':'var(--gold)'} 22%,transparent)`:''}">${v||''}</td>`}).join('')}</tr>`).join('')}
+function balRadar(cur,prev){const n=8,cx=160,cy=150,r=105,pt=(i,f)=>{const an=-Math.PI/2+i*2*Math.PI/n;return[cx+r*f*Math.cos(an),cy+r*f*Math.sin(an)]};let s='';
+  for(const f of[.2,.4,.6,.8,1])s+=`<polygon points="${AREAS.map((_,i)=>pt(i,f).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
+  if(prev)s+=`<polygon points="${AREAS.map((a,i)=>pt(i,(prev[a]||0)/10).join(',')).join(' ')}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+  if(cur)s+=`<polygon points="${AREAS.map((a,i)=>pt(i,Math.max(.05,(cur[a]||0)/10)).join(',')).join(' ')}" fill="var(--seal)" fill-opacity=".18" stroke="var(--seal)" stroke-width="2.5"/>`;
+  AREAS.forEach((a,i)=>{const[x,y]=pt(i,1.2);s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="var(--ink)">${a}${cur&&cur[a]?' '+cur[a]:''}</text>`});
+  if(!cur)s+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" fill="var(--mute)">本週還沒打分數</text>`;$('balradar').innerHTML=s}
+function lastBalance(){const ks=Object.keys(S.weeks||{}).filter(w=>S.weeks[w].at).sort();const wk=weekKey(TK());const prev=ks.filter(w=>w<wk).pop()||ks.pop();return prev?S.weeks[prev].s:null}
+// ---------- 分心統計 ----------
+function renderDistract(){const L=(S.raw&&S.raw.logs)||null;if(!L){$('dsum').textContent='設定好捷徑攔截器並連上日曆後，這裡會統計你每次想打開分心 App 的時間。';$('dapps').innerHTML='';$('dhist').innerHTML='';$('dhistx').innerHTML='';return}
+  const wk=weekDays(TK()),pw=wk.map(w=>shift(w,-7)),pick=ws=>ws.flatMap(w=>(L[w]||[]).filter(x=>x.k==='d'));
+  const cur=pick(wk),prev=pick(pw),byApp={},byH=Array(24).fill(0);for(const x of cur){byApp[x.app]=(byApp[x.app]||0)+1;byH[+x.t.slice(0,2)]++}
+  const blocked=cur.filter(x=>x.b).length,peak=byH.indexOf(Math.max(...byH));
+  $('dsum').textContent=cur.length?`這週想打開分心 App ${cur.length} 次（閉關中擋下 ${blocked} 次）${prev.length?`，上週 ${prev.length} 次`:''}。最常發生在 ${peak}–${peak+1} 點。`:'這週還沒有攔截紀錄。';
+  const mx=Math.max(1,...Object.values(byApp));$('dapps').innerHTML=Object.entries(byApp).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`<div class="hb"><span>${esc(a)}</span><div class="bar"><i style="width:${n/mx*100}%;background:var(--seal)"></i></div><b>${n} 次</b></div>`).join('');
+  const hm2=Math.max(1,...byH);$('dhist').innerHTML=byH.map((n,h)=>`<i style="height:${n/hm2*100}%" title="${h} 點：${n} 次"></i>`).join('');$('dhistx').innerHTML=byH.map((_,h)=>`<span>${h%3===0?h:''}</span>`).join('')}
+// ---------- 名言庫 ----------
+const QTOP={study:'學業',research:'研究',body:'身體',sleep:'睡眠',love:'感情',family:'家人',friends:'朋友',fun:'玩樂',general:'通用'};
+function renderQuotes(){const q=S.raw&&S.raw.quotes;if(!$('qatp').options.length)$('qatp').innerHTML=Object.entries(QTOP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('qinfo').textContent=q?`內建 ${q.seed} 句、每週自動抓 ${q.fetched} 句${q.fetchedAt?'（'+q.fetchedAt+' 更新）':''}、你自己加的 ${q.user.length} 句。早晨會優先從上週分數最低的面向抽。`:'連上日曆接口後才能使用名言庫。';
+  $('qlist').innerHTML=q?q.user.map(x=>`<li><div><b>${esc(x.t)}</b><div class="meta"><span>${esc(x.a||'')}</span><span>${QTOP[x.topic]||''}</span></div></div><div class="ctl"><button class="x" data-qdel2="${esc(x.id)}">刪除</button></div></li>`).join(''):''}
+// ---------- 早晨 ----------
+let MORN=null;
+async function maybeMorning(force){const k=TK(),d=D(k);if(!force&&(!S.cfg.morning||d.morn||new Date().getHours()>=12||!S.cfg.gurl))return;
+  try{MORN=await gas({action:'morning',...(force==='another'?{another:1}:{})});d.morn=1;save();showMorning()}catch{}}
+function showMorning(){const m=MORN;if(!m||!m.quote)return;const now=new Date(),d=D(TK());
+  $('mdate').textContent=`${now.getMonth()+1}/${now.getDate()}（${WD[now.getDay()]}）早安`;$('mquote').textContent=m.quote.t;
+  $('mauthor').innerHTML='— '+esc(m.quote.a||'佚名')+(m.quote.src==='ZenQuotes'?' · <a href="https://zenquotes.io/" target="_blank" rel="noopener">ZenQuotes</a>':'');
+  $('mwhy').textContent=m.why?`今天的主題是「${m.quote.topic}」，因為${m.why}。`:'';
+  const first=(d.big3.find(x=>x.t&&x.t.trim())||{}).t,gs=allGoals().filter(g=>g.cat==='考試'&&dleft(g.due)>=0).slice(0,3);
+  $('mbody').innerHTML=(first?`<h3>第一件要事</h3><p style="margin:0;font-weight:700">${esc(first)}</p>`:'<h3>第一件要事</h3><p class="muted" style="margin:0">昨晚沒寫，先花一分鐘寫下今天的三要事。</p>')+
+    (gs.length?`<h3>考試倒數</h3>${gs.map(g=>`<div class="hb"><span style="grid-column:span 2">${esc(g.title)}</span><b>${studyLeft(g.due)} 時</b></div><div class="muted" style="font-size:12px;margin-top:-4px">實際 ${dlab(dleft(g.due))}</div>`).join('')}`:'');
+  $('morning').classList.add('on')}
+// ---------- 推送簡報給中樞（捷徑讀得到） ----------
+let briefT=null,lastBrief='';
+function schedBrief(){if(!S.cfg.gurl)return;clearTimeout(briefT);briefT=setTimeout(pushBrief,4000)}
+function pushBrief(){const k=TK(),late=new Date().getHours()>=18,first=((late?D(shift(k,1)):D(k)).big3.find(x=>x.t&&x.t.trim()&&!x.d)||{}).t||'';
+  const goals=allGoals().filter(g=>dleft(g.due)>=0).slice(0,3).map(g=>({t:g.title,d:dleft(g.due),h:g.cat==='考試'?studyLeft(g.due):null}));
+  const data=JSON.stringify({date:k,first,goals,focus:((AUTO()||{}).today||[]).slice(0,3),balance:lastBalance()});
+  if(data===lastBrief)return;lastBrief=data;gas({action:'brief',data}).catch(()=>{lastBrief=''})}
+function renderCfg(){const c=S.cfg;for(const[id,key]of[['cwake','wake'],['cshut','shut'],['cbuf','buffer']])if(document.activeElement!==$(id))$(id).value=c[key];
+  $('cusesc').checked=!!c.useSC;$('cmorn').checked=!!c.morning;if(document.activeElement!==$('rprot'))$('rprot').value=S.rules.protect||'';
+  $('cdsubj').innerHTML='<option value="">第一個科目</option>'+S.subjects.map(s=>`<option value="${s.id}"${c.deepSubj===s.id?' selected':''}>${esc(s.name)}</option>`).join('')}
+// ---------- 捷徑教學 ----------
+function renderGuide(){if(location.hash!=='#guide')return;$('guidebox').innerHTML=GUIDE()}
+function cp(label,val){return`<div class="code"><code>${esc(val)}</code><button class="sm" data-copy="${esc(val)}">複製</button></div>`}
+function GUIDE(){const g=S.cfg.gurl||'',ok=!!g,U=x=>ok?g+'&'+x:'（先到系統設定貼上日曆接口網址）';
+const A=t=>`<span class="act">${t}</span>`;
+return `<div class="row" style="justify-content:space-between"><h2>捷徑設定教學</h2><a class="btn sm" href="#setup" style="min-height:36px">回設定</a></div>
+<p class="note">修仙系統是網頁 App，iOS 不讓它直接控制專注模式、灰階或攔截其他 App，所以這些交給「捷徑」App。每個捷徑只要設定一次，名稱請照抄，修仙系統才叫得到。動作名稱用 iPhone 繁中介面，括號是英文介面。</p>
+${ok?'':'<div class="warnbox">還沒貼上日曆接口網址，下面的網址會是空的。先到「系統設定 → 日曆目標」貼上。</div>'}
+<div class="warnbox">需要 iOS 18 以上（鎖定畫面換按鈕）。每個「自動化」都要選 <b>立即執行</b>，並關掉「執行時通知」。</div>
+
+<h3>0. 先準備：專注模式與灰階</h3>
+<ol>
+<li>設定 → 專注模式 → 右上「+」→ 自訂 → 名稱打 <b>閉關</b>。</li>
+<li>允許通知：「人」選女朋友、家人；「App」不要選任何 App。</li>
+<li>「自訂畫面」→ 主畫面只勾一頁。先在主畫面做一頁，只放修仙系統、Anki、Claude、ChatGPT、CamScanner、Apple Music。</li>
+<li>「自訂畫面」→ 鎖定畫面：選一張閉關專用的鎖定畫面（下面第 6 步會在它上面放按鈕）。</li>
+<li>設定 → 輔助使用 → 顯示與文字大小 → 色彩濾鏡：選 <b>灰階</b>，然後把色彩濾鏡<b>關掉</b>。這樣捷徑開啟時就會是灰階。</li>
+</ol>
+
+<h3>1. 捷徑「修仙閉關」（開始閉關）</h3>
+<ol>
+<li>捷徑 App → 右上「+」→ 名稱改成 <b>修仙閉關</b>。</li>
+<li>點下方 ⓘ（捷徑詳細資訊），把「接收」設成 <b>文字</b>，「如果沒有輸入」選 <b>要求輸入 → 數字</b>（問「閉關幾分鐘？」）。</li>
+<li>加 ${A('取得 URL 的內容')}（Get Contents of URL），網址貼上下面這行，最後面再插入變數 ${A('捷徑輸入')}：${cp('',U('action=deep&src=shortcut&min='))}</li>
+<li>加 ${A('調整日期')}（Adjust Date）：${A('目前日期')} <b>加</b> ${A('捷徑輸入')} <b>分鐘</b>。</li>
+<li>加 ${A('設定專注模式')}（Set Focus）：<b>開啟「閉關」</b>，直到 → <b>時間</b> → 選上一步的 ${A('調整後的日期')}。</li>
+<li>加 ${A('設定色彩濾鏡')}（Set Color Filters）：<b>開啟</b>。</li>
+<li>加 ${A('開始計時器')}（Start Timer）：${A('捷徑輸入')} 分鐘。鎖定畫面和動態島會即時倒數。</li>
+<li>加 ${A('文字')}，內容放 ${A('調整後的日期')}；再加 ${A('儲存檔案')}（Save File）：關掉「詢問儲存位置」，路徑填 <b>xiuxian_deep.txt</b>，打開「覆寫」。攔截器會讀這個檔案判斷你是不是在閉關。</li>
+<li>最後加 ${A('打開 URL')}（Open URLs）：${cp('','webapp://')} 執行完會跳回修仙系統。</li>
+</ol>
+
+<h3>2. 捷徑「修仙出關」（提前出關）</h3>
+<ol>
+<li>${A('設定專注模式')}：<b>關閉「閉關」</b>。</li>
+<li>${A('設定色彩濾鏡')}：<b>關閉</b>。</li>
+<li>${A('文字')} 打 <b>2000-01-01 00:00</b> → ${A('儲存檔案')} xiuxian_deep.txt（覆寫）。</li>
+<li>${A('取得 URL 的內容')}：${cp('',U('action=deep&state=off'))}</li>
+<li>${A('打開 URL')}：webapp://</li>
+</ol>
+
+<h3>3. 自動化：閉關時間到自動恢復彩色</h3>
+<ol>
+<li>捷徑 App → 下方「自動化」→「+」→ <b>專注模式</b> → 選「閉關」→ 勾 <b>關閉時</b> → 立即執行。</li>
+<li>動作：${A('設定色彩濾鏡')} <b>關閉</b>。</li>
+</ol>
+
+<h3>4. 捷徑「修仙攔截」（攔截器本體）</h3>
+<ol>
+<li>新捷徑，名稱 <b>修仙攔截</b>，「接收」設成 <b>文字</b>（App 名稱會從自動化傳進來）。</li>
+<li>${A('取得檔案')}（Get File）：關掉「顯示文件選擇器」，路徑 <b>xiuxian_deep.txt</b>，關掉「找不到時發生錯誤」。</li>
+<li>${A('從輸入中取得日期')}（Get Dates from Input）→ 輸入選上一步的檔案。</li>
+<li>${A('取得日期之間的時間')}（Get Time Between Dates）：從 ${A('目前日期')} 到 ${A('日期')}，單位 <b>分鐘</b>。</li>
+<li>${A('如果')}（If）：${A('日期之間的時間')} <b>大於</b> 0：
+  <ol>
+  <li>${A('取得 URL 的內容')}：這行最後面插入 ${A('捷徑輸入')}：${cp('',U('action=log&blocked=1&app='))}</li>
+  <li>${A('顯示通知')}：閉關中，還剩 ${A('日期之間的時間')} 分。</li>
+  <li>${A('前往主畫面')}（Go to Home Screen）。想再嚴格一點，改成 ${A('打開 URL')} webapp://，直接把你送回修仙系統。</li>
+  </ol></li>
+<li>${A('否則')}（Otherwise）：${A('取得 URL 的內容')}：${cp('',U('action=log&blocked=0&app='))}（最後面插入 ${A('捷徑輸入')}）。不在閉關時只記錄、不擋，週覆盤會看到你一週想滑幾次。<br>想要「先打一句理由才放行」：在這裡加 ${A('要求輸入')}「為什麼要打開？」。</li>
+<li>${A('結束如果')}。</li>
+</ol>
+
+<h3>5. 自動化：每個分心 App 各做一個</h3>
+<ol>
+<li>自動化 →「+」→ <b>App</b> → 選 <b>Instagram</b> → 勾 <b>已打開</b> → 立即執行。</li>
+<li>動作：${A('文字')} 打 <b>Instagram</b> → ${A('執行捷徑')}（Run Shortcut）選「修仙攔截」，輸入選上面的文字。</li>
+<li>Threads、YouTube、Facebook 各做一個，文字改成那個 App 的名字（統計時會分開算）。LINE 有課業群組，建議不要加。</li>
+</ol>
+
+<h3>6. 鎖定畫面按鈕</h3>
+<ol>
+<li>新捷徑 <b>閉關選單</b>：${A('從清單中選擇')}（Choose from List），清單放 25、50、90 → ${A('執行捷徑')}「修仙閉關」，輸入選 ${A('所選項目')}。</li>
+<li>新捷徑 <b>今日任務</b>：${A('取得 URL 的內容')} ${cp('',U('action=today'))} → ${A('快速查看')}（Quick Look）或 ${A('顯示結果')}。會顯示第一件要事、考試可讀時數、閉關剩幾分。</li>
+<li>鎖定畫面長按 → 自訂 → 鎖定畫面 → 左下、右下按鈕按「−」移除 →「+」→ 搜尋 <b>捷徑</b> → 一個選「閉關選單」，另一個選「今日任務」。</li>
+<li>iPhone 15 Pro 以後的機型：設定 → 動作按鈕 → 捷徑 →「閉關選單」，一按就閉關。</li>
+</ol>
+
+<h3>7. 收工儀式</h3>
+<ol>
+<li>新捷徑 <b>修仙收工</b>：${A('設定專注模式')} 關閉「閉關」→ ${A('設定專注模式')} 開啟「個人」或你自己的休息模式，直到「明天 ${esc(S.cfg.wake||'07:30')}」→ ${A('顯示通知')}「收工！今天辛苦了」→ ${A('打開 URL')} webapp://。在修仙系統按「收工」時會自動執行它。</li>
+<li>自動化 → 特定時間 <b>${esc(S.cfg.shut||'22:00')}</b>、每天 → 立即執行 → ${A('顯示通知')}「該收工了：打開修仙系統完成收工儀式」。</li>
+</ol>
+
+<h3>8. 數位日落</h3>
+<ol>
+<li>自動化 → 特定時間：建議 <b>${(()=>{const b=hmMin(bedStr())-90;const x=(b+1440)%1440;return pad(Math.floor(x/60))+':'+pad(x%60)})()}</b>（就寢前 90 分鐘）、每天 → 立即執行。</li>
+<li>動作：${A('設定色彩濾鏡')} 開啟 → ${A('設定專注模式')} 開啟「睡眠」→ ${A('顯示通知')}「數位日落：寫完覆盤就睡」。</li>
+</ol>
+
+<h3>9. 早晨啟動（關第二次鬧鐘後）</h3>
+<ol>
+<li>新捷徑 <b>修仙早晨</b>：
+  <ol>
+  <li>${A('格式化日期')}（Format Date）：${A('目前日期')}，格式選「自訂」打 <b>yyyy-MM-dd</b>。</li>
+  <li>${A('附加到文字檔案')}（Append to Text File）：內容放 ${A('格式化的日期')}，檔案路徑 <b>xiuxian_alarm.txt</b>，打開「換行」。</li>
+  <li>${A('取得檔案')} xiuxian_alarm.txt → ${A('比對文字')}（Match Text），規則放 ${A('格式化的日期')} → ${A('計數')}（Count）。</li>
+  <li>${A('如果')} ${A('計數')} <b>等於 2</b>（只關一次就起床的話改成 1）：
+    <ol>
+    <li>${A('設定色彩濾鏡')} 關閉、${A('設定專注模式')} 關閉「睡眠」。</li>
+    <li>${A('取得 URL 的內容')}：${cp('',U('action=morning&wake=1'))}</li>
+    <li>${A('取得字典值')}：「quote」→ 再一個 ${A('取得字典值')}：「t」→ ${A('顯示通知')} 放這句名言（手機還鎖著時，鎖定畫面會先看到）。</li>
+    <li>${A('打開 URL')}：webapp://。修仙系統一打開就會跳出完整的早晨畫面：名言、第一件要事、考試可讀時數。</li>
+    </ol></li>
+  <li>${A('結束如果')}。</li>
+  </ol></li>
+<li>自動化 → <b>鬧鐘</b> → 選「任何」→ 勾 <b>已停止</b>（按「稍後提醒」不算）→ 立即執行 → ${A('執行捷徑')}「修仙早晨」。</li>
+<li>注意：手機鎖著時，iOS 可能要等你解鎖才打開修仙系統，通知會先出現。</li>
+</ol>
+
+<h3>10. 測試</h3>
+<ol>
+<li>在修仙系統按「閉關 25 分」→ 應該跳到捷徑、開專注模式、變灰階，然後回到修仙系統的閉關畫面。</li>
+<li>閉關中打開 Instagram → 應該被踢回主畫面，並跳出「還剩 xx 分」。</li>
+<li>按住「按住 3 秒出關」→ 恢復彩色、專注模式關閉。</li>
+<li>鎖定畫面按「今日任務」→ 跳出今天的重點。</li>
+<li>到「覆盤統計 → 分心統計」確認有記錄（連線更新後才會出現）。</li>
+</ol>`}
 function weekDays(k){const d=new Date(k+'T12:00'),off=(d.getDay()+6)%7;return Array.from({length:7},(_,i)=>shift(k,i-off))}
 function renderReview(k,v){
   const d=D(k);for(const x of['g','l','f']){const el=$('r'+x);if(document.activeElement!==el)el.value=(d.rev||{})[x]||''}
@@ -862,7 +1200,7 @@ function renderRun(){
 }
 
 function live(){
-  loveLive();
+  loveLive();deepLive();
   const r=S.run,k=TK(),now=Date.now();
   if(r&&r.k==='z'){$('nclock').textContent=clk(now-r.a);$('nbed').textContent=`${hm(new Date(r.a))} 入睡`;$('nalarm').textContent=''}
   else if(r&&r.k==='n'){$('nclock').textContent=clk(now-r.a);$('nbed').textContent=`${hm(new Date(r.a))} 開始小睡`;const al=S.cfg.napAlarm;$('nalarm').textContent=al?(now-r.a>=al*M?'時間到了，起來吧！':`鬧鐘 ${hm(new Date(r.a+al*M))}`):''}
@@ -879,7 +1217,8 @@ function live(){
 let lastDay=null;
 function tick(){
   const r=S.run,now=Date.now();
-  if(r&&r.k==='s'&&S.cfg.pomo.on&&now-r.a>=S.cfg.pomo.f*M){
+  if(S.deep&&now>=S.deep.end){finishDeep(true);return}
+  if(r&&r.k==='s'&&!r.deep&&S.cfg.pomo.on&&now-r.a>=S.cfg.pomo.f*M){
     const id=r.id,end=r.a+S.cfg.pomo.f*M;act(()=>{stopRaw(end);S.brk={id,until:end+S.cfg.pomo.b*M}});toast(`叮！番茄完成，休息 <b>${S.cfg.pomo.b}</b> 分鐘`,1);return}
   if(S.brk&&S.brk.until<=now&&!S.run){const id=S.brk.id;S.brk=null;toast(`休息結束，準備下一輪 ${esc(runName({k:'s',id}))}`);save();renderRun()}
   const k=TK();
@@ -914,6 +1253,12 @@ document.addEventListener('click',e=>{
   else if(ds.tob3!==undefined){const f=((AUTO()||{}).today||[])[+ds.tob3];const d=D(k),i=d.big3.findIndex(x=>!x.t.trim());if(i<0){toast('三要事已經寫滿了');return}act(()=>{d.big3[i].t=f;toast('已放進第 '+(i+1)+' 件要事')})}
   else if(ds.gdone)act(()=>{S.gdone[ds.gdone]=k;toast('叮！目標達成，悟性 <b>+50</b>',1)});
   else if(ds.gdel)act(()=>{S.goals=S.goals.filter(x=>x.id!==ds.gdel)});
+  else if(ds.deep)startDeep(+ds.deep,$('deeptask').value);
+  else if(ds.slotgo){const[a,b]=SLOTS[+ds.slotgo]||[];if(b)startDeep(Math.min(240,Math.round((b-Date.now())/M)),$('deeptask').value)}
+  else if(ds.slotcal){const[a,b]=SLOTS[+ds.slotcal]||[];if(!b)return;b.disabled=true;gas({action:'block',start:new Date(a).toISOString(),end:new Date(b).toISOString(),title:($('deeptask').value.trim()||nextGoal()||'深度工作')}).then(o=>{if(o.ok){toast('已寫進 Google 日曆');loadGoals(true)}else toast('寫入失敗：'+esc(o.error||''))}).catch(()=>toast('寫入失敗，請確認網路'))}
+  else if(ds.evprot)act(()=>{const e=(S.raw.events||[]).find(x=>x.id===ds.evprot);if(!e)return;if(isProt(e)){delete S.rules.prot[e.id];if(hit(e.title,kw(S.rules.protect)))toast('這個活動是被「保護關鍵字」保護的，要到設定裡改')}else S.rules.prot[e.id]=1});
+  else if(ds.qdel2)gas({action:'delquote',id:ds.qdel2}).then(()=>loadGoals(true));
+  else if(ds.copy){navigator.clipboard.writeText(ds.copy).then(()=>toast('已複製')).catch(()=>toast('無法複製，請長按選取'))}
   else if(ds.evp)act(()=>{delete S.rules.drop[ds.evp];S.rules.pick[ds.evp]=1;toast('已設為目標')});
   else if(ds.evd)act(()=>{delete S.rules.pick[ds.evd];S.rules.drop[ds.evd]=1;toast('已排除')});
   else if(ds.evr)act(()=>{delete S.rules.pick[ds.evr];delete S.rules.drop[ds.evr]});
@@ -926,6 +1271,9 @@ document.addEventListener('change',e=>{
   if(ds.b3c!==undefined)act(()=>{D(k).big3[+ds.b3c].d=el.checked?1:0;if(el.checked)toast(`要事 ${+ds.b3c+1} 完成`)});
   else if(ds.b3t!==undefined)act(()=>{D(k).big3[+ds.b3t].t=el.value.trim()},true);
   else if(ds.tm!==undefined)act(()=>{D(shift(k,1)).big3[+ds.tm].t=el.value.trim()},true);
+  else if(ds.sh!==undefined)act(()=>{D(k)['sh'+ds.sh]=el.checked?1:0});
+  else if(ds.busy)act(()=>{S.rules.busy[ds.busy]=el.checked});
+  else if(ds.bal){el.nextElementSibling.textContent=el.value}
   else if(ds.calt)act(()=>{if(el.checked)delete S.rules.off[ds.calt];else S.rules.off[ds.calt]=1});
   else if(ds.rule)act(()=>{S.rules[ds.rule]=el.value.trim()});
   else if(ds.gk)act(()=>{if(el.checked){S.gchk[ds.gk]=1;toast('準備進度 +1，悟性 <b>+5</b>')}else delete S.gchk[ds.gk]});
@@ -961,6 +1309,18 @@ $('gform').onsubmit=e=>{e.preventDefault();const n=$('gname').value.trim(),dt=$(
 $('lform').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim(),u=$('lurl').value.trim();if(!okUrl(u)){toast('網址要以 https:// 或 App 的 xxx:// 開頭');return}act(()=>S.links.push({id:uid(),name:n,url:u}));$('lname').value='';$('lurl').value=''};
 $('gkeybtn').onclick=()=>{const u=$('gurl').value.trim();if(u&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){$('gkmsg').textContent='網址要是 https://script.google.com/ 開頭';return}S.cfg.gurl=u;save();$('gkmsg').textContent=u?'已儲存，正在讀日曆…':'已清除';loadGoals(true)};
 $('evq').oninput=()=>renderEvents();
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.bal)e.target.nextElementSibling.textContent=e.target.value});
+$('holdbtn').addEventListener('pointerdown',holdStart);for(const ev of['pointerup','pointerleave','pointercancel'])$('holdbtn').addEventListener(ev,holdEnd);
+$('shutbtn').onclick=()=>{const k=TK();act(()=>{D(k).shut=hm(new Date());toast('叮！收工。今天辛苦了，心境 <b>+30</b>',1)});pushBrief();runSC('修仙收工')};
+$('wsave').onclick=()=>{const wk=weekKey(TK()),s={};for(const el of document.querySelectorAll('[data-bal]'))s[el.dataset.bal]=+el.value;const first=!(S.weeks[wk]&&S.weeks[wk].at);act(()=>{S.weeks[wk]={s,good:$('wgood').value.trim(),next:$('wnext').value.trim(),at:Date.now()};toast(first?'叮！本週覆盤完成，心境 <b>+50</b>':'已更新本週覆盤',1)});lastBrief='';pushBrief()};
+$('mgo').onclick=()=>$('morning').classList.remove('on');
+$('manother').onclick=()=>maybeMorning('another');
+$('qaform').onsubmit=e=>{e.preventDefault();const t=$('qat').value.trim();if(!t)return;gas({action:'addquote',t,a:$('qaa').value.trim(),topic:$('qatp').value}).then(o=>{if(o.ok){$('qat').value='';$('qaa').value='';toast('已加入名言庫');loadGoals(true)}else toast('加入失敗')}).catch(()=>toast('加入失敗，請確認已連上日曆接口'))};
+$('qfetch').onclick=()=>gas({action:'fetchquotes'}).then(o=>{toast(o.ok?`抓到 ${o.n} 句新名言`:'暫時抓不到，等一下再試');loadGoals(true)}).catch(()=>toast('連線失敗'));
+$('cwake').onchange=e=>act(()=>{S.cfg.wake=e.target.value||'07:30'});$('cshut').onchange=e=>act(()=>{S.cfg.shut=e.target.value||'22:00'});
+$('cbuf').onchange=e=>act(()=>{S.cfg.buffer=Math.max(0,Math.min(8,+e.target.value||0))});$('cdsubj').onchange=e=>act(()=>{S.cfg.deepSubj=e.target.value});
+$('cusesc').onchange=e=>act(()=>{S.cfg.useSC=e.target.checked});$('cmorn').onchange=e=>act(()=>{S.cfg.morning=e.target.checked});
+addEventListener('hashchange',renderGuide);
 $('rreset').onclick=()=>act(()=>{const o=S.rules;S.rules=Object.assign(DEFRULES(),{off:{},pick:o.pick,drop:o.drop});toast('規則已還原預設（手動挑的活動保留）')});
 $('lvname').onchange=e=>act(()=>{S.cfg.loveName=e.target.value.trim()});
 $('lvdate').onchange=e=>act(()=>{S.cfg.love=e.target.value});
@@ -997,17 +1357,17 @@ let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='�
   S=fresh();armed=0;$('reset').textContent='清除所有進度';save();render();$('setmsg').textContent='已重置。'};
 
 // ticks on ring
-setTimeout(loadGoals,50);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadGoals()});
+setTimeout(loadGoals,50);document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderDeep()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadGoals()});
 $('ticks').innerHTML=Array.from({length:9},(_,i)=>{const a=(i/9)*2*Math.PI-Math.PI/2;return`<circle cx="${100+70*Math.cos(a)}" cy="${100+70*Math.sin(a)}" r="2.2" fill="var(--jade)" opacity=".45"/>`}).join('');
 
 // routing
-const VIEWS=['today','focus','review','quest','shop','ach','setup'];
+const VIEWS=['today','focus','review','quest','shop','ach','setup','guide'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
 addEventListener('hashchange',route);route();
 
 // persistence (on-device)
 function local(){try{localStorage.setItem('xiuxian',JSON.stringify(S))}catch{}}
-function save(){S.at=Date.now();local()}
+function save(){S.at=Date.now();local();schedBrief()}
 try{const l=localStorage.getItem('xiuxian');if(l){QUIET=true;S=migrate(JSON.parse(l));QUIET=false}}catch{QUIET=false}
 QUIET=true;settle(TK());QUIET=false;render();setInterval(tick,1000);
 $('sync').textContent='資料存在這支手機';
