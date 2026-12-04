@@ -208,6 +208,15 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .code{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;margin:6px 0}
 .code code{flex:1;font-size:12px;overflow-wrap:anywhere}
 .warnbox{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.panel[data-fk] h2{cursor:pointer;-webkit-user-select:none;user-select:none}
+.panel[data-fk] h2::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 0 4px 10px;transition:transform .2s}
+.panel.folded h2::after{transform:rotate(-45deg);margin-bottom:1px}
+.panel.folded{padding-bottom:clamp(10px,1.6vw,14px)}
+.panel.folded>:not(:first-child){display:none!important}
+.panel.folded>:first-child h2,.panel.folded>h2:first-child{margin-bottom:0}
+.donegrp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mute);font-size:15px}
+.quest{border-left:5px solid var(--qc,var(--line))}
+.qdue{font-weight:700;color:var(--qc)}
 #runbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 18px;display:none;gap:12px;align-items:center;box-shadow:0 10px 40px #0005;width:min(94vw,560px)}
 #runbar.on{display:flex}
 #runbar .rn{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -431,7 +440,8 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   <div class="panel">
     <h2>主線任務</h2>
     <p class="note">一次性的大目標（像 OKR 裡的 Objective），可以拆成里程碑。每個里程碑 +10，整個任務完成時拿全額獎勵。</p>
-    <form class="grid4" id="qform"><input type="text" id="qname" placeholder="例如：投出暑期研究申請" required maxlength="60" style="grid-column:span 2"><input type="number" id="qxp" value="300" min="10" max="5000" aria-label="修為"><select id="qattr" aria-label="屬性"></select><button class="main" style="grid-column:1/-1">接取任務</button></form>
+    <form class="grid4" id="qform"><input type="text" id="qname" placeholder="例如：投出暑期研究申請" required maxlength="60" style="grid-column:span 2"><label class="f">截止日（選填）<input type="date" id="qdue"></label><label class="f">修為<input type="number" id="qxp" value="300" min="10" max="5000"></label><label class="f">屬性<select id="qattr"></select></label><button class="main" style="grid-column:1/-1">接取任務</button></form>
+    <p class="muted">有截止日的主線會出現在「今日修煉」的目標倒數裡。在截止日前完成，額外 +20% 修為。</p>
     <div id="quests" class="mt"></div>
   </div>
 </section>
@@ -488,7 +498,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   <div class="cols">
     <div class="panel">
       <h2>每日任務</h2>
-      <p class="note">可以上下排序、修改或刪除。改動只影響今天以後；之前拿到的修為都會保留。</p>
+      <p class="note">小提示：每個區塊的標題都可以點一下收起來。<br>可以上下排序、修改、刪除，或<b>暫停</b>最近不是重點的任務：暫停期間不會出現在今日清單，也不算完成率；恢復後連勝接著算。改動只影響今天以後，之前拿到的修為都會保留。</p>
       <ul class="ed" id="tasked"></ul>
     </div>
     <div class="panel">
@@ -656,12 +666,15 @@ function metric(t,k){const d=R(k),done=(d.done||{})[t.id];
   return{met:!!done&&!done.mini,txt:'',p:done?1:0};
 }
 
+const pausedOn=(t,k)=>(t.pauses||[]).some(p=>k>=p.a&&(!p.b||k<p.b));
+const activeOn=k=>S.tasks.filter(t=>!pausedOn(t,k));
 let QUIET=false;
 function settle(k){const d=D(k);let ch=false;
-  for(const t of S.tasks){if(t.type==='check')continue;const m=metric(t,k),cur=d.done[t.id];
+  const AT=activeOn(k);
+  for(const t of AT){if(t.type==='check')continue;const m=metric(t,k),cur=d.done[t.id];
     if(m.met&&(!cur||cur.mini)){d.done[t.id]={xp:t.xp,attr:t.attr};ch=true;if(!QUIET&&k===TK())toast(`叮！【${esc(t.name)}】達標，${ATTR[t.attr]} <b>+${t.xp}</b>`)}
     else if(!m.met&&cur&&!cur.mini){delete d.done[t.id];ch=true}}
-  const full=S.tasks.length>0&&S.tasks.every(t=>d.done[t.id]&&!d.done[t.id].mini);
+  const full=AT.length>0&&AT.every(t=>d.done[t.id]&&!d.done[t.id].mini);
   if(full&&!d.bonus){d.bonus=20+hash(k)%61;ch=true;if(!QUIET)toast(`叮！今日任務全數完成，觸發【天降機緣】，修為 <b>+${d.bonus}</b>！`,1)}
   if(!full&&d.bonus){d.bonus=0;ch=true}
   return ch}
@@ -687,7 +700,7 @@ function derive(){
   for(const key in S.gdone||{}){total+=50;a.wis+=50}
   for(const d of Object.values(S.days)){for(const x of d.deeps||[])if(x.done){total+=20;a.mind+=20}if(d.shut){total+=30;a.mind+=30}}
   for(const w of Object.values(S.weeks||{}))if(w.at){total+=50;a.mind+=50}
-  for(const q of S.quests){for(const s of q.steps||[])if(s.d){total+=10;a[q.attr]=(a[q.attr]||0)+10}if(q.done){a[q.attr]=(a[q.attr]||0)+q.xp;total+=q.xp;qdone++}}
+  for(const q of S.quests){for(const s of q.steps||[])if(s.d){total+=10;a[q.attr]=(a[q.attr]||0)+10}if(q.done){a[q.attr]=(a[q.attr]||0)+q.xp;total+=q.xp;qdone++;if(q.due&&q.done<=q.due){const bo=Math.round(q.xp*.2);a[q.attr]+=bo;total+=bo}}}
   let L=0,rest=total;while(rest>=need(L)){rest-=need(L);L++}
   const set=new Set(ckDays);let streak=0,k=TK();if(!set.has(k))k=shift(k,-1);while(set.has(k)){streak++;k=shift(k,-1)}
   let bestStreak=0,run=0,prev=null;for(const c of ckDays.sort()){run=prev&&shift(prev,1)===c?run+1:1;bestStreak=Math.max(bestStreak,run);prev=c}
@@ -737,7 +750,7 @@ function radar(a){const keys=Object.keys(ATTR),vals=keys.map(k=>Math.floor((a[k]
 function rowTask(t,k){
   const d=R(k),done=(d.done||{})[t.id],m=metric(t,k),p=Math.min(100,Math.round((m.p||0)*100));
   const yd=(R(shift(k,-1)).done||{})[t.id];
-  let st=0,c=done?k:shift(k,-1);while((R(c).done||{})[t.id]){st++;c=shift(c,-1)}
+  let st=0,c=done?k:shift(k,-1),guard=0;while(guard++<400){if(pausedOn(t,c)){c=shift(c,-1);continue}if(!(R(c).done||{})[t.id])break;st++;c=shift(c,-1)}
   const running=S.run&&((t.type==='timer'&&S.run.k==='t'&&S.run.id===t.id)||(t.type==='study'&&S.run.k==='s'&&(!t.subj||S.run.id===t.subj)));
   let ctl='';
   if(t.type==='count')ctl=`<button class="sm" data-dec="${t.id}" aria-label="減一">−</button><span class="cnt">${(d.cnt||{})[t.id]||0}</span><button class="sm main" data-inc="${t.id}" aria-label="加一">+1</button>`;
@@ -751,7 +764,7 @@ function rowTask(t,k){
   const dot=t.type==='check'?`<button class="dot${done&&!done.mini?' ok':done?' mini':''}" data-chk="${t.id}" aria-label="完成 ${esc(t.name)}" aria-pressed="${!!done}"><span>${done&&!done.mini?'✓':''}</span></button>`
     :`<div class="dot${done&&!done.mini?' ok':done?' mini':''}" style="--p:${p}%"><span>${done&&!done.mini?'✓':p+'%'}</span></div>`;
   let recent=false;for(let i=2;i<=7;i++)if((R(shift(k,-i)).done||{})[t.id])recent=true;
-  const alarm=!done&&!yd&&k===TK()&&recent?'<span class="alarm">昨天斷了，今天別再錯過</span>':'';
+  const alarm=!done&&!yd&&!pausedOn(t,shift(k,-1))&&k===TK()&&recent?'<span class="alarm">昨天斷了，今天別再錯過</span>':'';
   return`<li class="q${done?' done':''}">${dot}<div><div class="qn">${esc(t.name)}</div>
    <div class="meta"><span class="xp">+${done&&done.mini?done.xp:t.xp}</span><span>${ATTR[t.attr]}</span>${m.txt?`<span data-mt="${t.id}">${esc(m.txt)}</span>`:''}${st?`<span class="flame">連續 ${st} 天</span>`:''}${alarm}${done&&done.mini?'<span>已保底</span>':''}</div>
    ${t.cue?`<div class="cue">在 <b>${esc(t.cue)}</b> 時做</div>`:''}
@@ -772,19 +785,21 @@ function render(){
   radar(v.a);
   // TODAY
   $('big3').innerHTML=td.big3.map((x,i)=>`<div class="b3"><input type="checkbox" data-b3c="${i}"${x.d?' checked':''} aria-label="完成第 ${i+1} 件"><input type="text" data-b3t="${i}" value="${esc(x.t)}" placeholder="${['最重要的一件事','第二件','第三件'][i]}" maxlength="60"></div>`).join('')+(b3Done(td)?'<p class="flame" style="margin:6px 0 0">三要事全清 +30</p>':'');
-  const dn=S.tasks.filter(t=>td.done[t.id]&&!td.done[t.id].mini).length,mn=S.tasks.filter(t=>td.done[t.id]&&td.done[t.id].mini).length;
-  $('dprog').textContent=`${dn} / ${S.tasks.length} 達標${mn?` · ${mn} 保底`:''}${td.bonus?` · 機緣 +${td.bonus}`:''}`;
+  const AT=activeOn(k),PT=S.tasks.filter(t=>pausedOn(t,k));
+  const dn=AT.filter(t=>td.done[t.id]&&!td.done[t.id].mini).length,mn=AT.filter(t=>td.done[t.id]&&td.done[t.id].mini).length;
+  $('dprog').textContent=`${dn} / ${AT.length} 達標${mn?` · ${mn} 保底`:''}${td.bonus?` · 機緣 +${td.bonus}`:''}`;
   const z=sleepOf(k);
-  $('todaykpi').innerHTML=[[fm(sesMs(k,'s')/M),'讀書'],[z?z.h.toFixed(1)+' 時':'—','昨晚睡眠'],[Math.round(dn/Math.max(1,S.tasks.length)*100)+'%','完成率'],[dayXp(k),'今日修為']].map(([b,s],i)=>`<div class="kpi"><b${i===0?' data-live="studytoday"':''}>${esc(b)}</b><span>${s}</span></div>`).join('');
-  const left=S.tasks.filter(t=>!td.done[t.id]);
+  $('todaykpi').innerHTML=[[fm(sesMs(k,'s')/M),'讀書'],[z?z.h.toFixed(1)+' 時':'—','昨晚睡眠'],[Math.round(dn/Math.max(1,AT.length)*100)+'%','完成率'],[dayXp(k),'今日修為']].map(([b,s],i)=>`<div class="kpi"><b${i===0?' data-live="studytoday"':''}>${esc(b)}</b><span>${s}</span></div>`).join('');
+  const left=AT.filter(t=>!td.done[t.id]);
   $('hint').textContent=left.length?`還差 ${left.length} 項就能觸發天降機緣。`+(left[0]?`下一步：${left[0].name}${left[0].cue?`（${left[0].cue}）`:''}。`:''):'今日任務全數達標，記得睡前覆盤。';
-  $('daily').innerHTML=S.tasks.length?S.tasks.map(t=>rowTask(t,k)).join(''):'<li class="muted">沒有每日任務，到「系統設定」新增。</li>';
+  const UN=AT.filter(t=>!td.done[t.id]),DN=AT.filter(t=>td.done[t.id]);
+  $('daily').innerHTML=(AT.length?UN.map(t=>rowTask(t,k)).join('')+(DN.length?`<li style="display:block"><details class="donegrp" data-dg="1"${S.cfg.showDone?' open':''}><summary>已完成（${DN.length}）</summary><ul>${DN.map(t=>rowTask(t,k)).join('')}</ul></details></li>`:'')+(!UN.length&&DN.length?'<li class="muted" style="display:block">今天的任務全部完成了。</li>':''):'<li class="muted">沒有進行中的每日任務，到「系統設定」新增或恢復。</li>')+(PT.length?`<li style="display:block;padding-top:12px"><details><summary class="muted" style="min-height:40px;display:flex;align-items:center;cursor:pointer">暫停中的任務（${PT.length}）</summary>${PT.map(t=>{const p=(t.pauses||[]).slice(-1)[0]||{};return`<div class="ses"><span>${esc(t.name)}</span><span class="muted">${p.a?p.a.slice(5).replace('-','/')+' 起暫停':''}</span><button class="sm" data-resume="${t.id}">恢復</button></div>`}).join('')}</details></li>`:'');
   renderFocus(k);renderReview(k,v);renderQuests();renderShop(v);
   const on=achSet(v);$('achn').textContent=`已解鎖 ${on.size} / ${ACH.length}`;
   $('ach').innerHTML=ACH.map(([n,d])=>`<li class="${on.has(n)?'on':'off'}"><b>${on.has(n)?'★ ':''}${n}</b><span>${d}</span></li>`).join('');
   renderGoals(k);renderLinks();renderMail();renderEvents();renderRules();
   renderSlots();renderShut(k);renderWeek();renderDistract();renderQuotes();renderCfg();renderGuide();renderDeep();
-  renderSetup();renderRun();
+  renderSetup();renderRun();if(typeof applyFolds==='function')applyFolds();
 }
 
 function renderFocus(k){
@@ -857,7 +872,9 @@ function renderGoals(k){
   const gs=allGoals(),au=AUTO();
   const src=au?`根據 Google 日曆分析 · ${esc(au.date||'')} 更新${au.date&&au.date!==dkey(new Date())?'（不是今天的版本）':''}`:(GERR||'還沒有日曆目標，可以先在「主線任務」自己加。');
   $('gsrc').innerHTML=src;$('gsrc2').innerHTML=src;
-  $('gl').innerHTML=gs.length?gs.slice(0,4).map(g=>{const d=dleft(g.due),pr=gprog(g);return`<a class="gc" href="#quest" style="--gc:${gcol(d)}">${ddHtml(g,d)}<span class="gt">${esc(g.title)}</span><span class="gw">${g.cat==='考試'&&d>=0?`<span>實際 ${dlab(d)}</span>`:''}<span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</span>${pr!==null?`<div class="bar"><i style="width:${pr*100}%"></i></div>`:''}</a>`}).join(''):'<p class="muted">目前沒有倒數中的目標。</p>';
+  const qg=S.quests.filter(q=>!q.done&&q.due).map(q=>{const st=q.steps||[];return{id:'q'+q.id,title:q.name,due:q.due+'T23:59:00',cat:'主線',qp:st.length?st.filter(x=>x.d).length/st.length:null}}).filter(g=>dleft(g.due)>=-3);
+  const gl=[...gs,...qg].sort((a,b)=>new Date(a.due)-new Date(b.due));
+  $('gl').innerHTML=gl.length?gl.slice(0,5).map(g=>{const d=dleft(g.due),pr=g.cat==='主線'?g.qp:gprog(g);return`<a class="gc" href="#quest" style="--gc:${gcol(d)}">${ddHtml(g,d)}<span class="gt">${esc(g.title)}</span><span class="gw">${g.cat==='考試'&&d>=0?`<span>實際 ${dlab(d)}</span>`:''}<span>${fmtDue(g.due)}</span>${g.cat?`<span>${esc(g.cat)}</span>`:''}${pr!==null?`<span>準備 ${Math.round(pr*100)}%</span>`:''}</span>${pr!==null?`<div class="bar"><i style="width:${pr*100}%"></i></div>`:''}</a>`}).join(''):'<p class="muted">目前沒有倒數中的目標。</p>';
   const foc=au&&au.date===dkey(new Date())&&Array.isArray(au.today)?au.today:[];
   $('gfocus').innerHTML=foc.length?`<h3>今日焦點</h3><ul class="focus">${foc.map((f,i)=>`<li><span>${esc(f)}</span><button class="sm" data-tob3="${i}">放進三要事</button></li>`).join('')}</ul>`:'';
   $('gsum').textContent=au&&au.summary?au.summary:'';
@@ -1145,11 +1162,11 @@ function renderReview(k,v){
   const tk=D(shift(k,1));
   $('tmr').innerHTML=tk.big3.map((x,i)=>`<input type="text" data-tm="${i}" value="${esc(x.t)}" placeholder="明天第 ${i+1} 件" maxlength="60"${i===0?' style="grid-column:1/-1"':''}>`).join('');
   const wk=weekDays(k);let poss=0,got=0;
-  for(const w of wk){if(w>k)break;if(!S.days[w]||(w<k&&!Object.keys(S.days[w].done||{}).length&&!S.days[w].ck))continue;const dd=R(w).done||{};poss+=S.tasks.length;for(const t of S.tasks){const x=dd[t.id];if(x)got+=x.mini?.5:1}}
+  for(const w of wk){if(w>k)break;if(!S.days[w]||(w<k&&!Object.keys(S.days[w].done||{}).length&&!S.days[w].ck))continue;const dd=R(w).done||{},AW=activeOn(w);poss+=AW.length;for(const t of AW){const x=dd[t.id];if(x)got+=x.mini?.5:1}}
   const rate=poss?Math.round(got/poss*100):0;
   let wStudy=0,wSleep=[],wXp=0;for(const w of wk){if(w>k)break;wStudy+=sesMs(w,'s');const z=sleepOf(w);if(z)wSleep.push(z.h);wXp+=dayXp(w)}
   $('weekkpi').innerHTML=[[rate+'%','執行率',rate>=85?'var(--jade)':rate>=60?'var(--gold)':'var(--seal)'],[fm(wStudy/M),'本週讀書'],[wSleep.length?(wSleep.reduce((a,b)=>a+b,0)/wSleep.length).toFixed(1)+' 時':'—','平均睡眠'],[wXp,'本週修為']].map(([b,s,c])=>`<div class="kpi"><b${c?` style="color:${c}"`:''}>${esc(b)}</b><span>${s}</span></div>`).join('');
-  $('chain').innerHTML=`<tr><th>任務</th>${wk.map(w=>`<th>${WD[new Date(w+'T12:00').getDay()]}</th>`).join('')}</tr>`+S.tasks.map(t=>`<tr><td>${esc(t.name)}</td>${wk.map(w=>{if(w>k)return'<td><i class="fu"></i></td>';const x=(R(w).done||{})[t.id];return`<td><i class="${x?(x.mini?'mi':'ok'):''}"></i></td>`}).join('')}</tr>`).join('');
+  $('chain').innerHTML=`<tr><th>任務</th>${wk.map(w=>`<th>${WD[new Date(w+'T12:00').getDay()]}</th>`).join('')}</tr>`+S.tasks.filter(t=>!pausedOn(t,k)).map(t=>`<tr><td>${esc(t.name)}</td>${wk.map(w=>{if(w>k||pausedOn(t,w))return'<td><i class="fu"></i></td>';const x=(R(w).done||{})[t.id];return`<td><i class="${x?(x.mini?'mi':'ok'):''}"></i></td>`}).join('')}</tr>`).join('');
   const bys=S.subjects.map(s=>({s,ms:wk.filter(w=>w<=k).reduce((a,w)=>a+sesMs(w,'s',s.id),0)}));const mx=Math.max(1,...bys.map(x=>x.ms));
   $('wkstudy').innerHTML=bys.map(({s,ms})=>`<div class="hb"><span>${esc(s.name)}</span><div class="bar"><i style="width:${ms/mx*100}%;background:${col(s.c)}"></i></div><b>${fm(ms/M)}</b></div>`).join('')||'<p class="muted">沒有科目。</p>';
   const st=S.tasks.find(t=>t.type==='sleep'),tg=st?st.target:7;
@@ -1165,12 +1182,13 @@ function renderReview(k,v){
 }
 
 function renderQuests(){
-  const qs=[...S.quests].sort((a,b)=>!!a.done-!!b.done);
-  $('quests').innerHTML=qs.length?qs.map(q=>{const st=q.steps||[],dn=st.filter(s=>s.d).length;return`<div class="quest${q.done?' done':''}">
-   <div class="row"><div><div class="qn">${esc(q.name)}</div><div class="meta"><span class="xp">+${q.xp}</span><span>${ATTR[q.attr]||''}</span>${st.length?`<span>里程碑 ${dn}/${st.length}</span>`:''}${q.done?`<span>完成於 ${esc(q.done)}</span>`:''}</div></div>
+  const qs=[...S.quests].sort((a,b)=>(!!a.done-!!b.done)||((a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0));
+  $('quests').innerHTML=qs.length?qs.map(q=>{const st=q.steps||[],dn=st.filter(s=>s.d).length,dd=q.due&&!q.done?dleft(q.due+'T23:59:00'):null;return`<div class="quest${q.done?' done':''}"${dd!==null?` style="--qc:${gcol(Math.max(0,dd))}"`:''}>
+   <div class="row"><div><div class="qn">${esc(q.name)}</div><div class="meta"><span class="xp">+${q.xp}</span><span>${ATTR[q.attr]||''}</span>${st.length?`<span>里程碑 ${dn}/${st.length}</span>`:''}${dd!==null?`<span class="qdue">${dd<0?'已過 '+(-dd)+' 天':dlab(dd)} · ${fmtDue(q.due+'T23:59:00')}</span>`:''}${q.done?`<span>完成於 ${esc(q.done)}${q.due&&q.done<=q.due?' · 準時':''}</span>`:''}</div></div>
    <div class="ctl">${q.done?`<button class="x" data-qundo="${q.id}">撤銷</button>`:`<button class="sm main" data-qdone="${q.id}">完成任務</button>`}<button class="x" data-qdel="${q.id}" aria-label="刪除任務">刪除</button></div></div>
    ${st.length?`<div class="bar"><i style="width:${dn/st.length*100}%"></i></div>`:''}
    ${st.map((s,i)=>`<label class="step${s.d?' d':''}"><input type="checkbox" data-qs="${q.id}" data-i="${i}"${s.d?' checked':''}><span>${esc(s.t)}</span><button type="button" class="x" data-qsdel="${q.id}" data-i="${i}" aria-label="刪除里程碑">✕</button></label>`).join('')}
+   ${q.done?'':`<label class="row muted" style="gap:8px;margin-top:6px;font-size:14px">截止日<input type="date" data-qdue="${q.id}" value="${esc(q.due||'')}" style="width:auto;min-height:36px"></label>`}
    ${q.done?'':`<form class="row" data-qstep="${q.id}" style="flex-wrap:nowrap;margin-top:6px"><input type="text" placeholder="新增里程碑" maxlength="60" required><button class="sm">加入</button></form>`}</div>`}).join(''):'<p class="muted">沒有主線任務，接一個吧。</p>';
 }
 
@@ -1182,7 +1200,7 @@ function renderShop(v){
 
 function tdesc(t){if(t.type==='count')return`${t.target} ${t.unit||'次'}`;if(t.type==='timer')return`計時 ${t.target} 分`;if(t.type==='study')return`讀書 ${t.target} 分${t.subj?'（'+((S.subjects.find(s=>s.id===t.subj)||{}).name||'?')+'）':''}`;if(t.type==='nap')return`午睡 ${t.target}${t.max?'–'+t.max:'+'} 分`;if(t.type==='sleep')return`睡 ${t.target} 時、${t.bed||'--'} 前`;return'勾選'}
 function renderSetup(){
-  $('tasked').innerHTML=S.tasks.map((t,i)=>`<li><div><b>${esc(t.name)}</b><div class="meta"><span>${tdesc(t)}</span><span>${ATTR[t.attr]}</span><span class="xp">+${t.xp}</span></div></div><div class="ctl"><button data-up="${i}" aria-label="上移"${i?'':' disabled'}>↑</button><button data-down="${i}" aria-label="下移"${i<S.tasks.length-1?'':' disabled'}>↓</button><button data-edit="${t.id}">修改</button><button data-del="${t.id}" class="warn">刪除</button></div></li>`).join('');
+  $('tasked').innerHTML=S.tasks.map((t,i)=>`<li${pausedOn(t,TK())?' style="opacity:.55"':''}><div><b>${esc(t.name)}</b>${pausedOn(t,TK())?'<span class="chip">暫停中</span>':''}<div class="meta"><span>${tdesc(t)}</span><span>${ATTR[t.attr]}</span><span class="xp">+${t.xp}</span></div></div><div class="ctl"><button data-up="${i}" aria-label="上移"${i?'':' disabled'}>↑</button><button data-down="${i}" aria-label="下移"${i<S.tasks.length-1?'':' disabled'}>↓</button>${pausedOn(t,TK())?`<button data-resume="${t.id}">恢復</button>`:`<button data-pause="${t.id}">暫停</button>`}<button data-edit="${t.id}">修改</button><button data-del="${t.id}" class="warn">刪除</button></div></li>`).join('');
   $('subed').innerHTML=S.subjects.map(s=>`<li><div class="row" style="flex-wrap:nowrap"><input type="color" value="${col(s.c)}" data-sc="${s.id}" aria-label="顏色" style="flex:none"><input type="text" value="${esc(s.name)}" data-sn="${s.id}" maxlength="20" aria-label="科目名稱"></div><div class="ctl"><button data-sdel="${s.id}" class="warn">刪除</button></div></li>`).join('');
   const sv=$('tsubj').value;$('tsubj').innerHTML='<option value="">全部科目</option>'+S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('tsubj').value=sv;
   if(document.activeElement!==$('gurl'))$('gurl').value=S.cfg.gurl||'';
@@ -1243,7 +1261,7 @@ document.addEventListener('click',e=>{
   else if(ds.mini)act(()=>{const t=S.tasks.find(x=>x.id===ds.mini);D(k).done[t.id]={xp:miniXp(t.xp),attr:t.attr,mini:1};toast(`保底完成【${esc(t.name)}】：${esc(t.mini)}，連勝保住了`)});
   else if(ds.unmini)act(()=>{delete D(k).done[ds.unmini]});
   else if(ds.dses)act(()=>{D(k).ses.splice(+ds.dses,1);settle(k)});
-  else if(ds.qdone)act(()=>{const q=S.quests.find(x=>x.id===ds.qdone);q.done=k;toast(`叮！主線任務【${esc(q.name)}】完成，修為 <b>+${q.xp}</b>`,1)});
+  else if(ds.qdone)act(()=>{const q=S.quests.find(x=>x.id===ds.qdone);q.done=k;const on=q.due&&k<=q.due;toast(`叮！主線任務【${esc(q.name)}】完成，修為 <b>+${q.xp}</b>${on?`，準時完成再 <b>+${Math.round(q.xp*.2)}</b>`:''}`,1)});
   else if(ds.qundo)act(()=>{S.quests.find(x=>x.id===ds.qundo).done=null});
   else if(ds.qdel){if(b.dataset.arm){act(()=>{S.quests=S.quests.filter(x=>x.id!==ds.qdel)})}else{b.dataset.arm=1;b.textContent='再按一次刪除';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='刪除'}},3000)}}
   else if(ds.qsdel){e.preventDefault();act(()=>{S.quests.find(x=>x.id===ds.qsdel).steps.splice(+ds.i,1)})}
@@ -1251,6 +1269,8 @@ document.addEventListener('click',e=>{
   else if(ds.rdel)act(()=>{S.rewards=S.rewards.filter(x=>x.id!==ds.rdel)});
   else if(ds.up||ds.down){const i=+(ds.up||ds.down),j=ds.up?i-1:i+1;act(()=>{[S.tasks[i],S.tasks[j]]=[S.tasks[j],S.tasks[i]]})}
   else if(ds.edit)loadTask(ds.edit);
+  else if(ds.pause)act(()=>{const t=S.tasks.find(x=>x.id===ds.pause);if(!t)return;t.pauses=t.pauses||[];t.pauses.push({a:k,b:null});toast(`已暫停【${esc(t.name)}】，想回來時到這裡按「恢復」`)});
+  else if(ds.resume)act(()=>{const t=S.tasks.find(x=>x.id===ds.resume);if(!t)return;const p=(t.pauses||[]).find(x=>!x.b||x.b>k);if(p){if(p.a>=k)t.pauses.splice(t.pauses.indexOf(p),1);else p.b=k}toast(`【${esc(t.name)}】恢復了，連勝從暫停前接著算`)});
   else if(ds.tob3!==undefined){const f=((AUTO()||{}).today||[])[+ds.tob3];const d=D(k),i=d.big3.findIndex(x=>!x.t.trim());if(i<0){toast('三要事已經寫滿了');return}act(()=>{d.big3[i].t=f;toast('已放進第 '+(i+1)+' 件要事')})}
   else if(ds.gdone)act(()=>{S.gdone[ds.gdone]=k;toast('叮！目標達成，悟性 <b>+50</b>',1)});
   else if(ds.gdel)act(()=>{S.goals=S.goals.filter(x=>x.id!==ds.gdel)});
@@ -1275,6 +1295,7 @@ document.addEventListener('change',e=>{
   else if(ds.sh!==undefined)act(()=>{D(k)['sh'+ds.sh]=el.checked?1:0});
   else if(ds.busy)act(()=>{S.rules.busy[ds.busy]=el.checked});
   else if(ds.bal){el.nextElementSibling.textContent=el.value}
+  else if(ds.qdue!==undefined)act(()=>{const q=S.quests.find(x=>x.id===ds.qdue);if(q){q.due=el.value||'';toast(q.due?'已設定截止日':'已取消截止日')}});
   else if(ds.calt)act(()=>{if(el.checked)delete S.rules.off[ds.calt];else S.rules.off[ds.calt]=1});
   else if(ds.rule)act(()=>{S.rules[ds.rule]=el.value.trim()});
   else if(ds.gk)act(()=>{if(el.checked){S.gchk[ds.gk]=1;toast('準備進度 +1，悟性 <b>+5</b>')}else delete S.gchk[ds.gk]});
@@ -1305,7 +1326,7 @@ $('sleepman').onsubmit=e=>{e.preventDefault();const k=TK(),[bh,bm]=$('sbed').val
   const bd=new Date(w);bd.setHours(bh,bm,0,0);if(bd>=w)bd.setDate(bd.getDate()-1);
   if(w-bd>16*H){toast('睡超過 16 小時？請檢查時間');return}
   act(()=>{D(k).sleep={a:bd.getTime(),b:w.getTime(),m:1};settle(k);toast(`已記錄睡眠 ${((w-bd)/H).toFixed(1)} 小時`)})};
-$('qform').onsubmit=e=>{e.preventDefault();const n=$('qname').value.trim();if(!n)return;act(()=>S.quests.unshift({id:uid(),name:n,xp:Math.max(10,+$('qxp').value||100),attr:$('qattr').value,done:null,steps:[]}));$('qname').value=''};
+$('qform').onsubmit=e=>{e.preventDefault();const n=$('qname').value.trim();if(!n)return;act(()=>S.quests.unshift({id:uid(),name:n,xp:Math.max(10,+$('qxp').value||100),attr:$('qattr').value,done:null,steps:[],due:$('qdue').value||''}));$('qname').value='';$('qdue').value=''};
 $('gform').onsubmit=e=>{e.preventDefault();const n=$('gname').value.trim(),dt=$('gdate').value;if(!n||!dt)return;act(()=>S.goals.push({id:'m'+uid(),title:n,due:dt+'T'+($('gtime').value||'23:59')+':00',cat:'自訂',plan:[]}));$('gname').value='';toast('已加入倒數')};
 $('lform').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim(),u=$('lurl').value.trim();if(!okUrl(u)){toast('網址要以 https:// 或 App 的 xxx:// 開頭');return}act(()=>S.links.push({id:uid(),name:n,url:u}));$('lname').value='';$('lurl').value=''};
 $('gkeybtn').onclick=()=>{const u=$('gurl').value.trim();if(u&&/macros\/echo|googleusercontent/.test(u)){$('gkmsg').textContent='這是 Google 跳轉後的一次性結果網址，不會重新執行。請到 Apps Script →「部署 → 管理部署作業」複製 /exec 結尾的網址，再加上 ?token=…';return}if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec\?token=/.test(u)){$('gkmsg').textContent='網址格式應該是 https://script.google.com/macros/s/…/exec?token=…';return}S.cfg.gurl=u;save();$('gkmsg').textContent=u?'已儲存，正在讀日曆…':'已清除';loadGoals(true)};
@@ -1361,6 +1382,16 @@ let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='�
 setTimeout(loadGoals,50);document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderDeep()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadGoals()});
 $('ticks').innerHTML=Array.from({length:9},(_,i)=>{const a=(i/9)*2*Math.PI-Math.PI/2;return`<circle cx="${100+70*Math.cos(a)}" cy="${100+70*Math.sin(a)}" r="2.2" fill="var(--jade)" opacity=".45"/>`}).join('');
 
+// 收起／展開
+function setupFolds(){for(const p of document.querySelectorAll('.panel')){if(p.dataset.fk||p.id==='guidebox'||p.classList.contains('hud')||p.tagName==='DETAILS')continue;
+  const h=p.firstElementChild;if(!h)continue;const h2=h.tagName==='H2'?h:h.querySelector('h2');if(!h2||p.querySelector('h2')!==h2)continue;
+  p.dataset.fk=p.id||h2.textContent.trim();h2.setAttribute('role','button');h2.tabIndex=0;h2.setAttribute('aria-expanded','true')}applyFolds()}
+function applyFolds(){const f=S.cfg.fold||{};for(const p of document.querySelectorAll('.panel[data-fk]')){const on=!!f[p.dataset.fk];p.classList.toggle('folded',on);const h2=p.querySelector('h2');if(h2)h2.setAttribute('aria-expanded',String(!on))}}
+function toggleFold(h2){const p=h2.closest('.panel[data-fk]');if(!p||p.querySelector('h2')!==h2)return;S.cfg.fold=S.cfg.fold||{};const k=p.dataset.fk;if(S.cfg.fold[k])delete S.cfg.fold[k];else S.cfg.fold[k]=1;applyFolds();save()}
+document.addEventListener('click',e=>{const h2=e.target.closest('.panel[data-fk] h2');if(h2&&!e.target.closest('a,button,input,select,textarea'))toggleFold(h2)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.panel[data-fk] h2')){e.preventDefault();toggleFold(e.target)}});
+document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.dg){S.cfg.showDone=e.target.open;save()}},true);
+setupFolds();
 // routing
 const VIEWS=['today','focus','review','quest','shop','ach','setup','guide'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
