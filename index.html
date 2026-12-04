@@ -217,6 +217,48 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .donegrp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mute);font-size:15px}
 .quest{border-left:5px solid var(--qc,var(--line))}
 .qdue{font-weight:700;color:var(--qc)}
+.wheelbox{position:relative;width:min(300px,78vw);margin:10px auto 12px}
+.wheelbox svg{width:100%;height:auto;display:block;transform-origin:50% 50%;will-change:transform}
+.wheelbox .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 2px #0004)}
+.res{border:2px solid var(--tc,var(--jade));border-radius:14px;padding:12px 14px;text-align:center}
+.res .rt{font-size:13px;font-weight:700;color:var(--tc)}.res .rn{font-family:"Noto Serif TC";font-size:22px;font-weight:900;margin:4px 0}
+.tier{border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.tier .row{justify-content:space-between}.tier b{color:var(--tc)}
+.tier ul li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:8px}
+.ten div{border:1px solid var(--tc);border-radius:10px;padding:6px 8px;font-size:13px}.ten b{color:var(--tc);display:block;font-size:12px}
+.tbanner{border:2px dashed var(--jade);border-radius:12px;padding:10px 12px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.wheelbox svg{transition:none!important}}
+.fxbar{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
+.fxbar a{font-size:12px;border-radius:10px;padding:2px 9px;border:1px solid var(--rc,var(--line));color:var(--rc,var(--ink));text-decoration:none;background:var(--panel);white-space:nowrap}
+.fxbar a.dm{border-color:var(--seal);color:#fff;background:var(--seal)}
+.afx{border:1px solid var(--line);border-left:5px solid var(--rc);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.afx .an{font-family:"Noto Serif TC";font-weight:900;font-size:17px;color:var(--rc)}
+.afx .ad{font-size:14px;margin-top:2px}.afx .row{justify-content:space-between}
+.slot2{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;color:var(--mute);font-size:14px}
+.drawcard{perspective:800px;margin:12px auto;width:min(220px,60vw);aspect-ratio:3/4}
+.dc-in{width:100%;height:100%;border-radius:16px;display:grid;place-items:center;text-align:center;padding:16px;background:linear-gradient(135deg,var(--ink),#2a3a33);color:#e9d9a6;font-family:"Noto Serif TC";font-size:40px;font-weight:900;transition:transform .7s;transform-style:preserve-3d;border:3px solid var(--rc,#e9d9a6);box-shadow:0 0 0 0 var(--rc,transparent)}
+.dc-in.flip{animation:flip .9s ease-out}
+.dc-in.glow{box-shadow:0 0 28px 4px var(--rc)}
+.dc-in small{display:block;font-size:14px;font-weight:600;color:#cfd8d3;font-family:"Noto Sans TC"}
+.dc-in .q{font-size:22px}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.dm{border:1px solid var(--seal);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.dm b{color:var(--seal);font-family:"Noto Serif TC";font-size:17px}
+.dm.off{border-color:var(--line);opacity:.75}.dm.off b{color:var(--ink)}
+.ml{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ttl{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px;font-family:"Noto Sans TC"}
+.trib{border:2px solid #6a5acd;border-radius:14px;padding:14px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb,#6a5acd 12%,var(--panel)),var(--panel))}
+.trib h2{color:#6a5acd}
+.qy{border:2px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:16px;background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.qy h2{color:var(--gold)}
+#flash{position:fixed;inset:0;z-index:14;pointer-events:none;background:#fff;opacity:0}
+#flash.on{animation:thunder 1.6s ease-out}
+@keyframes thunder{0%{opacity:0}8%{opacity:.95}14%{opacity:.1}22%{opacity:.85}30%{opacity:0}48%{opacity:.6}60%{opacity:0}100%{opacity:0}}
+.gfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gfrow .bar{grid-column:1/-1;margin:0}
+.bagsec{margin-top:12px}
+.sect{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 #runbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 10px 18px;display:none;gap:12px;align-items:center;box-shadow:0 10px 40px #0005;width:min(94vw,560px)}
 #runbar.on{display:flex}
 #runbar .rn{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -243,7 +285,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
-<div id="toasts" aria-live="polite"></div>
+<div id="toasts" aria-live="polite"></div><div id="flash"></div>
 <div class="wrap">
 <h1><span class="seal">系統</span> 宿主修煉面板 <span id="sync" class="muted">連線中…</span></h1>
 
@@ -264,18 +306,22 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
       <div><div class="big" id="today">0</div><div class="sub">今日修為</div></div>
       <div><div class="big stone" id="stones">0</div><div class="sub">靈石</div></div>
     </div>
+    <div id="fxbar" class="fxbar"></div>
     <div class="row"><button class="main" id="ck">每日簽到</button><span class="flame" id="streak"></span><span class="muted" id="ckinfo"></span></div>
   </div>
   <div class="radar"><svg id="radar" viewBox="0 0 300 270" role="img" aria-label="五維屬性"></svg></div>
 </section>
 
 <nav class="tabs" id="tabs">
-  <a href="#today">今日修煉</a><a href="#focus">專注計時</a><a href="#review">覆盤統計</a><a href="#quest">主線任務</a><a href="#shop">靈石商店</a><a href="#ach">成就</a><a href="#setup">系統設定</a>
+  <a href="#today">今日修煉</a><a href="#focus">專注計時</a><a href="#review">覆盤統計</a><a href="#quest">主線任務</a><a href="#wheel">轉盤</a><a href="#gear">法寶</a><a href="#shop">坊市</a><a href="#ach">成就</a><a href="#setup">系統設定</a>
 </nav>
 
 <!-- TODAY -->
 <section class="view" id="v-today">
   <div class="deepbar" id="deepbar"><input type="text" id="deeptask" placeholder="這段閉關要做什麼？" maxlength="60" aria-label="閉關任務"><button class="main" data-deep="25">閉關<small>25 分</small></button><button class="main" data-deep="50">閉關<small>50 分</small></button><button class="main" data-deep="90">閉關<small>90 分</small></button></div>
+  <div id="tribbox"></div>
+  <div id="qybox"></div>
+  <div id="pickbanner"></div>
   <div class="links" id="links"></div>
   <div class="panel" id="gpanel" style="margin-bottom:16px">
     <div class="row" style="justify-content:space-between"><h2>目標倒數</h2><a class="btn sm" href="#quest" style="min-height:36px">全部目標</a></div>
@@ -333,9 +379,10 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
         <label class="row muted" style="gap:6px"><input type="checkbox" id="pomo"> 番茄鐘</label>
         <span class="muted" id="pomoinfo"></span>
       </div>
-      <h3>科目</h3>
+      <p class="muted" id="clockother" style="text-align:center;margin:4px 0 0"></p>
+      <h3>計時類別</h3>
       <ul id="subjects"></ul>
-      <a class="btn mt" href="#setup" style="width:100%">管理科目</a>
+      <a class="btn mt" href="#setup" style="width:100%">管理計時類別</a>
     </div>
     <div class="panel">
       <h2>今日專注數據</h2>
@@ -385,7 +432,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
     </div>
   </div>
   <div class="cols mt">
-    <div class="panel"><h2>本週讀書（依科目）</h2><div id="wkstudy" class="mt"></div></div>
+    <div class="panel"><h2>本週各類別計時</h2><div id="wkstudy" class="mt"></div></div>
     <div class="panel"><h2>近七晚睡眠</h2><div id="wksleep" class="mt"></div></div>
   </div>
   <div class="panel mt">
@@ -423,6 +470,11 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 
 <!-- QUEST -->
 <section class="view" id="v-quest">
+  <div class="panel" id="sectpanel" style="margin-bottom:16px">
+    <h2>宗門週常</h2>
+    <p class="note" id="sectnote"></p>
+    <div id="sectlist"></div>
+  </div>
   <div class="panel" style="margin-bottom:16px">
     <h2>倒數目標</h2>
     <p class="note" id="gsrc2"></p>
@@ -446,6 +498,80 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   </div>
 </section>
 
+<!-- WHEEL -->
+<section class="view" id="v-wheel">
+  <div class="cols">
+    <div class="panel" id="todopanel">
+      <h2>找事做</h2>
+      <p class="note">不知道要做什麼？轉一下。抽到的事接下來就去做，完成拿修為。</p>
+      <div class="wheelbox"><div class="pin"></div><svg id="twheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+      <div class="row" style="justify-content:center"><button class="main" id="tspin" style="min-width:160px">轉！</button></div>
+      <div id="tresult" class="mt"></div>
+      <h3>清單</h3>
+      <ul class="ed" id="todolist"></ul>
+      <form id="todoform" class="mt" style="display:grid;gap:8px"><input type="text" id="todot" placeholder="例如：整理書桌 15 分鐘" maxlength="50" required><div class="grid2"><label class="f">修為<select id="todoxp"><option value="10">10（小事）</option><option value="20" selected>20</option><option value="40">40</option><option value="80">80（大事）</option></select></label><label class="f">屬性<select id="todoattr"></select></label></div><label class="tg"><input type="checkbox" id="todoonce"><span>做完就從清單移除（一次性）</span></label><button class="sm main">加入清單</button></form>
+    </div>
+    <div class="panel" id="gachapanel">
+      <h2>靈石抽獎</h2>
+      <p class="note" id="gnote"></p>
+      <div class="wheelbox"><div class="pin"></div><svg id="gwheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+      <div class="row" style="justify-content:center"><button class="main" id="gspin1">單抽</button><button id="gspin10">十連抽</button></div>
+      <p class="muted" id="gpity" style="text-align:center"></p>
+      <div id="gresult"></div>
+      <h3>獎池與機率</h3>
+      <div id="tiers"></div>
+      <label class="f mt">每抽價格（靈石）<input type="number" id="gcost" min="10" max="5000"></label>
+    </div>
+  </div>
+  <p class="muted mt" style="text-align:center">抽到的獎品在「<a href="#shop">坊市</a>」的背包裡。</p>
+</section>
+
+<!-- GEAR -->
+<section class="view" id="v-gear">
+  <div class="cols">
+    <div class="panel" id="drawpanel">
+      <h2>機緣令</h2>
+      <p class="note" id="tknote"></p>
+      <div id="tksrc"></div>
+      <div class="drawcard" id="drawcard"><div class="dc-in" id="dcin">？</div></div>
+      <button class="main" id="drawbtn" style="width:100%">抽詞條</button>
+      <p class="muted">機率：凡品 55%、靈品 30%、仙品 12%、神品 3%。數值在範圍內隨機，品質越高越接近上限。</p>
+    </div>
+    <div class="panel" id="eqpanel">
+      <h2>裝備欄</h2>
+      <p class="note" id="eqnote"></p>
+      <div id="eqslots"></div>
+      <h3>詞條庫</h3>
+      <ul class="ed" id="afxlist"></ul>
+    </div>
+  </div>
+  <div class="cols mt">
+    <div class="panel" id="charmpanel">
+      <h2>符咒</h2>
+      <p class="note">限時效果，使用後開始計時。加靈石的效果只會出現在符咒上。</p>
+      <div id="activech"></div>
+      <ul class="ed" id="charmlist"></ul>
+    </div>
+    <div class="panel" id="demonpanel">
+      <h2>心魔</h2>
+      <p class="note" id="dmnote"></p>
+      <div id="dmnow"></div>
+      <h3>心魔圖鑑</h3>
+      <div id="dmall"></div>
+    </div>
+  </div>
+  <div class="panel mt" id="gfpanel">
+    <h2>功法</h2>
+    <p class="note">每個計時類別累積的總時數就是功法修為。綁定該類別的「類別計時」任務會依功法階級加成修為。</p>
+    <div id="gflist"></div>
+    <details class="mt"><summary class="muted" style="cursor:pointer">階級是怎麼訂的？</summary><p class="muted">入門 20 小時：Josh Kaufman 認為約 20 小時的專注練習能突破初學的挫折期。大成 5,000、圓滿 10,000 小時：Ericsson 1993 年研究柏林音樂學院小提琴學生，到 20 歲時最頂尖組平均練習超過 10,000 小時、最弱組約 4,600 小時。小成 100、精通 1,000 小時是在兩端之間取的對數刻度，沒有直接研究依據。後續統合分析（Macnamara 等，2014）也發現練習時數只解釋一部分表現差異，練習品質同樣重要，所以這裡的階級只是激勵用的里程碑。</p></details>
+  </div>
+  <div class="panel mt" id="modpanel">
+    <h2>今日修為明細</h2>
+    <div id="modlines"></div>
+  </div>
+</section>
+
 <!-- SHOP -->
 <section class="view" id="v-shop">
   <div class="cols">
@@ -455,6 +581,22 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
       <div class="big stone" id="stones2"></div>
       <ul class="shop mt" id="shoplist"></ul>
       <form class="row mt" id="rform" style="flex-wrap:nowrap"><input type="text" id="rname" placeholder="新增獎勵" required maxlength="40"><input type="number" id="rcost" value="100" min="1" max="99999" aria-label="價格" style="width:7em;flex:none"><button class="sm">上架</button></form>
+    </div>
+    <div class="panel" id="bagpanel">
+      <h2>背包</h2>
+      <p class="note">兌換、煉製、抽到的東西都放這裡，真的要用的時候才按「使用」。</p>
+      <div id="baglist"></div>
+    </div>
+  </div>
+  <div class="cols mt">
+    <div class="panel" id="alchemy">
+      <h2>煉丹房</h2>
+      <p class="note" id="alnote">丹藥對應真實生活裡的小補給。煉好的丹放進背包，真的去喝、去吃的時候再按「服用」，效果才會生效。</p>
+      <ul class="ed" id="pilllist"></ul>
+      <h3>新增丹藥</h3>
+      <form id="pform" style="display:grid;gap:8px"><div class="grid2"><input type="text" id="pn" placeholder="丹名，例如：清心丹" maxlength="12" required><input type="text" id="preal" placeholder="對應的東西，例如：綠茶" maxlength="20" required></div>
+      <div class="grid2"><label class="f">稀有度<select id="pr"><option value="1">凡品</option><option value="2">靈品</option><option value="3">仙品</option><option value="4">神品</option></select></label><label class="f">效果<select id="peff"></select></label><label class="f">屬性<select id="pa"></select></label><label class="f">數值<input type="number" id="pv" value="20" min="0" max="200"></label><label class="f">價格（靈石）<input type="number" id="pprice" value="100" min="1" max="99999"></label><label class="tg" style="align-self:end"><input type="checkbox" id="pg" checked><span>放進抽獎獎池</span></label></div>
+      <button class="sm main">加入丹方</button></form>
     </div>
     <div class="panel"><h2>兌換紀錄</h2><div id="buylog"></div></div>
   </div>
@@ -478,7 +620,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
         <label class="f">平常幾點起床<input type="time" id="cwake"></label>
         <label class="f">每天保留給吃飯雜事（小時）<input type="number" id="cbuf" min="0" max="8" step="0.5"></label>
         <label class="f">收工時間<input type="time" id="cshut"></label>
-        <label class="f">閉關時記到哪個科目<select id="cdsubj"></select></label>
+        <label class="f">閉關時記到哪個類別<select id="cdsubj"></select></label>
       </div>
       <label class="tg mt"><input type="checkbox" id="cusesc"><span>按閉關／出關／收工時，同時執行捷徑（需要先照教學設定）</span></label>
       <label class="tg"><input type="checkbox" id="cmorn"><span>每天第一次在中午前打開時，跳出早晨名言</span></label>
@@ -510,7 +652,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
           <label class="f">判定方式<select id="ttype"></select></label>
           <label class="f" id="ltarget"><span id="ttl">目標</span><input type="number" id="ttarget" min="0.5" step="0.5" value="1"></label>
           <label class="f" id="lunit">單位<input type="text" id="tunit" maxlength="6" placeholder="杯"></label>
-          <label class="f" id="lsubj">計入科目<select id="tsubj"></select></label>
+          <label class="f" id="lsubj">計入哪個計時類別<select id="tsubj"></select></label>
           <label class="f" id="lmax">最長分鐘（超過不算，0 = 不限）<input type="number" id="tmax" min="0" max="240" value="40"></label>
           <label class="f" id="lbed">最晚入睡<input type="time" id="tbed" value="00:30"></label>
           <label class="f">屬性<select id="tattr"></select></label>
@@ -528,9 +670,10 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
       <h2>道心宣言</h2>
       <p class="note">用身分來建立習慣：寫下你想成為的人。每次打開系統都會看到。</p>
       <textarea id="ident" maxlength="120"></textarea>
-      <h3>科目</h3>
+      <h3>計時類別</h3>
+      <p class="muted">讀書、運動、練琴、閱讀……任何想計時的事都可以加。勾「算讀書」的類別會加進讀書總時數和讀書成就；每日任務選「類別計時」就能指定類別、設定目標分鐘。</p>
       <ul class="ed" id="subed"></ul>
-      <form class="row mt" id="sform" style="flex-wrap:nowrap"><input type="text" id="sname" placeholder="新科目" required maxlength="20"><input type="color" id="scolor" value="#6a5acd" aria-label="顏色" style="flex:none"><button class="sm">新增</button></form>
+      <form class="row mt" id="sform" style="flex-wrap:nowrap"><input type="text" id="sname" placeholder="新類別，例如：運動" required maxlength="20"><input type="color" id="scolor" value="#6a5acd" aria-label="顏色" style="flex:none"><label class="row muted" style="gap:4px;flex:none;font-size:13px"><input type="checkbox" id="sstudy" checked>算讀書</label><button class="sm">新增</button></form>
       <h3>傳送陣（快捷連結）</h3>
       <ul class="ed" id="linked"></ul>
       <form class="grid2 mt" id="lform"><input type="text" id="lname" placeholder="名稱" required maxlength="16"><input type="url" id="lurl" placeholder="https://…" required><button class="sm" style="grid-column:1/-1">新增連結</button></form>
@@ -578,7 +721,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 <script>
 {
 const ATTR={wis:'悟性',body:'體魄',vital:'元氣',mind:'心境',bond:'人脈'};
-const TYPES={check:'勾選完成',count:'計數達標',timer:'計時達標',study:'讀書時數',sleep:'睡眠',nap:'午睡'};
+const TYPES={check:'勾選完成',count:'計數達標',timer:'計時達標',study:'類別計時',sleep:'睡眠',nap:'午睡'};
 const REALMS=['練氣','築基','金丹','元嬰','化神','煉虛','合體','大乘','渡劫'];
 const NUM=['一','二','三','四','五','六','七','八','九'];
 const WD=['日','一','二','三','四','五','六'];
@@ -593,14 +736,64 @@ const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const clk=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
 const fm=min=>{min=Math.floor(min);return min>=60?`${Math.floor(min/60)} 時 ${min%60} 分`:`${min} 分`};
 
+const RAR={1:['凡品','#7d8a84'],2:['靈品','var(--far)'],3:['仙品','#8a5cd0'],4:['神品','var(--gold)']};
+const AFX=[
+ {id:'wis',n:'悟道',r:1,k:'eq',t:'attr',a:'wis',v:[5,10],d:'悟性來源的修為 +{v}%'},
+ {id:'body',n:'鍛體',r:1,k:'eq',t:'attr',a:'body',v:[5,10],d:'體魄來源的修為 +{v}%'},
+ {id:'vital',n:'養元',r:1,k:'eq',t:'attr',a:'vital',v:[5,10],d:'元氣來源的修為 +{v}%'},
+ {id:'mind',n:'靜心',r:1,k:'eq',t:'attr',a:'mind',v:[5,10],d:'心境來源的修為 +{v}%'},
+ {id:'bond',n:'廣結',r:1,k:'eq',t:'attr',a:'bond',v:[5,10],d:'人脈來源的修為 +{v}%'},
+ {id:'bell',n:'晨鐘',r:1,k:'eq',t:'ck',v:[5,15],d:'每日簽到再 +{v} 修為'},
+ {id:'wis2',n:'悟道・真',r:2,k:'eq',t:'attr',a:'wis',v:[10,18],d:'悟性來源的修為 +{v}%'},
+ {id:'body2',n:'金剛不壞',r:2,k:'eq',t:'attr',a:'body',v:[10,18],d:'體魄來源的修為 +{v}%'},
+ {id:'vital2',n:'長生訣',r:2,k:'eq',t:'attr',a:'vital',v:[10,18],d:'元氣來源的修為 +{v}%'},
+ {id:'flow',n:'心流',r:2,k:'eq',t:'deep',v:[8,20],d:'每次閉關成功再 +{v} 修為'},
+ {id:'luck',n:'機緣',r:2,k:'eq',t:'bonus',v:[20,50],d:'天降機緣修為 +{v}%'},
+ {id:'tong',n:'通玄',r:3,k:'eq',t:'tasks',v:[8,15],d:'所有每日任務修為 +{v}%'},
+ {id:'wu',n:'頓悟',r:3,k:'eq',t:'deep',v:[20,40],d:'每次閉關成功再 +{v} 修為'},
+ {id:'dong',n:'洞天',r:3,k:'eq',t:'halfpen',v:[40,60],d:'心魔懲罰減輕 {v}%'},
+ {id:'dao',n:'道體',r:4,k:'eq',t:'all',v:[12,20],d:'所有每日修為 +{v}%'},
+ {id:'tian',n:'天眷',r:4,k:'eq',t:'bonus',v:[80,150],d:'天降機緣修為 +{v}%'},
+ {id:'jl',n:'聚靈符',r:1,k:'ch',t:'stone',v:[10,20],days:2,d:'{days} 天內靈石 +{v}%'},
+ {id:'qx',n:'清心符',r:1,k:'ch',t:'ward',v:[0,0],days:2,d:'{days} 天內不受心魔影響'},
+ {id:'jb',n:'聚寶符',r:2,k:'ch',t:'stone',v:[20,40],days:3,d:'{days} 天內靈石 +{v}%'},
+ {id:'xm',n:'續命符',r:2,k:'ch',t:'shield',v:[0,0],days:7,d:'{days} 天內若漏簽一天，連勝不中斷（一次）'},
+ {id:'tj',n:'天機符',r:3,k:'ch',t:'pity',v:[3,5],d:'抽獎保底立刻推進 {v} 抽'},
+ {id:'ks',n:'考神符',r:3,k:'ch',t:'easy',v:[15,25],days:3,d:'{days} 天內每日任務目標降低 {v}%'},
+ {id:'tm',n:'天命符',r:4,k:'ch',t:'all',v:[20,35],days:3,d:'{days} 天內所有每日修為 +{v}%'},
+ {id:'zc',n:'招財符',r:4,k:'ch',t:'stone',v:[50,80],days:3,d:'{days} 天內靈石 +{v}%'},
+ {id:'p_ward',n:'回春',r:1,k:'pill',t:'ward',v:[0,0],d:'今天不受心魔影響'},{id:'p_attr',n:'丹藥',r:1,k:'pill',t:'attr',v:[0,0],d:'今天屬性修為 +{v}%'},{id:'p_tasks',n:'丹藥',r:1,k:'pill',t:'tasks',v:[0,0],d:'今天每日任務 +{v}%'},{id:'q_all',n:'天降甘霖',r:3,k:'pill',t:'all',v:[20,20],d:'今天所有修為 +{v}%'}];
+const AFXM=Object.fromEntries(AFX.map(x=>[x.id,x]));
+const DB={fatigue:{n:'疲憊',scope:'all',p:10,how:'連續兩晚沒睡滿目標時數',cure:'睡滿一晚（起床記錄睡眠後解除）',eff:'所有每日修為 -10%'},
+ night:{n:'夜魔纏身',scope:'vital',p:30,how:'連續兩晚晚於「最晚入睡」時間',cure:'準時入睡一晚',eff:'元氣來源修為 -30%'},
+ sloth:{n:'怠惰',scope:'all',p:10,how:'連續兩天每日任務完成不到 30%',cure:'今天完成 70% 以上',eff:'所有每日修為 -10%'},
+ monkey:{n:'心猿意馬',scope:'deep',p:50,how:'昨天想打開分心 App 15 次以上',cure:'今天完成一次 50 分鐘以上的閉關',eff:'閉關修為 -50%'},
+ qi:{n:'走火入魔',scope:'all',p:20,how:'昨天讀書 10 小時以上，前一晚卻睡不到 6 小時',cure:'睡滿一晚',eff:'所有每日修為 -20%'}};
+const afxText=(def,v)=>def.d.replace('{v}',v).replace('{days}',def.days||'');
+const TITLES=['練氣弟子','築基修士','金丹真人','元嬰老祖','化神尊者','煉虛大能','合體道君','大乘天尊','渡劫仙尊'];
+const GF=[[20,'入門',3,1],[100,'小成',6,1],[1000,'精通',10,2],[5000,'大成',15,3],[10000,'圓滿',20,4]];
+const gfOf=h=>{let t=-1;for(let i=0;i<GF.length;i++)if(h>=GF[i][0])t=i;return t};
+const PEFF={deep2:'下一次閉關修為加倍',xp:'立刻 +{v} {a}修為',cure:'今天不受心魔影響',attrday:'今天{a}修為 +{v}%',tasksday:'今天每日任務修為 +{v}%'};
+const DEFPILLS=()=>[{id:'p1',n:'聚氣丹',real:'咖啡',r:1,eff:'deep2',a:'',v:0,price:80,gacha:true},{id:'p2',n:'培元丹',real:'無糖高鈣豆漿',r:1,eff:'xp',a:'vital',v:20,price:60,gacha:true},{id:'p3',n:'辟穀丹',real:'高纖餅乾',r:1,eff:'attrday',a:'vital',v:20,price:80,gacha:true},{id:'p4',n:'回春丹',real:'100% 果汁',r:2,eff:'cure',a:'',v:0,price:150,gacha:true},{id:'p5',n:'龍虎丹',real:'運動飲料',r:2,eff:'attrday',a:'body',v:30,price:150,gacha:true}];
+const pillText=pl=>PEFF[pl.eff].replace('{v}',pl.v).replace('{a}',ATTR[pl.a]||'');
+const SECT=[['deep','閉關成功 {n} 次',5],['sleep','睡滿 {n} 晚',5],['study','讀書 {n} 小時',0],['rate','{n} 天每日任務完成率 80% 以上',4],['rev','寫 {n} 天覆盤',5],['b3','三要事全清 {n} 天',4],['todo','完成 {n} 個轉盤任務',3]];
+const QY=[{id:'cave',n:'山洞閉關',d:'3 小時內完成一次 25 分鐘以上的閉關',h:3,rw:'ticket',rd:'機緣令 +1'},
+ {id:'spring',n:'靈泉現世',d:'今天所有計數任務都達標（例如喝水）',h:0,rw:'charm',rd:'隨機符咒一張'},
+ {id:'scroll',n:'古籍殘頁',d:'今天讀書滿 3 小時',h:0,rw:'spin',rd:'免費抽獎一次'},
+ {id:'sage',n:'仙人指路',d:'今天三要事全部完成',h:0,rw:'stone',rd:'靈石 +200'},
+ {id:'merchant',n:'神秘商人',d:'無需條件，今天煉丹房半價',h:0,rw:'half',rd:'今日丹藥半價',auto:1},
+ {id:'rain',n:'天降甘霖',d:'無需條件，今天所有每日修為 +20%',h:0,rw:'buff',rd:'今日修為 +20%',auto:1}];
+const DEFTODO=()=>[['整理書桌 15 分鐘',20,'mind'],['做 20 張 Anki 新卡',20,'wis'],['散步 20 分鐘',20,'body'],['傳訊息問候一個朋友',10,'bond'],['讀一篇論文摘要',20,'wis'],['打電話給家人',20,'bond'],['拉筋 10 分鐘',10,'body'],['清空一個待辦',10,'mind']].map(([t,xp,attr],i)=>({id:'td'+i,t,xp,attr,once:false}));
+const TIERS=[['common','普通','#7d8a84'],['rare','稀有','var(--far)'],['epic','史詩','#8a5cd0'],['legend','傳說','var(--gold)']];
+const DEFGACHA=()=>({cost:150,pity10:0,pity50:0,tiers:{common:{p:60,items:['喝一杯喜歡的飲料','15 分鐘自由滑手機','吃一個小點心','聽一張喜歡的專輯']},rare:{p:25,items:['看一集動畫或劇','打一場遊戲','買一個 100 元內的小東西']},epic:{p:12,items:['吃一頓好料','週末睡到自然醒','半天完全放空']},legend:{p:3,items:['買一本想看的書','買 1000 元內想要的東西','安排一次小旅行']}}});
 const DEFLINKS=()=>[{id:'l1',name:'Anki',url:'https://ankiweb.net/decks'},{id:'l2',name:'1151 讀書計畫',url:'https://indefatigable816.github.io/1151_jasunny/'},...APPLINKS()];
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||'')||(/^[a-z][a-z0-9+.-]{1,30}:\/\/[^\s"'<>]*$/i.test(u||'')&&!/^(javascript|data|vbscript|file|http):/i.test(u||''));
 const isWeb=u=>/^https:/i.test(u||'');
 const APPLINKS=()=>[{id:'a1',name:'Claude',url:'claude://'},{id:'a2',name:'ChatGPT',url:'chatgpt://'},{id:'a3',name:'CamScanner',url:'camscanner://'},{id:'a4',name:'Apple Music',url:'music://'}];
 const DEFRULES=()=>({exam:'exam, quiz, midterm, final, osce, 考試, 區段考, 期中, 期末, 小考, 測驗, 口試, 跑台, 實驗考',due:'deadline, submit, 截止, 繳交, 報告, 發表, presentation, 申請, update',skip:'review, 複習課, 進度排空, 紀念日, 放假, 聚餐',protect:'網球, 家教, 約會, 💛, 貓空, 聚餐, 生日, 家人',prot:{},busy:{},off:{},pick:{},drop:{}});
 function fresh(){return{v:2,identity:'我是一個說到做到、每天都在變強的人。',
- cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1,linkv:1,gurl:'',appv:1,love:'2025-04-27T02:22',loveName:'和女朋友在一起',wake:'07:30',buffer:2,shut:'22:00',morning:true,useSC:true,deepSubj:''},
- weeks:{},deep:null,
+ cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1,linkv:1,gurl:'',appv:1,love:'2025-04-27T02:22',loveName:'和女朋友在一起',afxStart:'',seed:Math.random().toString(36).slice(2,8),qyRate:5,lastSnap:'',wake:'07:30',buffer:2,shut:'22:00',morning:true,useSC:true,deepSubj:''},
+ weeks:{},deep:null,trib:[],pills:DEFPILLS(),sect:{},qy:{},bonusTickets:0,freeSpins:0,extraStones:0,deep2:0,usage:{},errs:[],afx:[],equip:[],charms:[],active:[],afxDraws:0,shields:[],todo:DEFTODO(),pick:null,gacha:DEFGACHA(),bag:[],
  rules:DEFRULES(),raw:null,
  links:DEFLINKS(),goals:[],gchk:{},gdone:{},auto:null,
  subjects:[{id:'s1',name:'醫學課業',c:'#0f7d59'},{id:'s2',name:'Anki',c:'#2e6f8e'},{id:'s3',name:'研究',c:'#9c6700'},{id:'s4',name:'語言',c:'#b5446e'}],
@@ -628,7 +821,7 @@ function migrate(o){
     for(const k of['tasks','subjects','quests','rewards'])if(!Array.isArray(r[k]))r[k]=[];r.days=r.days||{};
     if(!(o.cfg||{}).linkv){r.cfg.linkv=1;if(!Array.isArray(r.links)||!r.links.length)r.links=DEFLINKS();const a=r.tasks.find(t=>t.id==='d3');if(a&&!a.link)a.link='https://ankiweb.net/decks'}
     if(!(o.cfg||{}).appv){r.cfg.appv=1;r.cfg.love=r.cfg.love||'2025-04-27T02:22';r.cfg.loveName=r.cfg.loveName||'和女朋友在一起';r.links=Array.isArray(r.links)?r.links:[];for(const a of APPLINKS())if(!r.links.some(l=>l.url===a.url))r.links.push(a)}
-    r.rules=Object.assign(DEFRULES(),r.rules||{});r.weeks=r.weeks||{};
+    r.rules=Object.assign(DEFRULES(),r.rules||{});r.weeks=r.weeks||{};if(!Array.isArray(r.todo))r.todo=DEFTODO();if(!r.gacha||!r.gacha.tiers)r.gacha=DEFGACHA();if(!Array.isArray(r.bag))r.bag=[];for(const k2 of['afx','equip','charms','active','shields'])if(!Array.isArray(r[k2]))r[k2]=[];r.afxDraws=r.afxDraws||0;if(!Array.isArray(r.pills))r.pills=DEFPILLS();r.sect=r.sect||{};r.qy=r.qy||{};r.usage=r.usage||{};if(!Array.isArray(r.errs))r.errs=[];for(const k3 of['bonusTickets','freeSpins','extraStones','deep2'])r[k3]=r[k3]||0;if(!r.cfg.afxStart)r.cfg.afxStart=dkey(new Date());
     if(!Array.isArray(r.links))r.links=[];if(!Array.isArray(r.goals))r.goals=[];r.gchk=r.gchk||{};r.gdone=r.gdone||{};
     if(!(o.cfg||{}).napv){r.cfg.napv=1;if(!r.tasks.some(t=>t.type==='nap')){const i=r.tasks.findIndex(t=>t.type==='sleep');r.tasks.splice(i<0?r.tasks.length:i+1,0,{id:'d12',name:'午睡',type:'nap',target:10,max:40,attr:'vital',xp:15,cue:'吃完午餐後',mini:''})}}
     return r}
@@ -651,13 +844,49 @@ const need=L=>80+40*L;
 const miniXp=x=>Math.max(1,Math.round(x*.3));
 const bedMin=s=>{const[h,m]=(s||'00:00').split(':').map(Number);let x=h*60+m;if(x<720)x+=1440;return x};
 
-function sesMs(k,kind,id){let ms=0;for(const s of R(k).ses||[])if(s.k===kind&&(!id||s.id===id))ms+=s.b-s.a;
-  const r=S.run;if(r&&r.k===kind&&(!id||r.id===id)&&dk(r.a)===k)ms+=Date.now()-r.a;return ms}
+const isStudy=id=>{const c=S.subjects.find(x=>x.id===id);return!c||c.study!==false};
+const sesHit=(kind,id,x)=>x.k===kind&&(id==='*'||(id?x.id===id:(kind!=='s'||isStudy(x.id))));
+function sesMs(k,kind,id){let ms=0;for(const s of R(k).ses||[])if(sesHit(kind,id,s))ms+=s.b-s.a;
+  const r=S.run;if(r&&sesHit(kind,id,r)&&dk(r.a)===k)ms+=Date.now()-r.a;return ms}
 function sleepOf(k){const z=R(k).sleep;if(!z)return null;const st=new Date(z.a);let m=st.getHours()*60+st.getMinutes();if(m<720)m+=1440;return{h:(z.b-z.a)/H,bed:m,bs:hm(st),ws:hm(new Date(z.b)),m:z.m}}
 
 const napsOf=k=>(R(k).naps||[]).map(n=>({...n,min:(n.b-n.a)/M}));
 const napOk=(t,n)=>n.min>=t.target&&(!t.max||n.min<=t.max);
-function metric(t,k){const d=R(k),done=(d.done||{})[t.id];
+// ---------- 詞條、符咒、心魔 ----------
+const fxPct=(k,type)=>(R(k).fx||[]).filter(f=>f.t===type).reduce((m,f)=>Math.max(m,f.v),0);
+function easyT(t,k){const p=fxPct(k,'easy');if(!p||t.type==='check'||!t.target)return t;const tg=t.type==='count'?Math.max(1,Math.ceil(t.target*(1-p/100))):Math.round(t.target*(1-p/100)*10)/10;return{...t,target:tg}}
+function curFx(){const k=TK(),out=[];for(const id of S.equip||[]){const it=(S.afx||[]).find(x=>x.id===id),def=it&&AFXM[it.def];if(def)out.push({n:def.n,t:def.t,a:def.a||'',v:it.v,r:def.r})}
+  for(const c of S.active||[]){const def=AFXM[c.def];if(def&&c.a<=k&&k<c.b&&def.t!=='shield'&&!c.used)out.push({n:c.n||def.n,t:def.t,a:c.aa||'',v:c.v,r:def.r,ch:1})}
+  const ch=catHours();for(const c of S.subjects){const t=gfOf(ch[c.id]||0);if(t>=0)out.push({n:`${c.name}・${GF[t][1]}`,t:'cat',a:c.id,v:GF[t][2],r:GF[t][3],gf:1})}return out}
+function catHours(){const o={};for(const d of Object.values(S.days))for(const x of d.ses||[])if(x.k==='s')o[x.id]=(o[x.id]||0)+(x.b-x.a)/H;const r=S.run;if(r&&r.k==='s')o[r.id]=(o[r.id]||0)+(Date.now()-r.a)/H;return o}
+function syncFx(){const td=D(TK()),now=curFx();if(JSON.stringify(td.fx||[])!==JSON.stringify(now)){td.fx=now;return true}return false}
+function sleepTask(k){return S.tasks.find(x=>x.type==='sleep'&&!pausedOn(x,k))}
+function sleepOK(k){const t=sleepTask(k);if(!t)return null;const z=sleepOf(k);return!!z&&z.h>=t.target}
+function bedOK(k){const t=sleepTask(k);if(!t||!t.bed)return null;const z=sleepOf(k);return!!z&&z.bed<=bedMin(t.bed)}
+function tracksSleep(k){for(let i=0;i<14;i++)if(R(shift(k,-i)).sleep)return true;return false}
+function rateOn(k){const AT=activeOn(k);if(!AT.length)return null;const d=R(k).done||{};return AT.filter(t=>d[t.id]&&!d[t.id].mini).length/AT.length}
+function debuffs(k){const st=S.cfg.afxStart;if(!st||shift(k,-1)<st)return[];if((R(k).fx||[]).some(f=>f.t==='ward'))return[];const out=[],y=shift(k,-1),y2=shift(k,-2);
+  if(tracksSleep(k)){if(sleepOK(k)===false&&sleepOK(y)===false)out.push('fatigue');if(bedOK(k)===false&&bedOK(y)===false)out.push('night')}
+  const r0=rateOn(k),r1=rateOn(y),r2=rateOn(y2);if(y2>=st&&r1!==null&&r2!==null&&r1<.3&&r2<.3&&!(r0!==null&&r0>=.7))out.push('sloth');
+  const L=S.raw&&S.raw.logs;if(L&&(L[y]||[]).filter(x=>x.k==='d').length>=15&&!(R(k).deeps||[]).some(x=>x.done&&x.min>=50))out.push('monkey');
+  const zy=sleepOf(y);if(sesMs(y,'s')>=10*H&&zy&&zy.h<6&&!sleepOK(k))out.push('qi');
+  return out}
+function dayMods(k){const d=R(k),fx=d.fx||[],att={};let taskXp=0;
+  for(const t of Object.values(d.done||{})){att[t.attr]=(att[t.attr]||0)+t.xp;taskXp+=t.xp}
+  for(const x of d.todo||[]){att[x.attr]=(att[x.attr]||0)+x.xp;taskXp+=x.xp}
+  for(const x of d.pill||[]){att[x.attr]=(att[x.attr]||0)+x.xp}
+  const deeps=(d.deeps||[]).filter(x=>x.done).length,base=dayBase(k),ab={},lines=[];let bonus=0,stone=0;
+  for(const f of fx){let b=0;
+    if(f.t==='attr'){b=Math.round((att[f.a]||0)*f.v/100);if(b)ab[f.a]=(ab[f.a]||0)+b}
+    else if(f.t==='tasks')b=Math.round(taskXp*f.v/100);else if(f.t==='all')b=Math.round(base*f.v/100);
+    else if(f.t==='deep')b=deeps*f.v;else if(f.t==='cat'){let cx=0;for(const[id,x]of Object.entries(d.done||{})){const t=S.tasks.find(y=>y.id===id);if(t&&t.type==='study'&&t.subj===f.a)cx+=x.xp}b=Math.round(cx*f.v/100)}else if(f.t==='bonus')b=Math.round((d.bonus||0)*f.v/100);else if(f.t==='ck')b=d.ck?f.v:0;
+    else if(f.t==='stone'){const x=Math.round(base*f.v/100);if(x){stone+=x;lines.push([f.n,`+${x} 靈石`,f.r])}continue}
+    if(b){bonus+=b;lines.push([f.n,'+'+b,f.r])}}
+  const half=fx.filter(f=>f.t==='halfpen').reduce((m,f)=>Math.max(m,f.v),0),mul=1-half/100;let pen=0,allp=0;const dbs=debuffs(k);
+  for(const id of dbs){const db=DB[id];let x=0;if(db.scope==='all')allp+=db.p;else if(db.scope==='vital')x=Math.round((att.vital||0)*db.p/100*mul);else if(db.scope==='deep')x=Math.round(deeps*20*db.p/100*mul);if(x){pen+=x;lines.push([db.n,'-'+x,0])}}
+  if(allp){const x=Math.round((base+bonus)*Math.min(30,allp)/100*mul);if(x){pen+=x;lines.push(['心魔（'+dbs.filter(i=>DB[i].scope==='all').map(i=>DB[i].n).join('、')+'）','-'+x,0])}}
+  return{base,bonus,pen,stone,ab,lines,dbs}}
+function metric(t,k){t=easyT(t,k);const d=R(k),done=(d.done||{})[t.id];
   if(t.type==='nap'){const ns=napsOf(k),ok=ns.filter(n=>napOk(t,n)),rng=`${t.target}${t.max?'–'+t.max:'+'} 分`;if(!ns.length)return{met:false,txt:`目標 ${rng}`,p:0};const best=ok.length?ok[0]:ns[ns.length-1];return{met:ok.length>0,txt:`${ns.map(n=>Math.round(n.min)+' 分').join('、')} · 目標 ${rng}${ok.length?'':(t.max&&best.min>t.max?' · 睡太久':' · 太短')}`,p:ok.length?1:Math.min(.95,best.min/t.target)}}
   if(t.type==='count'){const v=(d.cnt||{})[t.id]||0;return{met:v>=t.target,txt:`${v} / ${t.target} ${t.unit||''}`,p:v/t.target}}
   if(t.type==='timer'||t.type==='study'){const v=(t.type==='timer'?sesMs(k,'t',t.id):sesMs(k,'s',t.subj||''))/M;return{met:v>=t.target,txt:`${fm(v)} / ${t.target} 分`,p:v/t.target}}
@@ -681,31 +910,41 @@ function settle(k){const d=D(k);let ch=false;
 
 const revDone=d=>!!d.rev&&['g','l','f'].every(x=>(d.rev[x]||'').trim().length>=2);
 const b3Done=d=>Array.isArray(d.big3)&&d.big3.length===3&&d.big3.every(x=>x&&x.t&&x.t.trim()&&x.d);
-function dayXp(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)+(d.deeps||[]).filter(x=>x.done).length*20+(d.shut?30:0)}
+function dayXp(k){const m=dayMods(k);return Math.max(0,m.base+m.bonus-m.pen)}
+function dayBase(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)+(d.deeps||[]).filter(x=>x.done).reduce((s2,x)=>s2+(x.x2?40:20),0)+(d.pill||[]).reduce((s2,x)=>s2+x.xp,0)+(d.shut?30:0)+(d.todo||[]).reduce((s,x)=>s+x.xp,0)}
 
 function derive(){
-  const a={wis:0,body:0,vital:0,mind:0,bond:0};let total=0,tasks=0,fulls=0,spent=0,buys=0,revs=0,b3=0,studyMs=0,maxSes=0,bestStudy=0,goodSleep=0,qdone=0;const ckDays=[];
+  const a={wis:0,body:0,vital:0,mind:0,bond:0};let total=0,tasks=0,fulls=0,spent=0,buys=0,spins=0,legends=0,todos=0,revs=0,b3=0,studyMs=0,maxSes=0,bestStudy=0,goodSleep=0,qdone=0;const ckDays=[];
+  let stoneB=0;
   for(const[k,d]of Object.entries(S.days)){
+    if(d.fx||k>=(S.cfg.afxStart||'9999')){const md=dayMods(k);total+=md.bonus-md.pen;stoneB+=md.stone;for(const[x,b]of Object.entries(md.ab))a[x]=(a[x]||0)+b}
     for(const t of Object.values(d.done||{})){a[t.attr]=(a[t.attr]||0)+t.xp;total+=t.xp;if(!t.mini)tasks++}
     if(d.ck){total+=d.ck;ckDays.push(k)}
     if(d.bonus){total+=d.bonus;fulls++}
     if(revDone(d)){total+=20;a.mind+=20;revs++}
     if(b3Done(d)){total+=30;b3++}
     for(const b of d.buy||[]){spent+=b.c;buys++}
-    let ds=0;for(const s of d.ses||[])if(s.k==='s'){ds+=s.b-s.a;if(!s.m)maxSes=Math.max(maxSes,s.b-s.a)}
+    for(const g of d.gacha||[]){spent+=g.c||0;spins++;if(g.tier==='legend')legends++}
+    for(const x of d.todo||[]){total+=x.xp;a[x.attr]=(a[x.attr]||0)+x.xp;todos++}
+    for(const x of d.pill||[]){total+=x.xp;a[x.attr]=(a[x.attr]||0)+x.xp}
+    let ds=0;for(const s of d.ses||[])if(s.k==='s'&&isStudy(s.id)){ds+=s.b-s.a;if(!s.m)maxSes=Math.max(maxSes,s.b-s.a)}
     studyMs+=ds;bestStudy=Math.max(bestStudy,ds);
     if(d.sleep&&(d.sleep.b-d.sleep.a)>=7*H)goodSleep++;
   }
   for(const key in S.gchk||{}){total+=5;a.wis+=5}
   for(const key in S.gdone||{}){total+=50;a.wis+=50}
-  for(const d of Object.values(S.days)){for(const x of d.deeps||[])if(x.done){total+=20;a.mind+=20}if(d.shut){total+=30;a.mind+=30}}
+  for(const d of Object.values(S.days)){for(const x of d.deeps||[])if(x.done){const dx=x.x2?40:20;total+=dx;a.mind+=dx}if(d.shut){total+=30;a.mind+=30}}
   for(const w of Object.values(S.weeks||{}))if(w.at){total+=50;a.mind+=50}
   for(const q of S.quests){for(const s of q.steps||[])if(s.d){total+=10;a[q.attr]=(a[q.attr]||0)+10}if(q.done){a[q.attr]=(a[q.attr]||0)+q.xp;total+=q.xp;qdone++;if(q.due&&q.done<=q.due){const bo=Math.round(q.xp*.2);a[q.attr]+=bo;total+=bo}}}
   let L=0,rest=total;while(rest>=need(L)){rest-=need(L);L++}
+  const rawL=L;let capped=0;const tr=S.trib||[];for(let r0=0;r0<Math.floor(rawL/9);r0++){if(!tr.includes(r0)){L=9*(r0+1)-1;rest=need(L);capped=r0+1;break}}
+  for(const x of S.shields||[])if(!ckDays.includes(x))ckDays.push(x);
   const set=new Set(ckDays);let streak=0,k=TK();if(!set.has(k))k=shift(k,-1);while(set.has(k)){streak++;k=shift(k,-1)}
   let bestStreak=0,run=0,prev=null;for(const c of ckDays.sort()){run=prev&&shift(prev,1)===c?run+1:1;bestStreak=Math.max(bestStreak,run);prev=c}
-  return{a,total,L,rest,tasks,fulls,qdone,streak,bestStreak,ck:ckDays.length,stones:total-spent,buys,revs,b3,studyH:studyMs/H,maxSes:maxSes/M,bestStudy:bestStudy/H,goodSleep};
+  return{a,total,L,rest,tasks,fulls,qdone,streak,bestStreak,ck:ckDays.length,stones:total-spent+stoneB+(S.extraStones||0),capped,rawL,buys,revs,b3,studyH:studyMs/H,maxSes:maxSes/M,bestStudy:bestStudy/H,goodSleep,spins,legends,todos};
 }
+function tickets(v){const wk=Object.values(S.weeks||{}).filter(w=>w.at).length,sc=Object.values(S.sect||{}).reduce((a2,w)=>a2+Object.keys(w.claimed||{}).length,0);const earned=v.L+2*Math.floor(v.L/9)+Math.floor(v.bestStreak/7)+2*Math.floor(v.bestStreak/30)+wk+sc+(S.bonusTickets||0);return{earned,left:Math.max(0,earned-(S.afxDraws||0)),src:[['宗門週常（每完成一個 1 張）',sc],['奇遇獎勵',S.bonusTickets||0],['突破境界（每升一層 1 張，大境界再 2 張）',v.L+2*Math.floor(v.L/9)],['最長連簽（每 7 天 1 張、每 30 天再 2 張）',Math.floor(v.bestStreak/7)+2*Math.floor(v.bestStreak/30)],['完成週覆盤（每週 1 張）',wk]]}}
+const slotsOf=L=>Math.min(9,Math.floor(L/9)+1);
 const realmOf=L=>L>=REALMS.length*9?{r:'飛升',l:'圓滿'}:{r:REALMS[Math.floor(L/9)],l:NUM[L%9]+'層'};
 
 const ACH=[
@@ -716,7 +955,7 @@ const ACH=[
  ['吾日三省','第一次完成覆盤',v=>v.revs>=1],['覆盤成神','完成覆盤 50 次',v=>v.revs>=50],
  ['入定','單次專注 90 分鐘',v=>v.maxSes>=90],['閉關','單日讀書 6 小時',v=>v.bestStudy>=6],['百時之功','累計讀書 100 小時',v=>v.studyH>=100],['學海無涯','累計讀書 500 小時',v=>v.studyH>=500],
  ['好眠','睡滿 7 小時累計 7 晚',v=>v.goodSleep>=7],['養生大師','睡滿 7 小時累計 60 晚',v=>v.goodSleep>=60],
- ['主角光環','完成第一個主線任務',v=>v.qdone>=1],['犒賞自己','第一次兌換獎勵',v=>v.buys>=1],
+ ['主角光環','完成第一個主線任務',v=>v.qdone>=1],['犒賞自己','第一次兌換獎勵',v=>v.buys>=1],['命運之輪','第一次抽獎',v=>v.spins>=1],['初得法寶','抽到第一個詞條',v=>(S.afxDraws||0)>=1],['神器現世','抽到神品詞條',v=>(S.afx||[]).concat(S.charms||[],S.active||[]).some(x=>(AFXM[x.def]||{}).r===4)],['天選之人','抽到傳說獎品',v=>v.legends>=1],['找到事做','完成 10 個轉盤任務',v=>v.todos>=10],
  ['築基成功','突破至築基期',v=>v.L>=9],['結成金丹','突破至金丹期',v=>v.L>=18],['元嬰老怪','突破至元嬰期',v=>v.L>=27],['化神真君','突破至化神期',v=>v.L>=36]];
 const achSet=v=>new Set(ACH.filter(x=>x[2](v)).map(x=>x[0]));
 
@@ -755,7 +994,7 @@ function rowTask(t,k){
   let ctl='';
   if(t.type==='count')ctl=`<button class="sm" data-dec="${t.id}" aria-label="減一">−</button><span class="cnt">${(d.cnt||{})[t.id]||0}</span><button class="sm main" data-inc="${t.id}" aria-label="加一">+1</button>`;
   else if(t.type==='timer')ctl=running?`<button class="sm warn" data-stop="1">停止</button>`:`<button class="sm main" data-tt="${t.id}">開始計時</button>`;
-  else if(t.type==='study')ctl=running?`<button class="sm warn" data-stop="1">停止</button>`:(t.subj?`<button class="sm main" data-ss="${t.subj}">開始讀書</button>`:`<a class="btn sm" href="#focus" style="min-height:36px">去專注</a>`);
+  else if(t.type==='study')ctl=running?`<button class="sm warn" data-stop="1">停止</button>`:(t.subj?`<button class="sm main" data-ss="${t.subj}">開始計時</button>`:`<a class="btn sm" href="#focus" style="min-height:36px">去專注</a>`);
   else if(t.type==='nap')ctl=S.run&&(S.run.k==='n'||S.run.k==='z')?'':`<button class="sm" data-nap="1">小睡一下</button>`;
   else if(t.type==='sleep')ctl=S.run&&S.run.k==='z'?'':`<button class="sm" data-sleep="1">我要睡了</button>`;
   if(t.link&&okUrl(t.link))ctl=`<a class="btn sm" href="${esc(t.link)}" target="_blank" rel="noopener" style="min-height:36px">打開</a>`+ctl;
@@ -772,13 +1011,14 @@ function rowTask(t,k){
    <div class="ctl">${ctl}</div></li>`}
 
 function render(){
+  if(syncFx())local();applyShield();if(!S.tribInit){const v0=derive();S.trib=Array.from({length:Math.floor(v0.rawL/9)},(_,i)=>i);S.tribInit=1;local()}maybeQiyu();
   const v=derive(),r=realmOf(v.L),k=TK(),td=D(k);
   // HUD
-  $('realm').textContent=r.r;$('layer').textContent=r.l;$('xpline').textContent=`${v.rest} / ${need(v.L)} 修為`;
+  $('realm').textContent=r.r;$('layer').textContent=v.capped?'九層・圓滿':r.l;$('xpline').textContent=v.capped?'天劫將至':`${v.rest} / ${need(v.L)} 修為`;
   $('arc').style.strokeDashoffset=540.35*(1-v.rest/need(v.L));
   $('total').textContent=v.total.toLocaleString();$('today').textContent=dayXp(k);
   $('stones').textContent=v.stones.toLocaleString();$('stones2').textContent=v.stones.toLocaleString()+' 靈石';
-  $('dao').textContent=S.identity||'寫下你的道心宣言';
+  $('dao').innerHTML=`<b class="ttl">${TITLES[Math.min(8,Math.floor(v.L/9))]}</b>${esc(S.identity||'寫下你的道心宣言')}`;
   $('ck').disabled=!!td.ck;$('ck').textContent=td.ck?'今日已簽到':'每日簽到';
   $('streak').textContent=`連續簽到 ${v.streak} 天`;
   $('ckinfo').textContent=td.ck?`+${td.ck} 修為`:`今日可得 ${10+Math.min(v.streak,30)*2}`;
@@ -798,13 +1038,14 @@ function render(){
   const on=achSet(v);$('achn').textContent=`已解鎖 ${on.size} / ${ACH.length}`;
   $('ach').innerHTML=ACH.map(([n,d])=>`<li class="${on.has(n)?'on':'off'}"><b>${on.has(n)?'★ ':''}${n}</b><span>${d}</span></li>`).join('');
   renderGoals(k);renderLinks();renderMail();renderEvents();renderRules();
-  renderSlots();renderShut(k);renderWeek();renderDistract();renderQuotes();renderCfg();renderGuide();renderDeep();
+  renderTrib(v);renderQiyu();renderGF();renderAlchemy(v);renderBag();renderSect();renderGear();renderWheel();renderSlots();renderShut(k);renderWeek();renderDistract();renderQuotes();renderCfg();renderGuide();renderDeep();
   renderSetup();renderRun();if(typeof applyFolds==='function')applyFolds();
 }
 
 function renderFocus(k){
   const r=S.run,isS=r&&r.k==='s';
-  $('subjects').innerHTML=S.subjects.map(s=>{const on=isS&&r.id===s.id;return`<li class="subj${on?' run':''}"><i class="sw" style="background:${col(s.c)}"></i><span>${esc(s.name)}</span><span class="tm" data-ls="${s.id}">${clk(sesMs(k,'s',s.id))}</span>${on?`<button class="sm warn" data-stop="1">停止</button>`:`<button class="sm main" data-ss="${s.id}" aria-label="開始 ${esc(s.name)}">開始</button>`}</li>`}).join('')||'<li class="muted">還沒有科目。</li>';
+  $('subjects').innerHTML=S.subjects.map(s=>{const on=isS&&r.id===s.id;return`<li class="subj${on?' run':''}"><i class="sw" style="background:${col(s.c)}"></i><span>${esc(s.name)}${s.study!==false?' <span class="chip">讀書</span>':''}</span><span class="tm" data-ls="${s.id}">${clk(sesMs(k,'s',s.id))}</span>${on?`<button class="sm warn" data-stop="1">停止</button>`:`<button class="sm main" data-ss="${s.id}" aria-label="開始 ${esc(s.name)}">開始</button>`}</li>`}).join('')||'<li class="muted">還沒有計時類別。</li>';
+  const oth=S.subjects.filter(x=>x.study===false).map(x=>[x.name,sesMs(k,'s',x.id)]).filter(x=>x[1]>0);$('clockother').textContent=oth.length?'其他：'+oth.map(([n,ms])=>n+' '+fm(ms/M)).join('、'):'';
   $('pomo').checked=!!S.cfg.pomo.on;$('pomoinfo').textContent=S.cfg.pomo.on?`${S.cfg.pomo.f} 分專注 / ${S.cfg.pomo.b} 分休息，時間到自動停`:'自由計時';
   const ses=(R(k).ses||[]).filter(s=>s.k==='s');
   const first=ses.length?Math.min(...ses.map(s=>s.a)):null,longest=ses.filter(s=>!s.m).reduce((m,s)=>Math.max(m,s.b-s.a),0);
@@ -924,7 +1165,136 @@ async function loadGoals(fresh){
     else if(o&&Array.isArray(o.events)){GERR='';S.raw=o;S.auto=null;AUTOC=null;const n=(AUTO().goals||[]).length;$('gkmsg').textContent=`已連上 ${(o.cals||[]).length} 個日曆，${o.date} 共 ${o.events.length} 個活動、${n} 個目標。`;save();syncDeep();if(fresh)toast('叮！日曆分析完成，找到 <b>'+n+'</b> 個目標',1)}
     else if(o&&Array.isArray(o.goals)){GERR='';S.auto=o;S.raw=null;$('gkmsg').textContent='已連上日曆（舊版接口），請換成新版 Code.gs 才能讀全部日曆。';save()}
   }catch{GERR=(S.auto||S.raw)?'':'讀不到日曆（可能離線，或網址不對）。';$('gkmsg').textContent='連線失敗：確認網址正確、部署時「誰可以存取」選了「所有人」。'}
-  gLoading=false;render();maybeMorning()}
+  gLoading=false;render();maybeMorning();maybeSnap()}
+// ---------- 渡劫 ----------
+function tribDays(){let n=0;const k=TK();for(let i=0;i<7;i++){const r=rateOn(shift(k,-i));if(r!==null&&r>=.8)n++}return n}
+function renderTrib(v){const b=$('tribbox');if(!v.capped){b.innerHTML='';return}const n=tribDays(),next=REALMS[v.capped]||'飛升';
+  b.innerHTML=`<div class="trib"><h2>天劫將至</h2><p style="margin:4px 0">你已到「${REALMS[v.capped-1]}・九層圓滿」。要突破到<b>${next}</b>，必須渡過雷劫：<b>近 7 天內有 5 天每日任務完成率達 80%</b>。修為不會浪費，渡劫成功後會一口氣補上。</p><div class="bar"><i style="width:${Math.min(100,n/5*100)}%;background:#6a5acd"></i></div><div class="row mt" style="justify-content:space-between"><span class="muted">近 7 天達標 ${n} / 5 天</span><button class="main" id="tribgo"${n>=5?'':' disabled'}>${n>=5?'渡劫！':'道行未足'}</button></div></div>`;
+  const g=$('tribgo');if(g)g.onclick=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(()=>act(()=>{S.trib.push(v.capped-1);use('trib');toast(`轟——！渡劫成功，突破至 <b>${next}</b>！`,1)}),1300)}}
+// ---------- 功法 ----------
+function renderGF(){const ch=catHours();$('gflist').innerHTML=S.subjects.map(c=>{const h=ch[c.id]||0,t=gfOf(h),nx=GF[t+1];const lo=t>=0?GF[t][0]:0,p=nx?(h-lo)/(nx[0]-lo):1;
+  return`<div class="gfrow"><span><b>${esc(c.name)}</b> <span class="chip${t>=0?' on':''}">${t>=0?GF[t][1]:'未入門'}</span>${t>=0?` <span class="muted">加成 +${GF[t][2]}%</span>`:''}</span><span class="tm">${h<10?h.toFixed(1):Math.round(h)} 小時${nx?` / ${nx[0]}`:''}</span><div class="bar"><i style="width:${Math.min(100,p*100)}%;background:${col(c.c)}"></i></div></div>`}).join('')||'<p class="muted">還沒有計時類別。</p>'}
+// ---------- 煉丹房 ----------
+function pillPrice(pl){return S.qy[TK()]&&S.qy[TK()].ev==='merchant'?Math.ceil(pl.price/2):pl.price}
+function renderAlchemy(v){if(!$('peff').options.length){$('peff').innerHTML=Object.entries(PEFF).map(([k2,t])=>`<option value="${k2}">${t.replace('{v}','x').replace('{a}','')}</option>`).join('');$('pa').innerHTML='<option value="">不限</option>'+Object.entries(ATTR).map(([k2,n])=>`<option value="${k2}">${n}</option>`).join('')}
+  const half=S.qy[TK()]&&S.qy[TK()].ev==='merchant';$('alnote').innerHTML=(half?'<b style="color:var(--gold)">神秘商人來了：今天所有丹藥半價！</b><br>':'')+'丹藥對應真實生活裡的小補給。煉好的丹放進背包，真的去喝、去吃的時候再按「服用」，效果才會生效。';
+  $('pilllist').innerHTML=[...S.pills].sort((a,b)=>a.price-b.price).map(pl=>{const[rn,rc]=RAR[pl.r];return`<li><div><b style="color:${rc}">${esc(pl.n)}</b> <span class="muted">＝ ${esc(pl.real)}</span><div class="meta"><span>${rn}</span><span>${esc(pillText(pl))}</span>${pl.gacha?'<span>獎池</span>':''}</div></div><div class="ctl"><span class="stone">${pillPrice(pl)}</span><button class="sm main" data-brew="${pl.id}"${v.stones<pillPrice(pl)?' disabled':''}>煉製</button><button class="x" data-pdel="${pl.id}">✕</button></div></li>`}).join('')||'<li class="muted">還沒有丹方。</li>'}
+function usePill(it,k){const pl=S.pills.find(x=>x.id===it.pid)||it.pl;if(!pl)return;const d=D(k);
+  if(pl.eff==='deep2'){S.deep2=(S.deep2||0)+1}
+  else if(pl.eff==='xp'){(d.pill||(d.pill=[])).push({n:pl.n,xp:+pl.v||0,attr:pl.a||'vital'})}
+  else if(pl.eff==='cure'){S.active.push({id:uid(),def:'p_ward',n:pl.n,v:0,a:k,b:shift(k,1)})}
+  else if(pl.eff==='attrday'){S.active.push({id:uid(),def:'p_attr',n:pl.n,aa:pl.a||'vital',v:+pl.v||0,a:k,b:shift(k,1)})}
+  else if(pl.eff==='tasksday'){S.active.push({id:uid(),def:'p_tasks',n:pl.n,v:+pl.v||0,a:k,b:shift(k,1)})}
+  syncFx();toast(`服用【${esc(pl.n)}】（${esc(pl.real)}）：${esc(pillText(pl))}`,1)}
+// ---------- 背包 ----------
+function renderBag(){const B=[...(S.bag||[])].filter(x=>!x.used).sort((a,b)=>b.at-a.at),used=(S.bag||[]).filter(x=>x.used).sort((a,b)=>String(b.used).localeCompare(String(a.used))).slice(0,15);
+  const pills=B.filter(x=>x.kind==='pill'),other=B.filter(x=>x.kind!=='pill'),ch=S.charms||[];
+  const row=(x,btn)=>`<li style="${x.used?'opacity:.5':''}"><div>${x.kind==='pill'?`<b style="color:${RAR[x.r||1][1]}">${esc(x.name)}</b> <span class="muted">＝ ${esc(x.real||'')}</span>`:x.kind==='reward'?`<b>兌換</b> ${esc(x.name)}`:`<b style="color:${TC[x.tier]?TC[x.tier].c:'var(--ink)'}">${TC[x.tier]?TC[x.tier].n:''}</b> ${esc(x.name)}`}<div class="meta"><span>${new Date(x.at).toLocaleDateString('zh-TW')}</span>${x.used?`<span>已使用 ${esc(x.used)}</span>`:''}</div></div><div class="ctl">${btn||''}</div></li>`;
+  $('baglist').innerHTML=(pills.length?`<div class="bagsec"><h3>丹藥（${pills.length}）</h3><ul class="ed">${pills.map(x=>row(x,`<button class="sm main" data-buse="${esc(x.id)}">服用</button>`)).join('')}</ul></div>`:'')
+   +(ch.length?`<div class="bagsec"><h3>符咒（${ch.length}）</h3><ul class="ed">${ch.map(it=>{const def=AFXM[it.def];return`<li><div><b style="color:${RAR[def.r][1]}">${def.n}</b><div class="meta"><span>${esc(afxText(def,it.v))}</span></div></div><div class="ctl"><button class="sm main" data-usech="${esc(it.id)}">使用</button></div></li>`}).join('')}</ul></div>`:'')
+   +(other.length?`<div class="bagsec"><h3>獎品（${other.length}）</h3><ul class="ed">${other.map(x=>row(x,`<button class="sm main" data-buse="${esc(x.id)}">使用</button>`)).join('')}</ul></div>`:'')
+   +(!pills.length&&!ch.length&&!other.length?'<p class="muted">背包是空的。去兌換、煉丹或抽一發吧。</p>':'')
+   +(used.length?`<details class="bagsec"><summary class="muted" style="cursor:pointer">最近用過（${used.length}）</summary><ul class="ed">${used.map(x=>row(x)).join('')}</ul></details>`:'')}
+// ---------- 宗門週常 ----------
+function sectOf(wk){if(S.sect[wk])return S.sect[wk];const pw=shift(wk,-7);let lastH=0;for(let i=0;i<7;i++)lastH+=sesMs(shift(pw,i),'s')/H;
+  const pool=[...SECT],h=hash(wk+(S.cfg.seed||'')),qs=[];let x=h;while(qs.length<3&&pool.length){const i=x%pool.length;const[id,t,n]=pool.splice(i,1)[0];const nn=id==='study'?Math.max(5,Math.round(lastH*1.1)):n;qs.push({id,t:t.replace('{n}',nn),n:nn});x=Math.floor(x/7)+13}
+  return S.sect[wk]={qs,claimed:{}}}
+function sectProg(q,wk){const days=weekDays(wk).filter(w=>w<=TK());let c=0;
+  for(const w of days){const d=R(w);if(q.id==='deep')c+=(d.deeps||[]).filter(x=>x.done).length;else if(q.id==='sleep')c+=sleepOK(w)?1:0;else if(q.id==='study')c+=sesMs(w,'s')/H;else if(q.id==='rate'){const r=rateOn(w);c+=r!==null&&r>=.8?1:0}else if(q.id==='rev')c+=revDone(d)?1:0;else if(q.id==='b3')c+=b3Done(d)?1:0;else if(q.id==='todo')c+=(d.todo||[]).length}
+  return c}
+function renderSect(){const wk=weekKey(TK()),W=sectOf(wk);const ends=shift(wk,6);
+  $('sectnote').textContent=`宗門每週一派發 3 個任務，本週到 ${ends.slice(5).replace('-','/')} 為止。完成後領取，每個獎勵機緣令 1 張。`;
+  $('sectlist').innerHTML=W.qs.map(q=>{const c=sectProg(q,wk),ok=c>=q.n,cl=W.claimed[q.id];return`<div class="sect"><div class="row" style="justify-content:space-between"><b>${esc(q.t)}</b><span class="tm">${q.id==='study'?c.toFixed(1):c} / ${q.n}</span></div><div class="bar"><i style="width:${Math.min(100,c/q.n*100)}%"></i></div><div class="row mt" style="justify-content:flex-end">${cl?'<span class="chip on">已領取</span>':`<button class="sm${ok?' main':''}" data-sect="${q.id}"${ok?'':' disabled'}>${ok?'領取機緣令':'進行中'}</button>`}</div></div>`}).join('')}
+// ---------- 奇遇 ----------
+function qyCheck(q,k){const d=R(k);if(q.id==='cave')return(d.deeps||[]).some(x=>x.done&&x.min>=25&&x.b>=S.qy[k].start&&x.b<=S.qy[k].start+3*H);
+  if(q.id==='spring'){const cs=activeOn(k).filter(t=>t.type==='count');return cs.length>0&&cs.every(t=>metric(t,k).met)}
+  if(q.id==='scroll')return sesMs(k,'s')>=3*H;if(q.id==='sage')return b3Done(d);return true}
+function maybeQiyu(){const k=TK();if(k in S.qy)return;const roll=hash(k+'|'+(S.cfg.seed||''))%1000;let ev=null;if(roll<(S.cfg.qyRate||5)*10){const i=hash('q'+k+(S.cfg.seed||''))%QY.length;ev=QY[i].id}
+  S.qy[k]={ev,start:Date.now(),done:0};if(ev){const q=QY.find(x=>x.id===ev);if(q.auto)grantQy(q,k);toast(`奇遇！【<b>${q.n}</b>】${esc(q.d)}`,1)}local()}
+function grantQy(q,k){const st=S.qy[k];if(st.done)return;st.done=1;
+  if(q.rw==='ticket')S.bonusTickets=(S.bonusTickets||0)+1;else if(q.rw==='spin')S.freeSpins=(S.freeSpins||0)+1;else if(q.rw==='stone')S.extraStones=(S.extraStones||0)+200;
+  else if(q.rw==='charm'){const it=rollAfx(true);S.charms.push(it);toast(`獲得符咒【${AFXM[it.def].n}】`,1)}else if(q.rw==='buff'){S.active.push({id:uid(),def:'q_all',v:20,a:k,b:shift(k,1)});syncFx()}}
+function renderQiyu(){const k=TK(),st=S.qy[k],b=$('qybox');if(!st||!st.ev){b.innerHTML='';return}const q=QY.find(x=>x.id===st.ev);
+  const dl=q.h?st.start+q.h*H:new Date(shift(k,1)+'T00:00').getTime()+S.cfg.ds*H,left=dl-Date.now(),ok=!st.done&&left>0&&qyCheck(q,k);
+  b.innerHTML=`<div class="qy"><h2>奇遇・${q.n}</h2><p style="margin:4px 0">${esc(q.d)}<br><span class="muted">獎勵：${q.rd}${!q.auto&&!st.done?` · 剩 ${left>0?fm(left/M):'0 分（已錯過）'}`:''}</span></p>${st.done?'<span class="chip on">已獲得獎勵</span>':left<=0?'<span class="chip">機緣已逝</span>':`<button class="sm${ok?' main':''}" id="qyclaim"${ok?'':' disabled'}>${ok?'領取奇遇':'尚未達成'}</button>`}</div>`;
+  const c=$('qyclaim');if(c)c.onclick=()=>act(()=>{grantQy(q,k);use('qiyu');toast(`叮！奇遇完成，獲得 <b>${q.rd}</b>`,1)})}
+// ---------- 使用統計、錯誤、每日快照 ----------
+function use(name){const k=TK();const u=S.usage[k]||(S.usage[k]={});u[name]=(u[name]||0)+1;const ks=Object.keys(S.usage).sort();while(ks.length>21)delete S.usage[ks.shift()]}
+addEventListener('error',e=>{try{S.errs.push({t:new Date().toISOString(),m:String(e.message||'').slice(0,160)});S.errs=S.errs.slice(-10);local()}catch{}});
+function snapData(v){const k=TK(),last=Array.from({length:7},(_,i)=>shift(k,-i));
+  return{d:k,v:1,realm:realmOf(v.L).r+realmOf(v.L).l,L:v.L,cap:v.capped,xp:v.total,st:v.stones,streak:v.streak,
+    days:last.map(w=>{const z=sleepOf(w),r=rateOn(w);return[w.slice(5),Math.round((r||0)*100),dayXp(w),+(sesMs(w,'s')/H).toFixed(1),z?+z.h.toFixed(1):null,(R(w).deeps||[]).filter(x=>x.done).length,debuffs(w).join('/')]}),
+    tasks:activeOn(k).length,paused:S.tasks.length-activeOn(k).length,eq:(S.equip||[]).length,afx:(S.afx||[]).length,ch:(S.charms||[]).length,tk:tickets(v).left,bag:(S.bag||[]).filter(x=>!x.used).length,
+    qy:(S.qy[k]||{}).ev||'',sect:(()=>{const W=sectOf(weekKey(k));return W.qs.map(q=>q.id+':'+Math.round(sectProg(q,weekKey(k)))+'/'+q.n).join(',')})(),
+    gf:Object.entries(catHours()).map(([id,h])=>((S.subjects.find(x=>x.id===id)||{}).name||'?')+':'+Math.round(h)).join(','),
+    use:S.usage[shift(k,-1)]||{},useToday:S.usage[k]||{},err:(S.errs||[]).slice(-3).map(e=>e.m),cal:!!S.raw,sc:!!S.cfg.useSC}}
+function maybeSnap(){if(!S.cfg.gurl)return;const k=TK();if(S.cfg.lastSnap===k+':'+new Date().getHours())return;const v=derive();gas({action:'snap',data:JSON.stringify(snapData(v))}).then(o=>{if(o&&o.ok){S.cfg.lastSnap=k+':'+new Date().getHours();local()}}).catch(()=>{})}
+// ---------- 法寶頁 ----------
+let DRAWN=null;
+function rollAfx(onlyCh){const r=Math.random()*100,rar=r<3?4:r<15?3:r<45?2:1,pool=AFX.filter(x=>x.r===rar&&(onlyCh?x.k==='ch':x.k!=='pill')),def=pool[Math.floor(Math.random()*pool.length)];
+  const[lo,hi]=def.v,v=lo+Math.round(Math.random()*(hi-lo));return{id:uid(),def:def.id,v,q:hi>lo?Math.round((v-lo)/(hi-lo)*100):100,at:Date.now()}}
+function afxCard(it,btns){const def=AFXM[it.def];if(!def)return'';const[rn,rc]=RAR[def.r];return`<div class="afx" style="--rc:${rc}"><div class="row"><span class="an">${def.n}</span><span class="muted" style="font-size:12px">${rn}${def.k==='eq'?'・裝備':'・符咒'}${def.v[1]>def.v[0]?' · 品質 '+(it.q??'')+'%':''}</span></div><div class="ad">${esc(afxText(def,it.v))}</div>${btns?`<div class="row mt" style="justify-content:flex-end;gap:6px">${btns}</div>`:''}</div>`}
+function applyShield(){const k=TK(),y=shift(k,-1),y2=shift(k,-2);const sh=(S.active||[]).find(c=>c.def==='xm'&&!c.used&&c.a<=y&&y<c.b);
+  if(sh&&!R(y).ck&&(R(y2).ck||(S.shields||[]).includes(y2))&&!(S.shields||[]).includes(y)){S.shields.push(y);sh.used=k;toast('叮！續命符生效，昨天漏簽，連勝保住了',1);local()}}
+function renderGear(){const v=derive(),tk=tickets(v),slots=slotsOf(v.L),k=TK();
+  $('tknote').textContent=`可用機緣令 ${tk.left} 張（累計獲得 ${tk.earned}、已用 ${S.afxDraws||0}）。`;
+  $('tksrc').innerHTML=tk.src.map(([n,x])=>`<div class="ml"><span>${n}</span><b>${x}</b></div>`).join('');
+  $('drawbtn').disabled=!tk.left;$('drawbtn').textContent=tk.left?`抽詞條（剩 ${tk.left} 張）`:'沒有機緣令了';
+  $('eqnote').textContent=`${realmOf(v.L).r}期可以裝備 ${slots} 個詞條（每突破一個大境界多 1 格）。同名詞條只能裝一個。`;
+  const eq=(S.equip||[]).map(id=>(S.afx||[]).find(x=>x.id===id)).filter(Boolean);
+  $('eqslots').innerHTML=Array.from({length:slots},(_,i)=>eq[i]?afxCard(eq[i],`<button class="sm" data-uneq="${eq[i].id}">卸下</button>`):`<div class="slot2">空欄位 ${i+1}</div>`).join('');
+  const inv=(S.afx||[]).filter(x=>!(S.equip||[]).includes(x.id)).sort((a,b)=>(AFXM[b.def].r-AFXM[a.def].r)||(b.q-a.q));
+  $('afxlist').innerHTML=inv.length?inv.map(it=>`<li style="display:block;border:0;padding:0">${afxCard(it,`<button class="sm main" data-eq="${it.id}"${eq.length>=slots?' disabled':''}>裝備</button><button class="x" data-afxdel="${it.id}">丟棄</button>`)}</li>`).join(''):'<li class="muted">還沒有未裝備的詞條。</li>';
+  const act2=(S.active||[]).filter(c=>c.b>k&&!c.used&&c.def!=='tj');
+  $('activech').innerHTML=act2.length?act2.map(c=>{const def=AFXM[c.def],left=Math.round((new Date(c.b)-new Date(k))/864e5);return afxCard(c,`<span class="chip on">生效中・剩 ${left} 天</span>`)}).join(''):'';
+  const ch=S.charms||[];$('charmlist').innerHTML=ch.length?ch.map(it=>`<li style="display:block;border:0;padding:0">${afxCard(it,`<button class="sm main" data-usech="${it.id}">使用</button><button class="x" data-afxdel="${it.id}">丟棄</button>`)}</li>`).join(''):'<li class="muted">沒有符咒。</li>';
+  const now=debuffs(k);$('dmnote').textContent=now.length?`你現在被 ${now.length} 個心魔纏身。照「解法」做就能解除。`:(S.cfg.afxStart?'心如止水，目前沒有心魔。':'');
+  $('dmnow').innerHTML=now.map(id=>{const d=DB[id];return`<div class="dm"><b>${d.n}</b><div>${d.eff}</div><div class="muted">原因：${d.how}</div><div><b style="font-size:14px;color:var(--jade)">解法：</b>${d.cure}</div></div>`}).join('');
+  $('dmall').innerHTML=Object.values(DB).map(d=>`<div class="dm off"><b>${d.n}</b>・${d.eff}<div class="muted">觸發：${d.how}；解法：${d.cure}</div></div>`).join('')+'<p class="muted">同時中多個「所有修為」類心魔時，合計最多扣 30%。清心符可以擋心魔，「洞天」詞條可以減輕懲罰。</p>';
+  const md=dayMods(k);$('modlines').innerHTML=`<div class="ml"><span>基礎修為</span><b>${md.base}</b></div>`+md.lines.map(([n,x,r])=>`<div class="ml"><span style="color:${r?RAR[r][1]:'var(--seal)'}">${esc(n)}</span><b>${x}</b></div>`).join('')+`<div class="ml"><span>今日合計</span><b>${Math.max(0,md.base+md.bonus-md.pen)}</b></div>`;
+  // HUD bar
+  const fx=curFx().filter(f=>!f.gf);$('fxbar').innerHTML=fx.map(f=>`<a href="#gear" style="--rc:${RAR[f.r][1]}">${esc(f.n)}${f.ch?'':''}</a>`).join('')+now.map(id=>`<a href="#gear" class="dm" style="border:0;padding:2px 9px">心魔・${DB[id].n}</a>`).join('')}
+// ---------- 轉盤 ----------
+const TC=Object.fromEntries(TIERS.map(([k,n,c])=>[k,{n,c}]));
+let SPIN=false;
+function wheelSVG(segs){const tot=segs.reduce((a,x)=>a+x.w,0);let a0=-90,s='';const R=100;
+  segs.forEach((g,i)=>{const sw=g.w/tot*360,a1=a0+sw,la=sw>180?1:0,p=d=>[R*Math.cos(d*Math.PI/180),R*Math.sin(d*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);
+    s+=segs.length===1?`<circle r="${R}" fill="${g.c}"/>`:`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${la} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${g.c}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    const mid=a0+sw/2,lab=esc(String(g.l).slice(0,sw<25?4:8));if(sw>=10)s+=`<text transform="rotate(${mid}) translate(${R*0.58} 0)${mid>90&&mid<270?' rotate(180)':''}" text-anchor="middle" dominant-baseline="middle" font-size="${sw<25?9:11}" font-weight="700" fill="#fff">${lab}</text>`;a0=a1});
+  return s+`<circle r="16" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>`}
+function spinTo(el,segs,idx,cb){const tot=segs.reduce((a,x)=>a+x.w,0);let st=0;for(let i=0;i<idx;i++)st+=segs[i].w/tot*360;const sw=segs[idx].w/tot*360,mid=st+sw/2+(Math.random()-.5)*sw*.6;
+  const cur=+(el.dataset.rot||0),target=cur-((cur%360)+360)%360+360*6+(360-mid);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.style.transform=`rotate(${target}deg)`;el.dataset.rot=target;return cb()}
+  SPIN=true;el.style.transition='transform 4.2s cubic-bezier(.15,.7,.15,1)';el.style.transform=`rotate(${target}deg)`;el.dataset.rot=target;setTimeout(()=>{SPIN=false;cb()},4300)}
+const TPAL=['#0f7d59','#2e6f8e','#9c6700','#b5446e','#6a5acd','#cf3a27','#3c8d2f','#7a6a55','#00838f','#8a5cd0','#c26a00','#4a6fa5'];
+let TSEGS=[],TRES=null,GRES=null;
+function renderWheel(){
+  const T=S.todo||[];$('todoattr').innerHTML||($('todoattr').innerHTML=Object.entries(ATTR).map(([k,n])=>`<option value="${k}">${n}</option>`).join(''));
+  if(!SPIN){TSEGS=T.slice(0,12).map((x,i)=>({l:x.t,c:TPAL[i%TPAL.length],w:1,id:x.id}));$('twheel').innerHTML=TSEGS.length?wheelSVG(TSEGS):'<circle r="100" fill="var(--jade2)"/><text text-anchor="middle" font-size="12" fill="var(--mute)">先加幾件事</text>'}
+  $('tspin').disabled=!T.length||SPIN;
+  $('todolist').innerHTML=T.map(x=>`<li><div><b>${esc(x.t)}</b><div class="meta"><span class="xp">+${x.xp}</span><span>${ATTR[x.attr]||''}</span>${x.once?'<span>一次性</span>':''}</div></div><div class="ctl"><button class="x" data-tdel="${esc(x.id)}">刪除</button></div></li>`).join('')||'<li class="muted">清單是空的。</li>';
+  const pk=S.pick;
+  $('tresult').innerHTML=pk?`<div class="res"><div class="rt" style="color:var(--jade)">進行中的轉盤任務</div><div class="rn">${esc(pk.t)}</div><div class="row" style="justify-content:center"><button class="main sm" data-tdone="1">完成 +${pk.xp}</button><button class="sm" data-tdrop="1">放棄</button></div></div>`:TRES?`<div class="res"><div class="rt" style="color:var(--jade)">抽到了</div><div class="rn">${esc(TRES.t)}</div><div class="row" style="justify-content:center"><button class="main sm" data-taccept="1">接下任務</button><button class="sm" data-tagain="1">再轉一次</button></div></div>`:'';
+  $('pickbanner').innerHTML=pk?`<div class="tbanner"><span><b>轉盤任務：</b>${esc(pk.t)} <span class="muted">+${pk.xp}</span></span><span class="ctl"><button class="sm main" data-tdone="1">完成</button><a class="btn sm" href="#wheel" style="min-height:36px">轉盤</a></span></div>`:'';
+  // gacha
+  const G=S.gacha,v=derive(),tot=TIERS.reduce((a,[k])=>a+(+G.tiers[k].p||0),0)||1;
+  if(!SPIN)$('gwheel').innerHTML=wheelSVG(TIERS.map(([k,n,c])=>({l:n,c:c.startsWith('var')?getComputedStyle(document.documentElement).getPropertyValue(c.slice(4,-1)).trim()||'#888':c,w:Math.max(4,(+G.tiers[k].p||0)/tot*100),k})));
+  $('gnote').textContent=`每抽 ${G.cost} 靈石，你有 ${v.stones.toLocaleString()} 靈石。抽到的獎品會放進背包。`;
+  $('gspin1').disabled=SPIN||(v.stones<G.cost&&!(S.freeSpins>0));$('gspin10').disabled=SPIN||v.stones<G.cost*10;$('gspin10').textContent=`十連抽（${G.cost*10}）`;$('gspin1').textContent=S.freeSpins>0?`免費抽（剩 ${S.freeSpins} 次）`:`單抽（${G.cost}）`;
+  $('gpity').textContent=`保底：再 ${10-G.pity10} 抽內必出稀有以上，再 ${50-G.pity50} 抽內必出傳說`;
+  $('gresult').innerHTML=GRES?(GRES.length===1?`<div class="res" style="--tc:${TC[GRES[0].tier].c}"><div class="rt">${TC[GRES[0].tier].n}</div><div class="rn">${esc(GRES[0].name)}</div></div>`:`<div class="ten">${GRES.map(g=>`<div style="--tc:${TC[g.tier].c}"><b>${TC[g.tier].n}</b>${esc(g.name)}</div>`).join('')}</div>`):'';
+  if(!$('tiers').contains(document.activeElement))$('tiers').innerHTML=TIERS.map(([k,n,c])=>{const t=G.tiers[k];return`<div class="tier" style="--tc:${c}"><div class="row"><b>${n}</b><label class="row muted" style="gap:4px;font-size:14px">機率<input type="number" min="0" max="100" step="0.5" value="${t.p}" data-tp="${k}" style="width:5em;min-height:36px">%</label></div><ul>${t.items.map((it,i)=>`<li><span>${esc(it)}</span><button class="x" data-tidel="${k}" data-i="${i}">✕</button></li>`).join('')||'<li class="muted">還沒有獎品</li>'}</ul><form class="row" data-tiadd="${k}" style="flex-wrap:nowrap;margin-top:6px"><input type="text" placeholder="新增${n}獎品" maxlength="40" required><button class="sm">加入</button></form></div>`}).join('')+`<p class="muted">機率合計 ${Math.round(tot*10)/10}%（會自動換算成 100%）。</p>`;
+  if(document.activeElement!==$('gcost'))$('gcost').value=G.cost;
+}
+function rollTier(G){const pick=ks=>{const tot=ks.reduce((a,k)=>a+(+G.tiers[k].p||0),0);let r=Math.random()*tot;for(const k of ks){r-=(+G.tiers[k].p||0);if(r<=0)return k}return ks[ks.length-1]};
+  let t;if(G.pity50>=49)t='legend';else if(G.pity10>=9)t=pick(['rare','epic','legend']);else t=pick(['common','rare','epic','legend']);
+  G.pity10=t==='common'?G.pity10+1:0;G.pity50=t==='legend'?0:G.pity50+1;return t}
+function rollPrize(G){let t=rollTier(G);const tr={common:1,rare:2,epic:3,legend:4}[t],pp=(S.pills||[]).filter(x=>x.gacha&&x.r===tr);const all=G.tiers[t].items.length+pp.length;if(pp.length&&Math.random()*all>=G.tiers[t].items.length){const pl=pp[Math.floor(Math.random()*pp.length)];return{tier:t,name:pl.n,pill:pl}}let items=G.tiers[t].items;if(!items.length){const alt=TIERS.map(x=>x[0]).filter(k=>G.tiers[k].items.length);t=alt.includes(t)?t:alt[0]||t;items=G.tiers[t].items}return{tier:t,name:items.length?items[Math.floor(Math.random()*items.length)]:'（這個稀有度還沒有獎品）'}}
+function gachaSpin(n){const G=S.gacha,v=derive(),free=n===1&&(S.freeSpins||0)>0;if(SPIN||(!free&&v.stones<G.cost*n))return;use('spin'+n);const k=TK(),res=[];for(let i=0;i<n;i++)res.push(rollPrize(G));
+  const best=res.reduce((b,x)=>TIERS.findIndex(t=>t[0]===x.tier)>TIERS.findIndex(t=>t[0]===b.tier)?x:b,res[0]);
+  const segs=TIERS.map(([k2])=>({w:Math.max(4,+G.tiers[k2].p||0)})),idx=TIERS.findIndex(t=>t[0]===best.tier);
+  GRES=null;renderWheel();
+  spinTo($('gwheel'),segs,idx,()=>{GRES=res;const top=TC[best.tier];act(()=>{const d=D(k);if(free)S.freeSpins--;(d.gacha||(d.gacha=[])).push({c:free?0:G.cost*n,tier:best.tier,n});for(const x of res)S.bag.push(x.pill?{id:uid(),kind:'pill',pid:x.pill.id,name:x.pill.n,real:x.pill.real,r:x.pill.r,tier:x.tier,at:Date.now(),used:''}:{id:uid(),name:x.name,tier:x.tier,at:Date.now(),used:''})});toast(`叮！${n>1?'十連抽最高':'抽到'}【<b>${top.n}</b>】${esc(best.name)}`,best.tier!=='common')})}
 // ---------- 中樞呼叫 ----------
 function gas(params){const u=S.cfg.gurl;if(!u)return Promise.reject(new Error('no url'));return fetch(u+(u.includes('?')?'&':'?')+new URLSearchParams(params).toString()+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.json())}
 function runSC(name,input){if(!S.cfg.useSC)return;let u='shortcuts://run-shortcut?name='+encodeURIComponent(name);if(input!=null)u+='&input=text&text='+encodeURIComponent(input);setTimeout(()=>{location.href=u},250)}
@@ -958,12 +1328,12 @@ function renderSlots(){const now=Date.now(),k=TK();let day=k,sl=slotsFor(k,now);
   $('slotlist').innerHTML=SLOTS.map(([a,b],i)=>{const mins=Math.round((b-a)/M),A=new Date(a),B=new Date(b),nowIn=a<=now+10*M;
     return`<div class="slot"><span class="tm">${hm(A)}–${hm(B)}</span><span class="muted">${mins>=60?fm(mins):mins+' 分'}</span><span class="ctl">${nowIn?`<button class="sm main" data-slotgo="${i}">現在閉關</button>`:''}${mine.some(([x,y])=>x<b&&y>a)?'<span class="chip on">已寫進日曆</span>':S.cfg.gurl?`<button class="sm" data-slotcal="${i}">寫進日曆</button>`:''}</span></div>`}).join('')||'<p class="muted">今天和明天都沒有 45 分鐘以上的空檔了。</p>'}
 // ---------- 閉關 ----------
-function startDeep(min,task){min=Math.max(5,Math.min(240,+min||50));const now=Date.now(),subj=S.cfg.deepSubj||((S.subjects[0]||{}).id);
+function startDeep(min,task){use('deep');min=Math.max(5,Math.min(240,+min||50));const now=Date.now(),subj=S.cfg.deepSubj||((S.subjects[0]||{}).id);
   task=(task||'').trim()||((D(TK()).big3.find(x=>x.t&&!x.d)||{}).t)||nextGoal()||'深度工作';
   act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k:'s',id:subj,a:now,deep:1};S.deep={start:now,end:now+min*M,min,task};toast(`叮！閉關 <b>${min}</b> 分鐘：${esc(task)}`,1)});
   gas({action:'deep',min,task,src:'app'}).catch(()=>{});runSC('修仙閉關',min)}
 function finishDeep(done){const dp=S.deep;if(!dp)return;const end=done?dp.end:Date.now();
-  act(()=>{if(S.run&&S.run.deep)stopRaw(end);const d=D(dk(dp.start));(d.deeps||(d.deeps=[])).push({a:dp.start,b:end,min:dp.min,task:dp.task,done:done?1:0});S.deep=null});
+  act(()=>{if(S.run&&S.run.deep)stopRaw(end);const d=D(dk(dp.start));const x2=done&&S.deep2>0?1:0;if(x2)S.deep2--;(d.deeps||(d.deeps=[])).push({a:dp.start,b:end,min:dp.min,task:dp.task,done:done?1:0,x2});S.deep=null});
   toast(done?`叮！出關成功，閉關 ${dp.min} 分鐘，心境 <b>+20</b>`:'提前出關，這段時間仍有記錄。',1);
   gas({action:'deep',state:'off'}).catch(()=>{});if(!done)runSC('修仙出關')}
 function syncDeep(){const g=S.raw&&S.raw.deep,now=Date.now();if(!g||!g.end||g.end<=now)return;
@@ -1037,7 +1407,7 @@ function pushBrief(){const k=TK(),late=new Date().getHours()>=18,first=((late?D(
   if(data===lastBrief)return;lastBrief=data;gas({action:'brief',data}).catch(()=>{lastBrief=''})}
 function renderCfg(){const c=S.cfg;for(const[id,key]of[['cwake','wake'],['cshut','shut'],['cbuf','buffer']])if(document.activeElement!==$(id))$(id).value=c[key];
   $('cusesc').checked=!!c.useSC;$('cmorn').checked=!!c.morning;if(document.activeElement!==$('rprot'))$('rprot').value=S.rules.protect||'';
-  $('cdsubj').innerHTML='<option value="">第一個科目</option>'+S.subjects.map(s=>`<option value="${s.id}"${c.deepSubj===s.id?' selected':''}>${esc(s.name)}</option>`).join('')}
+  $('cdsubj').innerHTML='<option value="">第一個類別</option>'+S.subjects.map(s=>`<option value="${s.id}"${c.deepSubj===s.id?' selected':''}>${esc(s.name)}</option>`).join('')}
 // ---------- 捷徑教學 ----------
 function renderGuide(){if(location.hash!=='#guide')return;$('guidebox').innerHTML=GUIDE()}
 function cp(label,val){return`<div class="code"><code>${esc(val)}</code><button class="sm" data-copy="${esc(val)}">複製</button></div>`}
@@ -1193,16 +1563,16 @@ function renderQuests(){
 }
 
 function renderShop(v){
-  $('shoplist').innerHTML=S.rewards.map(r=>`<li><span>${esc(r.name)}</span><span class="stone">${r.cost} 靈石</span><span class="ctl"><button class="sm main" data-buy="${r.id}"${v.stones<r.cost?' disabled':''}>兌換</button><button class="x" data-rdel="${r.id}" aria-label="下架">✕</button></span></li>`).join('')||'<li class="muted">還沒有獎勵，上架一個吧。</li>';
+  $('shoplist').innerHTML=[...S.rewards].sort((a,b)=>a.cost-b.cost).map(r=>`<li><span>${esc(r.name)}</span><span class="stone">${r.cost} 靈石</span><span class="ctl"><button class="sm main" data-buy="${r.id}"${v.stones<r.cost?' disabled':''}>兌換</button><button class="x" data-rdel="${r.id}" aria-label="下架">✕</button></span></li>`).join('')||'<li class="muted">還沒有獎勵，上架一個吧。</li>';
   const log=[];for(const[w,d]of Object.entries(S.days))for(const b of d.buy||[])log.push([w,b]);log.sort((a,b)=>a[0]<b[0]?1:-1);
   $('buylog').innerHTML=log.length?log.slice(0,30).map(([w,b])=>`<div class="ses"><span>${esc(b.n)}</span><span class="muted">${w}</span><span class="stone">−${b.c}</span></div>`).join(''):'<p class="muted">還沒有兌換紀錄。</p>';
 }
 
-function tdesc(t){if(t.type==='count')return`${t.target} ${t.unit||'次'}`;if(t.type==='timer')return`計時 ${t.target} 分`;if(t.type==='study')return`讀書 ${t.target} 分${t.subj?'（'+((S.subjects.find(s=>s.id===t.subj)||{}).name||'?')+'）':''}`;if(t.type==='nap')return`午睡 ${t.target}${t.max?'–'+t.max:'+'} 分`;if(t.type==='sleep')return`睡 ${t.target} 時、${t.bed||'--'} 前`;return'勾選'}
+function tdesc(t){if(t.type==='count')return`${t.target} ${t.unit||'次'}`;if(t.type==='timer')return`計時 ${t.target} 分`;if(t.type==='study')return`${t.subj?((S.subjects.find(s=>s.id===t.subj)||{}).name||'?'):'讀書'} 計時 ${t.target} 分`;if(t.type==='nap')return`午睡 ${t.target}${t.max?'–'+t.max:'+'} 分`;if(t.type==='sleep')return`睡 ${t.target} 時、${t.bed||'--'} 前`;return'勾選'}
 function renderSetup(){
   $('tasked').innerHTML=S.tasks.map((t,i)=>`<li${pausedOn(t,TK())?' style="opacity:.55"':''}><div><b>${esc(t.name)}</b>${pausedOn(t,TK())?'<span class="chip">暫停中</span>':''}<div class="meta"><span>${tdesc(t)}</span><span>${ATTR[t.attr]}</span><span class="xp">+${t.xp}</span></div></div><div class="ctl"><button data-up="${i}" aria-label="上移"${i?'':' disabled'}>↑</button><button data-down="${i}" aria-label="下移"${i<S.tasks.length-1?'':' disabled'}>↓</button>${pausedOn(t,TK())?`<button data-resume="${t.id}">恢復</button>`:`<button data-pause="${t.id}">暫停</button>`}<button data-edit="${t.id}">修改</button><button data-del="${t.id}" class="warn">刪除</button></div></li>`).join('');
-  $('subed').innerHTML=S.subjects.map(s=>`<li><div class="row" style="flex-wrap:nowrap"><input type="color" value="${col(s.c)}" data-sc="${s.id}" aria-label="顏色" style="flex:none"><input type="text" value="${esc(s.name)}" data-sn="${s.id}" maxlength="20" aria-label="科目名稱"></div><div class="ctl"><button data-sdel="${s.id}" class="warn">刪除</button></div></li>`).join('');
-  const sv=$('tsubj').value;$('tsubj').innerHTML='<option value="">全部科目</option>'+S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('tsubj').value=sv;
+  $('subed').innerHTML=S.subjects.map(s=>`<li><div class="row" style="flex-wrap:nowrap"><input type="color" value="${col(s.c)}" data-sc="${s.id}" aria-label="顏色" style="flex:none"><input type="text" value="${esc(s.name)}" data-sn="${s.id}" maxlength="20" aria-label="類別名稱"></div><div class="ctl"><label class="row muted" style="gap:4px;font-size:13px"><input type="checkbox" data-sst="${s.id}"${s.study!==false?' checked':''}>算讀書</label><button data-sdel="${s.id}" class="warn">刪除</button></div></li>`).join('');
+  const sv=$('tsubj').value;$('tsubj').innerHTML='<option value="">所有「算讀書」的類別</option>'+S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('tsubj').value=sv;
   if(document.activeElement!==$('gurl'))$('gurl').value=S.cfg.gurl||'';
   if(document.activeElement!==$('ident'))$('ident').value=S.identity||'';
   $('ds').value=S.cfg.ds;if(document.activeElement!==$('pf'))$('pf').value=S.cfg.pomo.f;if(document.activeElement!==$('pb'))$('pb').value=S.cfg.pomo.b;
@@ -1265,7 +1635,7 @@ document.addEventListener('click',e=>{
   else if(ds.qundo)act(()=>{S.quests.find(x=>x.id===ds.qundo).done=null});
   else if(ds.qdel){if(b.dataset.arm){act(()=>{S.quests=S.quests.filter(x=>x.id!==ds.qdel)})}else{b.dataset.arm=1;b.textContent='再按一次刪除';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='刪除'}},3000)}}
   else if(ds.qsdel){e.preventDefault();act(()=>{S.quests.find(x=>x.id===ds.qsdel).steps.splice(+ds.i,1)})}
-  else if(ds.buy)act(()=>{const r=S.rewards.find(x=>x.id===ds.buy);if(derive().stones<r.cost)return;D(k).buy.push({n:r.name,c:r.cost});toast(`叮！兌換【${esc(r.name)}】，好好享受`,1)});
+  else if(ds.buy)act(()=>{const r=S.rewards.find(x=>x.id===ds.buy);if(derive().stones<r.cost)return;D(k).buy.push({n:r.name,c:r.cost});S.bag.push({id:uid(),kind:'reward',name:r.name,at:Date.now(),used:''});use('buy');toast(`叮！兌換【${esc(r.name)}】，已放進背包，要用時再按「使用」`,1)});
   else if(ds.rdel)act(()=>{S.rewards=S.rewards.filter(x=>x.id!==ds.rdel)});
   else if(ds.up||ds.down){const i=+(ds.up||ds.down),j=ds.up?i-1:i+1;act(()=>{[S.tasks[i],S.tasks[j]]=[S.tasks[j],S.tasks[i]]})}
   else if(ds.edit)loadTask(ds.edit);
@@ -1277,6 +1647,22 @@ document.addEventListener('click',e=>{
   else if(ds.deep)startDeep(+ds.deep,$('deeptask').value);
   else if(ds.slotgo){const[a,b]=SLOTS[+ds.slotgo]||[];if(b)startDeep(Math.min(240,Math.round((b-Date.now())/M)),$('deeptask').value)}
   else if(ds.slotcal){const[a,b]=SLOTS[+ds.slotcal]||[];if(!b)return;b.disabled=true;gas({action:'block',start:new Date(a).toISOString(),end:new Date(b).toISOString(),title:($('deeptask').value.trim()||nextGoal()||'深度工作')}).then(o=>{if(o.ok){toast('已寫進 Google 日曆');loadGoals(true)}else toast('寫入失敗：'+esc(o.error||''))}).catch(()=>toast('寫入失敗，請確認網路'))}
+  else if(ds.eq)act(()=>{const it=S.afx.find(x=>x.id===ds.eq),v=derive();if(!it)return;if(S.equip.length>=slotsOf(v.L)){toast('裝備欄滿了，先卸下一個');return}if(S.equip.some(id=>{const o=S.afx.find(x=>x.id===id);return o&&o.def===it.def})){toast('同名詞條只能裝一個');return}S.equip.push(it.id);syncFx();toast(`裝備【${AFXM[it.def].n}】`)});
+  else if(ds.uneq)act(()=>{S.equip=S.equip.filter(x=>x!==ds.uneq);syncFx()});
+  else if(ds.afxdel){if(b.dataset.arm){act(()=>{S.afx=S.afx.filter(x=>x.id!==ds.afxdel);S.charms=S.charms.filter(x=>x.id!==ds.afxdel);S.equip=S.equip.filter(x=>x!==ds.afxdel)})}else{b.dataset.arm=1;b.textContent='確認丟棄';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='丟棄'}},3000)}}
+  else if(ds.usech)act(()=>{const it=S.charms.find(x=>x.id===ds.usech);if(!it)return;const def=AFXM[it.def];S.charms=S.charms.filter(x=>x!==it);
+    if(def.t==='pity'){S.gacha.pity10=Math.min(9,S.gacha.pity10+it.v);S.gacha.pity50=Math.min(49,S.gacha.pity50+it.v);S.active.push({...it,a:k,b:shift(k,1),used:k});toast(`天機符：保底推進 ${it.v} 抽`,1)}
+    else{S.active.push({...it,a:k,b:shift(k,def.days||1)});toast(`使用【${def.n}】：${esc(afxText(def,it.v))}`,1)}syncFx()});
+  else if(ds.tdel)act(()=>{S.todo=S.todo.filter(x=>x.id!==ds.tdel)});
+  else if(ds.taccept){if(TRES){const x=TRES;TRES=null;act(()=>{S.pick={id:x.id,t:x.t,xp:x.xp,attr:x.attr,once:x.once,at:Date.now()};toast(`接下任務：${esc(x.t)}`)})}}
+  else if(ds.tagain){TRES=null;$('tspin').click()}
+  else if(ds.tdone)act(()=>{const pk=S.pick;if(!pk)return;const d=D(k);(d.todo||(d.todo=[])).push({t:pk.t,xp:pk.xp,attr:pk.attr||'mind'});if(pk.once)S.todo=S.todo.filter(x=>x.id!==pk.id);S.pick=null;toast(`叮！完成轉盤任務【${esc(pk.t)}】，${ATTR[pk.attr]||'心境'} <b>+${pk.xp}</b>`,1)});
+  else if(ds.tdrop)act(()=>{S.pick=null;toast('已放棄這個轉盤任務')});
+  else if(ds.tidel)act(()=>{S.gacha.tiers[ds.tidel].items.splice(+ds.i,1)});
+  else if(ds.buse)act(()=>{const x=S.bag.find(y=>y.id===ds.buse);if(!x)return;x.used=k;use('bag');if(x.kind==='pill')usePill(x,k);else toast(`好好享受：${esc(x.name)}`,1)});
+  else if(ds.brew)act(()=>{const pl=S.pills.find(x=>x.id===ds.brew),pr=pillPrice(pl);if(!pl||derive().stones<pr)return;D(k).buy.push({n:'煉製 '+pl.n,c:pr});S.bag.push({id:uid(),kind:'pill',pid:pl.id,name:pl.n,real:pl.real,r:pl.r,at:Date.now(),used:''});use('brew');toast(`煉成【${esc(pl.n)}】，已放進背包`,1)});
+  else if(ds.pdel)act(()=>{S.pills=S.pills.filter(x=>x.id!==ds.pdel)});
+  else if(ds.sect)act(()=>{const W=sectOf(weekKey(k));W.claimed[ds.sect]=1;use('sect');toast('叮！宗門週常完成，獲得機緣令 <b>1</b> 張',1)});
   else if(ds.evprot)act(()=>{const e=(S.raw.events||[]).find(x=>x.id===ds.evprot);if(!e)return;if(isProt(e)){delete S.rules.prot[e.id];if(hit(e.title,kw(S.rules.protect)))toast('這個活動是被「保護關鍵字」保護的，要到設定裡改')}else S.rules.prot[e.id]=1});
   else if(ds.qdel2)gas({action:'delquote',id:ds.qdel2}).then(()=>loadGoals(true));
   else if(ds.copy){navigator.clipboard.writeText(ds.copy).then(()=>toast('已複製')).catch(()=>toast('無法複製，請長按選取'))}
@@ -1295,18 +1681,20 @@ document.addEventListener('change',e=>{
   else if(ds.sh!==undefined)act(()=>{D(k)['sh'+ds.sh]=el.checked?1:0});
   else if(ds.busy)act(()=>{S.rules.busy[ds.busy]=el.checked});
   else if(ds.bal){el.nextElementSibling.textContent=el.value}
+  else if(ds.tp)act(()=>{S.gacha.tiers[ds.tp].p=Math.max(0,Math.min(100,+el.value||0))});
   else if(ds.qdue!==undefined)act(()=>{const q=S.quests.find(x=>x.id===ds.qdue);if(q){q.due=el.value||'';toast(q.due?'已設定截止日':'已取消截止日')}});
   else if(ds.calt)act(()=>{if(el.checked)delete S.rules.off[ds.calt];else S.rules.off[ds.calt]=1});
   else if(ds.rule)act(()=>{S.rules[ds.rule]=el.value.trim()});
   else if(ds.gk)act(()=>{if(el.checked){S.gchk[ds.gk]=1;toast('準備進度 +1，悟性 <b>+5</b>')}else delete S.gchk[ds.gk]});
   else if(ds.qs)act(()=>{const s=S.quests.find(x=>x.id===ds.qs).steps[+ds.i];s.d=el.checked?1:0;if(el.checked)toast(`里程碑達成【${esc(s.t)}】修為 <b>+10</b>`)});
   else if(ds.sc)act(()=>{S.subjects.find(x=>x.id===ds.sc).c=col(el.value)});
+  else if(ds.sst)act(()=>{const c=S.subjects.find(x=>x.id===ds.sst);if(c)c.study=el.checked});
   else if(ds.sn){const v=el.value.trim();if(v)act(()=>{S.subjects.find(x=>x.id===ds.sn).name=v})}
 });
 let revT=null;
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.r){const d=D(TK());const before=revDone(d);d.rev=d.rev||{};d.rev[el.dataset.r]=el.value;
   if(!before&&revDone(d))act(()=>{toast('叮！今日覆盤完成，心境 <b>+20</b>',1)},true);clearTimeout(revT);revT=setTimeout(()=>{save();render()},900)}});
-document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.qstep){e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(v)act(()=>{S.quests.find(x=>x.id===f.dataset.qstep).steps.push({t:v,d:0})})}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.tiadd){e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(v)act(()=>{S.gacha.tiers[f.dataset.tiadd].items.push(v)});return}if(f.dataset.qstep){e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(v)act(()=>{S.quests.find(x=>x.id===f.dataset.qstep).steps.push({t:v,d:0})})}});
 
 $('ck').onclick=()=>act(()=>{const v=derive(),d=D(TK());if(d.ck)return;d.ck=10+Math.min(v.streak,30)*2;toast(`叮！簽到成功，修為 <b>+${d.ck}</b>`)});
 $('rstop').onclick=()=>{if(S.run)act(()=>stopRaw());else if(S.brk){start('s',S.brk.id)}};
@@ -1331,9 +1719,18 @@ $('gform').onsubmit=e=>{e.preventDefault();const n=$('gname').value.trim(),dt=$(
 $('lform').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim(),u=$('lurl').value.trim();if(!okUrl(u)){toast('網址要以 https:// 或 App 的 xxx:// 開頭');return}act(()=>S.links.push({id:uid(),name:n,url:u}));$('lname').value='';$('lurl').value=''};
 $('gkeybtn').onclick=()=>{const u=$('gurl').value.trim();if(u&&/macros\/echo|googleusercontent/.test(u)){$('gkmsg').textContent='這是 Google 跳轉後的一次性結果網址，不會重新執行。請到 Apps Script →「部署 → 管理部署作業」複製 /exec 結尾的網址，再加上 ?token=…';return}if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec\?token=/.test(u)){$('gkmsg').textContent='網址格式應該是 https://script.google.com/macros/s/…/exec?token=…';return}S.cfg.gurl=u;save();$('gkmsg').textContent=u?'已儲存，正在讀日曆…':'已清除';loadGoals(true)};
 $('evq').oninput=()=>renderEvents();
+$('pform').onsubmit=e=>{e.preventDefault();const n=$('pn').value.trim(),real=$('preal').value.trim();if(!n||!real)return;act(()=>S.pills.push({id:uid(),n,real,r:+$('pr').value,eff:$('peff').value,a:$('pa').value,v:+$('pv').value||0,price:Math.max(1,+$('pprice').value||100),gacha:$('pg').checked}));$('pn').value='';$('preal').value='';toast('已加入丹方')};
+$('drawbtn').onclick=()=>{use('draw');const v=derive();if(!tickets(v).left)return;const it=rollAfx(),def=AFXM[it.def],[rn,rc]=RAR[def.r],c=$('dcin');
+  c.classList.remove('flip','glow');void c.offsetWidth;c.style.setProperty('--rc',rc);c.classList.add('flip');c.innerHTML='？';$('drawbtn').disabled=true;
+  setTimeout(()=>{c.innerHTML=`<div><small>${rn}${def.k==='eq'?'・裝備詞條':'・符咒'}</small>${def.n}<small style="margin-top:8px">${esc(afxText(def,it.v))}</small>${def.v[1]>def.v[0]?`<small class="q">品質 ${it.q}%</small>`:''}</div>`;c.style.fontSize='30px';if(def.r>=3)c.classList.add('glow');
+    act(()=>{S.afxDraws=(S.afxDraws||0)+1;if(!S.cfg.afxStart)S.cfg.afxStart=TK();(def.k==='eq'?S.afx:S.charms).push(it)});toast(`叮！獲得${rn}${def.k==='eq'?'詞條':'符咒'}【<b>${def.n}</b>】`,def.r>=2)},450)};
+$('tspin').onclick=()=>{use('todospin');if(SPIN||!TSEGS.length)return;TRES=null;const idx=Math.floor(Math.random()*TSEGS.length),x=S.todo.find(y=>y.id===TSEGS[idx].id);renderWheel();spinTo($('twheel'),TSEGS,idx,()=>{TRES=x;renderWheel();toast(`抽到：${esc(x.t)}`)})};
+$('gspin1').onclick=()=>gachaSpin(1);$('gspin10').onclick=()=>gachaSpin(10);
+$('gcost').onchange=e=>act(()=>{S.gacha.cost=Math.max(10,Math.min(5000,Math.round(+e.target.value||150)))});
+$('todoform').onsubmit=e=>{e.preventDefault();const t=$('todot').value.trim();if(!t)return;act(()=>S.todo.push({id:uid(),t,xp:+$('todoxp').value,attr:$('todoattr').value,once:$('todoonce').checked}));$('todot').value='';$('todoonce').checked=false};
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.bal)e.target.nextElementSibling.textContent=e.target.value});
 $('holdbtn').addEventListener('pointerdown',holdStart);for(const ev of['pointerup','pointerleave','pointercancel'])$('holdbtn').addEventListener(ev,holdEnd);
-$('shutbtn').onclick=()=>{const k=TK();act(()=>{D(k).shut=hm(new Date());toast('叮！收工。今天辛苦了，心境 <b>+30</b>',1)});pushBrief();runSC('修仙收工')};
+$('shutbtn').onclick=()=>{use('shut');const k=TK();act(()=>{D(k).shut=hm(new Date());toast('叮！收工。今天辛苦了，心境 <b>+30</b>',1)});pushBrief();runSC('修仙收工')};
 $('wsave').onclick=()=>{const wk=weekKey(TK()),s={};for(const el of document.querySelectorAll('[data-bal]'))s[el.dataset.bal]=+el.value;const first=!(S.weeks[wk]&&S.weeks[wk].at);act(()=>{S.weeks[wk]={s,good:$('wgood').value.trim(),next:$('wnext').value.trim(),at:Date.now()};toast(first?'叮！本週覆盤完成，心境 <b>+50</b>':'已更新本週覆盤',1)});lastBrief='';pushBrief()};
 $('mgo').onclick=()=>$('morning').classList.remove('on');
 $('manother').onclick=()=>maybeMorning('another');
@@ -1348,7 +1745,7 @@ $('lvname').onchange=e=>act(()=>{S.cfg.loveName=e.target.value.trim()});
 $('lvdate').onchange=e=>act(()=>{S.cfg.love=e.target.value});
 $('gnow').onclick=()=>{$('gkmsg').textContent='重新分析中…';loadGoals(true)};
 $('rform').onsubmit=e=>{e.preventDefault();const n=$('rname').value.trim();if(!n)return;act(()=>S.rewards.push({id:uid(),name:n,cost:Math.max(1,+$('rcost').value||100)}));$('rname').value=''};
-$('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim();if(!n)return;act(()=>S.subjects.push({id:uid(),name:n,c:col($('scolor').value)}));$('sname').value=''};
+$('sform').onsubmit=e=>{e.preventDefault();const n=$('sname').value.trim();if(!n)return;act(()=>S.subjects.push({id:uid(),name:n,c:col($('scolor').value),study:$('sstudy').checked}));$('sname').value=''};
 $('ident').onchange=e=>act(()=>{S.identity=e.target.value.trim()});
 $('ds').onchange=e=>act(()=>{S.cfg.ds=+e.target.value});
 $('pf').onchange=e=>act(()=>{S.cfg.pomo.f=Math.min(180,Math.max(5,+e.target.value||50))});
@@ -1393,8 +1790,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.dg){S.cfg.showDone=e.target.open;save()}},true);
 setupFolds();
 // routing
-const VIEWS=['today','focus','review','quest','shop','ach','setup','guide'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today';for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
+const VIEWS=['today','focus','review','quest','wheel','gear','shop','ach','setup','guide'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today';try{use('tab:'+v)}catch{}for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
 addEventListener('hashchange',route);route();
 
 // persistence (on-device)
