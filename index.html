@@ -886,6 +886,16 @@ li.q{position:relative}
     <h2>回饋效果</h2>
     <p class="note">完成任務、獲得修為、靈石、開寶箱、突破時的音效與震動。iPhone 的震動需要 iOS 18 以上，靜音模式時不會有聲音。</p>
     <div class="row" style="gap:18px"><label class="tg"><input type="checkbox" id="csfx"><span>音效</span></label><label class="tg"><input type="checkbox" id="chap"><span>震動</span></label><button class="sm" id="ctestfx">試一下</button></div>
+    <details class="mt"><summary class="muted" style="cursor:pointer">iPhone 沒有震動？診斷一下</summary>
+      <p class="muted" style="font-size:13px">依序按下面每一個，跟我說哪幾個「有震動」。先確認「設定 → 聲音與觸覺 → 系統觸覺回饋」是開著的。</p>
+      <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+        <label class="row" style="gap:6px"><input type="checkbox" switch id="hzA"> A：直接撥這個開關</label>
+        <button class="sm" data-hz="label">B：程式撥開關</button>
+        <button class="sm" data-hz="input">C：程式點開關</button>
+        <button class="sm" data-hz="head">D：隱藏版</button>
+      </div>
+      <p class="muted" id="hzres" style="font-size:13px"></p>
+    </details>
   </div>
   <div class="cols" style="margin-bottom:16px">
     <div class="panel">
@@ -1485,9 +1495,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();if((e.key=
 let ACX=null;function sfx(kind){if(S.cfg.sfx===false)return;try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();const a=ACX;if(a.state==='suspended')a.resume();const t=a.currentTime;
   const P={ding:[[880,0,.14],[1318,.07,.3]],coin:[[1568,0,.09],[2093,.06,.16],[2637,.12,.24]],chest:[[523,0,.14],[659,.09,.14],[784,.18,.14],[1046,.27,.5],[1568,.36,.6]],gong:[[98,0,2.6],[196,0,2],[294,.02,1.5],[392,.04,1.1],[587,.06,.8]],drop:[[988,0,.12],[1480,.08,.28]],rare:[[784,0,.12],[988,.08,.12],[1175,.16,.12],[1568,.24,.5]]}[kind]||[];
   for(const[f,dl,du]of P){const o=a.createOscillator(),g=a.createGain();o.type=kind==='coin'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(kind==='gong'?.28:.13,t+dl+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dl+du);o.connect(g);g.connect(a.destination);o.start(t+dl);o.stop(t+dl+du+.05)}}catch{}}
-let HSW=null;function haptic(n=1){if(S.cfg.hap===false)return;try{if(navigator.vibrate){navigator.vibrate(n===1?14:n===2?[14,50,14]:[30,60,30,60,90]);return}
-  if(!HSW){HSW=document.createElement('label');HSW.setAttribute('aria-hidden','true');HSW.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';HSW.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(HSW)}
-  HSW.click();for(let i=1;i<n;i++)setTimeout(()=>HSW.click(),i*110)}catch{}}
+function hzOnce(){const m=S.cfg.hapMode||'label';const lb=document.createElement('label');lb.setAttribute('aria-hidden','true');lb.style.display='none';const ip=document.createElement('input');ip.type='checkbox';ip.setAttribute('switch','');lb.append(ip);(m==='head'?document.head:document.body).append(lb);if(m==='input')ip.click();else lb.click();lb.remove()}
+function haptic(n=1){if(S.cfg.hap===false)return;try{if(navigator.vibrate&&!/iPhone|iPad/.test(navigator.userAgent)){navigator.vibrate(n===1?14:n===2?[14,50,14]:[30,60,30,60,90]);return}hzOnce();for(let i=1;i<n;i++)setTimeout(hzOnce,i*110)}catch{}}
 let TAP={x:innerWidth/2,y:innerHeight/2,t:0};document.addEventListener('pointerdown',e=>{TAP={x:e.clientX,y:e.clientY,t:Date.now()}},true);
 let FLQ=[];function floatTxt(txt,cls,x,y){const now=Date.now();FLQ=FLQ.filter(t=>now-t<700);y-=FLQ.length*34;FLQ.push(now);const e=document.createElement('div');e.className='fl '+(cls||'');e.innerHTML=txt;e.style.left=Math.max(60,Math.min(innerWidth-60,x))+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),1400)}
 function burst(x,y,n,col,tx,ty){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt';const a=Math.random()*Math.PI*2,r=25+Math.random()*55;p.style.cssText=`left:${x}px;top:${y}px;background:${col};color:${col};--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--tx:${((tx??x+Math.cos(a)*r*1.6)-x).toFixed(0)}px;--ty:${((ty??y+Math.sin(a)*r*1.6)-y).toFixed(0)}px;animation-delay:${(Math.random()*90).toFixed(0)}ms`;document.body.append(p);setTimeout(()=>p.remove(),1350)}}
@@ -1516,7 +1525,7 @@ function logDrop(kind){const d=D(TK()),L=d.loot||(d.loot=[]);if(L.filter(x=>x.sr
   else if(r<.16&&(S.pills||[]).length){const pl=S.pills[Math.floor(Math.random()*S.pills.length)];S.bag.push({id:uid(),kind:'pill',pid:pl.id,name:pl.n,real:pl.real,r:pl.r,at:Date.now(),used:''});L.push({src:kind,pill:pl.n});msg=`掉落丹藥【${pl.n}】`;lv='rare'}
   else{const v=r<.45?16+Math.floor(Math.random()*20):6+Math.floor(Math.random()*10);S.extraStones=(S.extraStones||0)+v;L.push({src:kind,s:v});msg=`+${v} 靈石`}
   return{msg,lv}}
-function showDrop(res){if(!res)return;setTimeout(()=>{floatTxt(res.msg,res.lv||'st',TAP.x,TAP.y-60);sfx(res.lv?'rare':'drop');haptic(res.lv?2:1);if(res.lv)toast(`🎁 ${res.msg}${res.lv==='rare'?'，已放進背包':''}`,1)},250)}
+function showDrop(res){if(!res)return;haptic(res.lv?2:1);setTimeout(()=>{floatTxt(res.msg,res.lv||'st',TAP.x,TAP.y-60);sfx(res.lv?'rare':'drop');if(res.lv)toast(`🎁 ${res.msg}${res.lv==='rare'?'，已放進背包':''}`,1)},250)}
 // 觀心連續：心境＋兩餐都有記，連續天數里程碑
 function logOK(w){const d=R(w);return(d.mood||[]).length>0&&Object.values(d.meal||{}).filter(a=>a.length).length>=2}
 function logStreak(){let n=0,k=TK();if(!logOK(k))k=shift(k,-1);while(logOK(k)){n++;k=shift(k,-1)}return n}
@@ -2247,6 +2256,8 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-chest]');i
   const qf=e.target.closest('[data-qf]');if(qf){const n=qf.dataset.qf,sl=qf.dataset.qs,f=S.life.foods.find(x=>x.n===n)||{c:'n'},k=LD();act(()=>{const d=D(k);d.meal=d.meal||{};(d.meal[sl]||(d.meal[sl]=[])).push({id:uid(),n,c:f.c});use('meal');snapSoon();DROPQ=logDrop('meal');checkLogMs()});showDrop(DROPQ);toast(`${SLOT[sl]}：${esc(n)}（${FCAT[f.c][0]}）`);return}
   const n=e.target.closest('[data-next]');if(n){const g=n.dataset.next;if(g==='ck')$('ck').click();else if(g.startsWith('chest:'))document.querySelector(`[data-chest="${g.slice(6)}"]`).click();else location.hash=g}});
 $('csfx').onchange=()=>{act(()=>{S.cfg.sfx=$('csfx').checked})};$('chap').onchange=()=>{act(()=>{S.cfg.hap=$('chap').checked})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;const old=S.cfg.hapMode;S.cfg.hapMode=b.dataset.hz;hzOnce();S.cfg.hapMode=old;$('hzres').innerHTML=`剛剛測了 ${b.textContent}。如果這個有震動，按 <button class="sm main" data-hzset="${b.dataset.hz}">用這個方式</button>`});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hzset]');if(!b)return;act(()=>{S.cfg.hapMode=b.dataset.hzset;S.cfg.hap=true});toast('震動方式已設定');haptic(1)});
 $('ctestfx').onclick=()=>{const r=$('ctestfx').getBoundingClientRect();floatTxt('+88 修為','xp',r.left+r.width/2,r.top);burst(r.left+r.width/2,r.top,16,'#2fbf85');sfx('chest');haptic(2)};
 $('pform').onsubmit=e=>{e.preventDefault();const n=$('pn').value.trim(),real=$('preal').value.trim();if(!n||!real)return;act(()=>S.pills.push({id:uid(),n,real,r:+$('pr').value,eff:$('peff').value,a:$('pa').value,v:+$('pv').value||0,price:Math.max(1,+$('pprice').value||100),gacha:$('pg').checked}));$('pn').value='';$('preal').value='';toast('已加入丹方')};
 $('drawbtn').onclick=()=>{use('draw');const v=derive();if(!tickets(v).left)return;const it=rollAfx(),def=AFXM[it.def],[rn,rc]=RAR[def.r],c=$('dcin');
