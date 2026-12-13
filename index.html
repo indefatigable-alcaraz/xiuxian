@@ -354,6 +354,70 @@ body:not([data-view=home]) .mini{display:flex}
 .tip{position:fixed;z-index:20;max-width:min(88vw,380px);background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;box-shadow:0 12px 40px #0006;border-top:3px solid var(--gold);animation:pop .2s ease-out}
 .tip::before{content:"說明";display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){.crane{animation:none;display:none}}
+/* ---- v13 天命棋局 ---- */
+.board{margin:0 0 14px;padding:14px;border-radius:18px;color:#f3ead2;background:radial-gradient(circle at 85% -10%,#3a2c0f 0,transparent 55%),linear-gradient(160deg,#141820,#1d1a2b 60%,#0f1218);border:1px solid #6b5a2e;box-shadow:inset 0 0 0 1px #ffffff0a,0 8px 24px #0003;position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 34px);pointer-events:none}
+.board>*{position:relative;z-index:1}
+.board .bh{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.board .bh b{font:900 20px/1.2 "Noto Serif TC",serif;letter-spacing:.12em;color:#ffe4a3;white-space:nowrap}
+.board .bh small{color:#c9bb94;font-size:12px}
+.stones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.stone{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;color:#c9bb94;padding:0;min-height:0}
+.stone i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 "Noto Serif TC",serif;font-style:normal;border:2px dashed #6b5a2e;color:#8d7f5d;background:#00000033;transition:all .3s}
+.stone.on i{border:2px solid var(--tc);color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 70%,#fff),var(--tc) 60%,color-mix(in srgb,var(--tc) 60%,#000));box-shadow:0 0 18px color-mix(in srgb,var(--tc) 70%,transparent)}
+.stone small{font-size:11px;line-height:1.2;text-align:center}
+.weave{font-size:13px;color:#ffe4a3;text-align:center;margin:2px 0 4px}
+.tdao{margin-top:10px;padding:10px 12px;border-radius:12px;background:#4a121266;border:1px solid #b5443a}
+.tdao b{color:#ff9d8a}.tdao p{margin:4px 0;font-size:13px;color:#f3d9cf}.tdao .ctr{color:#ffe4a3}
+.tdao.fired{background:#123a2a66;border-color:#2fbf85}.tdao.fired b{color:#7ff0c3}
+.board button.sm{background:#ffe4a3;color:#2a2010;border:none}
+.seed{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed #b07a12;background:color-mix(in srgb,#b07a12 10%,var(--panel))}
+.board .seed{background:#3a2c0f66;color:#f3ead2}
+.seed form{display:flex;gap:6px;margin-top:6px}.seed input{flex:1;min-width:0}
+.chain{font-size:12.5px;color:var(--mute);text-align:center;margin:-4px 0 10px;line-height:1.5}
+.chain b{color:var(--gold)}
+.endg{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 22%,var(--panel)),var(--panel) 70%);text-align:center}
+.endg .eyebrow{letter-spacing:.4em;font-size:12px;color:var(--gold)}
+.endg h2{justify-content:center;font:900 26px/1.3 "Noto Serif TC",serif;margin:6px 0}
+.endg h2::before{display:none}
+.endg svg{width:100%;max-width:420px;height:auto;margin:6px auto 0;display:block}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.dcard{perspective:700px;min-height:110px;background:none;border:none;padding:0;color:inherit;text-align:left}
+.dcard .in{position:relative;width:100%;height:110px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.dcard.done .in{transform:rotateY(180deg)}
+.dcard .f,.dcard .b{position:absolute;inset:0;border-radius:12px;padding:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+.dcard .b{background:repeating-linear-gradient(45deg,#1d1a2b 0 8px,#241f36 8px 16px);color:#c9bb94;border:1px solid #6b5a2e}
+.dcard .b em{font:900 22px/1 "Noto Serif TC",serif;font-style:normal;color:var(--tc)}
+.dcard .f{transform:rotateY(180deg);background:linear-gradient(160deg,#fff3c4,#e9a917);color:#3a2a00;border:1px solid #e9a917;font-weight:700}
+.thr{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.thr .tc{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 14px/1 "Noto Serif TC",serif}
+.thr input,.thr textarea{width:100%}
+.jie{padding:10px 0;border-bottom:1px solid var(--line)}
+.jie b{color:var(--seal)}.jie p{margin:4px 0;font-size:13px}
+.jie textarea{width:100%;min-height:58px;font-size:14px}
+.fs{display:flex;gap:6px;flex-wrap:wrap}.fs span{font-size:12px;padding:4px 10px;border-radius:12px;background:color-mix(in srgb,var(--seal) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--seal) 30%,transparent)}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));z-index:36;width:min(92vw,420px);padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 16px 50px #0006;animation:slam .3s cubic-bezier(.2,1.3,.4,1)}
+.sheet h3{margin:0 0 8px}.sheet h3::before,.sheet h3::after{content:none}
+.sheet button{width:100%;margin-top:6px;text-align:left}
+.shot{display:block;font-size:11px;color:var(--mute);white-space:pre-wrap;word-break:break-all;background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--line)}
+/* ---- v12 ---- */
+.ltrib{margin:0 0 14px;padding:12px 14px;border-radius:14px;color:#efeaff;background:linear-gradient(160deg,#241c4a,#3b2f73 55%,#1d1838);border:1px solid #6a5acd;position:relative;overflow:hidden}
+.ltrib::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,#a58cff44,transparent 55%);pointer-events:none}
+.ltrib h3{margin:0 0 6px;color:#fff;font-size:16px}.ltrib h3::before,.ltrib h3::after{content:none}
+.ltrib .bolts{display:flex;gap:4px;margin:6px 0}
+.ltrib .bolts svg{width:24px;height:24px;fill:#5b4a9e;stroke:#8d7fd0;stroke-width:1}
+.ltrib .bolts svg.x{fill:#ffd76a;stroke:#fff3c4;filter:drop-shadow(0 0 4px #ffc93c)}
+.ltrib small{color:#cfc6ff;font-size:12px}
+.ltrib .row button{background:#ffd76a;color:#2a2050;border:none}
+.heart{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1.5px solid #4a7fc1;background:color-mix(in srgb,#4a7fc1 12%,var(--panel))}
+.heart b{color:#4a7fc1}
+.dsrc{display:grid;gap:6px}.dsrc div{display:grid;grid-template-columns:5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:13px}
+.jd{margin:12px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.jd li{grid-template-columns:minmax(0,1fr)!important}
+.auc{display:grid;gap:8px;margin-bottom:8px}
+.auci{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 6%,var(--panel))}
+.auci .ico{width:28px;height:28px;color:var(--gold)}.auci div{flex:1;min-width:0}.auci small{display:block;color:var(--mute);font-size:12px}
+.dfx{display:flex;align-items:center;gap:12px}.dfx .lv{font:900 28px/1 "Noto Serif TC",serif;color:var(--jade)}
 /* ---- v11 ---- */
 @media(max-width:700px){
  body .hud{grid-template-columns:116px minmax(0,1fr)!important;gap:10px 14px;align-items:start;padding:14px}
@@ -485,7 +549,7 @@ li.q{position:relative}
 </style>
 </head>
 <body>
-<div id="toasts" aria-live="polite"></div><div id="tip" class="tip" role="tooltip" hidden></div><nav class="dock" id="dock" aria-label="快速切換"></nav><div id="flash"></div>
+<div id="toasts" aria-live="polite"></div><div id="tip" class="tip" role="tooltip" hidden></div><div id="sheet" class="sheet" hidden></div><nav class="dock" id="dock" aria-label="快速切換"></nav><div id="flash"></div>
 <div class="wrap">
 <h1><span class="seal">系統</span> 宿主修煉面板 <span id="sync" class="muted">連線中…</span><button class="tseal" id="seal" aria-label="天道印記"></button><button class="sm" id="themebtn" style="min-height:36px;font-size:13px" aria-label="切換外觀"></button></h1>
 
@@ -524,6 +588,9 @@ li.q{position:relative}
   <div class="panel homep">
     <svg class="crane c2" viewBox="0 0 120 60" aria-hidden="true"><path d="M58 31C44 12 20 8 2 13c18 5 36 10 50 20z" fill="currentColor" opacity=".85"/><path d="M62 31C77 9 99 3 118 7c-18 8-36 15-50 25z" fill="currentColor"/><path d="M46 32c8-5 22-5 29 0-7 4-21 4-29 0z" fill="currentColor"/><path d="M74 31c7-2 13-4 21-2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="96" cy="29" r="2.4" fill="#d9503c"/><path d="M98 29l7 1" stroke="currentColor" stroke-width="1.6"/><path d="M47 32 27 37M48 33l-19 7" stroke="currentColor" stroke-width="1.2"/></svg>
     <div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 class="noicon">洞府</h2><p class="muted" style="margin:0;font-size:14px" id="homesub"></p></div><span class="hseal">修</span></div>
+    <div id="board"></div>
+    <div id="ltribbox"></div>
+    <div id="heartbox"></div>
     <div class="next" id="nextcard"></div>
     <div class="htasks"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">今日任務</h3><a href="#today" class="muted" style="font-size:13px" id="htall"></a></div><ul id="htlist"></ul></div>
     <div class="qmood"><span>此刻心境</span><div id="qmood"></div></div>
@@ -532,6 +599,45 @@ li.q{position:relative}
     <svg class="pav" viewBox="0 0 360 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 112h360" opacity=".5"/><path d="M8 112c30-30 55-48 80-40s30 22 52 18 40-34 70-30 40 30 70 26 50-20 72-10" opacity=".35"/><path d="M128 112V70M232 112V70M120 70h120M112 70c10-6 18-14 22-24h92c4 10 12 18 22 24M134 46c8-4 14-10 16-18h60c2 8 8 14 16 18M150 28c6-4 12-10 14-18h32c2 8 8 14 14 18M180 10V2M160 112V88h40v24M146 70v42M214 70v42M100 70c4 0 8-2 10-5M260 70c-4 0-8-2-10-5"/><path d="M40 112c0-12 6-20 6-34M46 78c-6-4-14-4-20 0M46 86c6-6 14-6 20-2M300 112c0-10-4-18-4-30M296 82c5-5 12-5 18-1M296 90c-6-4-12-4-17 0" opacity=".6"/></g><circle cx="300" cy="26" r="12" fill="var(--gold)" opacity=".35"/></svg>
     <h3 class="mt" style="text-align:center">五維屬性</h3>
   <div class="radar"><svg id="radar" viewBox="0 0 300 270" role="img" aria-label="五維屬性"></svg></div>
+  </div>
+</section>
+
+<!-- PLAN 天命棋局 -->
+<section class="view" id="v-plan">
+  <div class="panel endg" id="endg"></div>
+  <div class="panel mt" id="seasonp"></div>
+  <div class="cols mt">
+    <div class="panel" id="scriptp">
+      <h2>天道劇本</h2>
+      <p class="note">天道（你的預設命運）會照你過去的數據出招。每一招都先埋好反制：寫成「若…則…」的具體計畫（研究證實這種計畫能明顯提高達成率）。天道出招時，系統會在洞府提醒你；你照做，就是伏筆回收。</p>
+      <div id="jielist"></div>
+      <h3>未來七天的天道劇本</h3><div id="foresee"></div>
+    </div>
+    <div class="panel" id="weekp">
+      <h2>本週布局</h2>
+      <p class="note">每週一開局時，替每條線下一顆本週最關鍵的棋。不用多，一條線一件事。</p>
+      <div id="weekbox"></div>
+      <h3>天道預言・本週</h3><div id="prophecy"></div>
+    </div>
+  </div>
+  <div class="cols mt">
+    <div class="panel" id="seedp">
+      <h2>研究問題種子庫</h2>
+      <p class="note">讀書時冒出的「為什麼？」「如果…會怎樣？」都是研究的伏筆。你說過自己不擅長想研究問題，這裡就是每天練一點。⭐ 標記值得追的。</p>
+      <form class="row" id="seedf" style="flex-wrap:nowrap"><input type="text" id="seedin2" placeholder="例如：為什麼右心衰會先腫腳？能用影像量化嗎？" maxlength="140"><button class="sm main">種下</button></form>
+      <ul class="ed mt" id="seedlist"></ul>
+    </div>
+    <div class="panel" id="threadp">
+      <h2>四條線的意義</h2>
+      <p class="note">讀書無聊，常常是因為看不見它通向哪裡。這裡寫下每條線「為什麼重要」；開始計時時會顯示在計時器下面。</p>
+      <div id="whybox"></div>
+      <h3>計時類別屬於哪條線</h3><div id="mapbox"></div>
+    </div>
+  </div>
+  <div class="panel mt" id="pushp">
+    <h2>主動找你：晚上沒開局就提醒</h2>
+    <p class="note">app 不能自己在背景推播，所以用 iPhone 捷徑的「自動化」每天晚上問中樞一次：今天開局了沒？還沒的話就推播並打開修仙系統。</p>
+    <div id="pushbox"></div>
   </div>
 </section>
 
@@ -564,6 +670,7 @@ li.q{position:relative}
         <button class="main mt" id="msave" style="width:100%">記下這個心境</button>
       </div>
       <h3>這天的心境</h3><ul class="ed" id="mlist"></ul>
+      <h3>道心之源</h3><p class="note">近 30 天各標籤的平均愉快度。記到紅色或藍色心境時，系統會派你去做排第一的那件事。</p><div id="dsrc"></div>
       <h3>近 7 天</h3><div id="mweek"></div>
     </div>
     <div class="panel" id="mealpanel">
@@ -608,6 +715,7 @@ li.q{position:relative}
         </details>
       </div>
     </div>
+    <div id="jdbox"></div>
     <h3>統計</h3>
     <div class="kpis" id="spkpi"></div>
     <div class="cols mt"><div><h3>本月各分類</h3><div id="spcats"></div></div><div><h3>近 7 天每日支出</h3><div id="spweek"></div></div></div>
@@ -673,6 +781,8 @@ li.q{position:relative}
     <div class="panel">
       <div class="clocklab" id="clocklab">今日讀書總時數</div>
       <div class="clock" id="clock">00:00:00</div>
+      <div class="chain" id="chainl"></div>
+      <div id="seedbox2"></div>
       <div class="row" style="justify-content:center">
         <label class="row muted" style="gap:6px"><input type="checkbox" id="pomo"> 番茄鐘</label>
         <span class="muted" id="pomoinfo"></span>
@@ -884,6 +994,14 @@ li.q{position:relative}
       <div class="big stone" id="stones2"></div>
       <ul class="shop mt" id="shoplist"></ul>
       <form class="row mt" id="rform" style="flex-wrap:nowrap"><input type="text" id="rname" placeholder="新增獎勵" required maxlength="40"><input type="number" id="rcost" value="100" min="1" max="99999" aria-label="價格" style="width:7em;flex:none"><button class="sm">上架</button></form>
+    </div>
+    <div class="panel" id="aucpanel">
+      <h2>坊市拍賣會</h2>
+      <p class="note">每週一、週四晚上 7 點到午夜開拍，三件珍寶，價格跟著你的靈石存量浮動，錯過就沒了。</p>
+      <div id="auc"></div>
+      <h3>洞府</h3>
+      <p class="note">永久升級：每一級讓之後每天的修為 +2%（從升級當天開始算，不回溯）。</p>
+      <div id="dongfu"></div>
     </div>
     <div class="panel" id="bagpanel">
       <h2>背包</h2>
@@ -1121,7 +1239,7 @@ const APPLINKS=()=>[{id:'a1',name:'Claude',url:'claude://'},{id:'a2',name:'ChatG
 const DEFRULES=()=>({exam:'exam, quiz, midterm, final, osce, 考試, 區段考, 期中, 期末, 小考, 測驗, 口試, 跑台, 實驗考',due:'deadline, submit, 截止, 繳交, 報告, 發表, presentation, 申請, update',skip:'review, 複習課, 進度排空, 紀念日, 放假, 聚餐',protect:'網球, 家教, 約會, 💛, 貓空, 聚餐, 生日, 家人',prot:{},busy:{},off:{},pick:{},drop:{}});
 function fresh(){return{v:2,identity:'我是一個說到做到、每天都在變強的人。',
  cfg:{ds:4,pomo:{on:false,f:50,b:10},napAlarm:25,napv:1,linkv:1,gurl:'',appv:1,love:'2025-04-27T02:22',loveName:'和女朋友在一起',afxStart:'',seed:Math.random().toString(36).slice(2,8),privText:false,privBal:false,redact:[],qyRate:5,lastSnap:'',wake:'07:30',buffer:2,shut:'22:00',morning:true,useSC:true,deepSubj:''},
- weeks:{},deep:null,life:DEFLIFE(),trib:[],pills:DEFPILLS(),sect:{},qy:{},bonusTickets:0,freeSpins:0,extraStones:0,deep2:0,usage:{},errs:[],afx:[],equip:[],charms:[],active:[],afxDraws:0,shields:[],todo:DEFTODO(),pick:null,gacha:DEFGACHA(),bag:[],
+ weeks:{},deep:null,life:DEFLIFE(),plan:null,ltrib:{},heart:null,dongfu:0,auc:{},badges:[],trib:[],pills:DEFPILLS(),sect:{},qy:{},bonusTickets:0,freeSpins:0,extraStones:0,deep2:0,usage:{},errs:[],afx:[],equip:[],charms:[],active:[],afxDraws:0,shields:[],todo:DEFTODO(),pick:null,gacha:DEFGACHA(),bag:[],
  rules:DEFRULES(),raw:null,
  links:DEFLINKS(),goals:[],gchk:{},gdone:{},auto:null,
  subjects:[{id:'s1',name:'醫學課業',c:'#0f7d59'},{id:'s2',name:'Anki',c:'#2e6f8e'},{id:'s3',name:'研究',c:'#9c6700'},{id:'s4',name:'語言',c:'#b5446e'}],
@@ -1149,7 +1267,7 @@ function migrate(o){
     for(const k of['tasks','subjects','quests','rewards'])if(!Array.isArray(r[k]))r[k]=[];r.days=r.days||{};
     if(!(o.cfg||{}).linkv){r.cfg.linkv=1;if(!Array.isArray(r.links)||!r.links.length)r.links=DEFLINKS();const a=r.tasks.find(t=>t.id==='d3');if(a&&!a.link)a.link='https://ankiweb.net/decks'}
     if(!(o.cfg||{}).appv){r.cfg.appv=1;r.cfg.love=r.cfg.love||'2025-04-27T02:22';r.cfg.loveName=r.cfg.loveName||'和女朋友在一起';r.links=Array.isArray(r.links)?r.links:[];for(const a of APPLINKS())if(!r.links.some(l=>l.url===a.url))r.links.push(a)}
-    r.rules=Object.assign(DEFRULES(),r.rules||{});r.weeks=r.weeks||{};if(!Array.isArray(r.todo))r.todo=DEFTODO();if(!r.gacha||!r.gacha.tiers)r.gacha=DEFGACHA();if(!Array.isArray(r.bag))r.bag=[];for(const k2 of['afx','equip','charms','active','shields'])if(!Array.isArray(r[k2]))r[k2]=[];r.afxDraws=r.afxDraws||0;if(!Array.isArray(r.pills))r.pills=DEFPILLS();r.life=Object.assign(DEFLIFE(),r.life||{});if(!Array.isArray(r.cfg.redact))r.cfg.redact=[];r.sect=r.sect||{};r.qy=r.qy||{};r.usage=r.usage||{};if(!Array.isArray(r.errs))r.errs=[];for(const k3 of['bonusTickets','freeSpins','extraStones','deep2'])r[k3]=r[k3]||0;if(!r.cfg.afxStart)r.cfg.afxStart=dkey(new Date());
+    r.rules=Object.assign(DEFRULES(),r.rules||{});r.weeks=r.weeks||{};if(!Array.isArray(r.todo))r.todo=DEFTODO();if(!r.gacha||!r.gacha.tiers)r.gacha=DEFGACHA();if(!Array.isArray(r.bag))r.bag=[];for(const k2 of['afx','equip','charms','active','shields'])if(!Array.isArray(r[k2]))r[k2]=[];r.afxDraws=r.afxDraws||0;if(!Array.isArray(r.pills))r.pills=DEFPILLS();r.life=Object.assign(DEFLIFE(),r.life||{});r.plan=Object.assign(DEFPLAN(),r.plan||{});r.ltrib=r.ltrib||{};r.auc=r.auc||{};if(!Array.isArray(r.badges))r.badges=[];r.dongfu=r.dongfu||0;r.life.mrules=r.life.mrules||{};r.life.jd=r.life.jd||0;if(!Array.isArray(r.cfg.redact))r.cfg.redact=[];r.sect=r.sect||{};r.qy=r.qy||{};r.usage=r.usage||{};if(!Array.isArray(r.errs))r.errs=[];for(const k3 of['bonusTickets','freeSpins','extraStones','deep2'])r[k3]=r[k3]||0;if(!r.cfg.afxStart)r.cfg.afxStart=dkey(new Date());
     if(!Array.isArray(r.links))r.links=[];if(!Array.isArray(r.goals))r.goals=[];r.gchk=r.gchk||{};r.gdone=r.gdone||{};
     if(!(o.cfg||{}).napv){r.cfg.napv=1;if(!r.tasks.some(t=>t.type==='nap')){const i=r.tasks.findIndex(t=>t.type==='sleep');r.tasks.splice(i<0?r.tasks.length:i+1,0,{id:'d12',name:'午睡',type:'nap',target:10,max:40,attr:'vital',xp:15,cue:'吃完午餐後',mini:''})}}
     return r}
@@ -1185,6 +1303,7 @@ const fxPct=(k,type)=>(R(k).fx||[]).filter(f=>f.t===type).reduce((m,f)=>Math.max
 function easyT(t,k){const p=fxPct(k,'easy');if(!p||t.type==='check'||!t.target)return t;const tg=t.type==='count'?Math.max(1,Math.ceil(t.target*(1-p/100))):Math.round(t.target*(1-p/100)*10)/10;return{...t,target:tg}}
 function curFx(){const k=TK(),out=[];for(const id of S.equip||[]){const it=(S.afx||[]).find(x=>x.id===id),def=it&&AFXM[it.def];if(def)out.push({n:def.n,t:def.t,a:def.a||'',v:it.v,r:def.r})}
   for(const c of S.active||[]){const def=AFXM[c.def];if(def&&c.a<=k&&k<c.b&&def.t!=='shield'&&!c.used)out.push({n:c.n||def.n,t:def.t,a:c.aa||'',v:c.v,r:def.r,ch:1})}
+  if(S.dongfu>0)out.push({n:`洞府 Lv${S.dongfu}`,t:'all',a:'',v:2*S.dongfu,r:Math.min(4,1+Math.floor(S.dongfu/2)),df:1});
   const ch=catHours();for(const c of S.subjects){const t=gfOf(ch[c.id]||0);if(t>=0)out.push({n:`${c.name}・${GF[t][1]}`,t:'cat',a:c.id,v:GF[t][2],r:GF[t][3],gf:1})}return out}
 function catHours(){const o={};for(const d of Object.values(S.days))for(const x of d.ses||[])if(x.k==='s')o[x.id]=(o[x.id]||0)+(x.b-x.a)/H;const r=S.run;if(r&&r.k==='s')o[r.id]=(o[r.id]||0)+(Date.now()-r.a)/H;return o}
 function syncFx(){const td=D(TK()),now=curFx();if(JSON.stringify(td.fx||[])!==JSON.stringify(now)){td.fx=now;return true}return false}
@@ -1204,6 +1323,7 @@ function dayMods(k){const d=R(k),fx=d.fx||[],att={};let taskXp=0;
   for(const x of d.todo||[]){att[x.attr]=(att[x.attr]||0)+x.xp;taskXp+=x.xp}
   for(const x of d.pill||[]){att[x.attr]=(att[x.attr]||0)+x.xp}
   for(const[x2,v2]of Object.entries(lifeXp(d)))att[x2]=(att[x2]||0)+v2;
+  for(const[x2,v2]of Object.entries(planXp(k)))att[x2]=(att[x2]||0)+v2;
   const deeps=(d.deeps||[]).filter(x=>x.done).length,base=dayBase(k),ab={},lines=[];let bonus=0,stone=0;
   for(const f of fx){let b=0;
     if(f.t==='attr'){b=Math.round((att[f.a]||0)*f.v/100);if(b)ab[f.a]=(ab[f.a]||0)+b}
@@ -1240,7 +1360,7 @@ function settle(k){const d=D(k);let ch=false;
 const revDone=d=>!!d.rev&&['g','l','f'].every(x=>(d.rev[x]||'').trim().length>=2);
 const b3Done=d=>Array.isArray(d.big3)&&d.big3.length===3&&d.big3.every(x=>x&&x.t&&x.t.trim()&&x.d);
 function dayXp(k){const m=dayMods(k);return Math.max(0,m.base+m.bonus-m.pen)}
-function dayBase(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)+(d.deeps||[]).filter(x=>x.done).reduce((s2,x)=>s2+(x.x2?40:20),0)+(d.pill||[]).reduce((s2,x)=>s2+x.xp,0)+(d.shut?30:0)+(d.todo||[]).reduce((s,x)=>s+x.xp,0)+lifeSum(d)}
+function dayBase(k){const d=R(k);let x=0;for(const t of Object.values(d.done||{}))x+=t.xp;return x+(d.ck||0)+(d.bonus||0)+(revDone(d)?20:0)+(b3Done(d)?30:0)+(d.deeps||[]).filter(x=>x.done).reduce((s2,x)=>s2+(x.x2?40:20),0)+(d.pill||[]).reduce((s2,x)=>s2+x.xp,0)+(d.shut?30:0)+(d.todo||[]).reduce((s,x)=>s+x.xp,0)+lifeSum(d)+planSum(k)}
 
 function derive(){
   const a={wis:0,body:0,vital:0,mind:0,bond:0};let total=0,tasks=0,fulls=0,spent=0,buys=0,spins=0,legends=0,todos=0,revs=0,b3=0,studyMs=0,maxSes=0,bestStudy=0,goodSleep=0,qdone=0;const ckDays=[];
@@ -1257,6 +1377,7 @@ function derive(){
     for(const x of d.todo||[]){total+=x.xp;a[x.attr]=(a[x.attr]||0)+x.xp;todos++}
     for(const x of d.pill||[]){total+=x.xp;a[x.attr]=(a[x.attr]||0)+x.xp}
     for(const[x2,v2]of Object.entries(lifeXp(d))){total+=v2;a[x2]=(a[x2]||0)+v2}
+    for(const[x2,v2]of Object.entries(planXp(k))){total+=v2;a[x2]=(a[x2]||0)+v2}
     let ds=0;for(const s of d.ses||[])if(s.k==='s'&&isStudy(s.id)){ds+=s.b-s.a;if(!s.m)maxSes=Math.max(maxSes,s.b-s.a)}
     studyMs+=ds;bestStudy=Math.max(bestStudy,ds);
     if(d.sleep&&(d.sleep.b-d.sleep.a)>=7*H)goodSleep++;
@@ -1304,8 +1425,8 @@ function stopRaw(end){const r=S.run;if(!r)return;S.run=null;const b=typeof end==
   if(r.k==='n'){if(len<3*M){toast('不到 3 分鐘，沒有記錄。');return}const k=dk(b),d=D(k);(d.naps||(d.naps=[])).push({a:r.a,b});settle(k);toast(`小睡 <b>${Math.round(len/M)}</b> 分鐘，元氣回復`);return}
   if(r.k==='z'){if(len<20*M){toast('睡不到 20 分鐘，沒有記錄。');return}const k=dk(b),d=D(k);if(!d.sleep||len>(d.sleep.b-d.sleep.a))d.sleep={a:r.a,b};settle(k);toast(`早安！睡了 <b>${(len/H).toFixed(1)}</b> 小時`);return}
   if(len<30e3){toast('不到 30 秒，沒有記錄。');return}
-  const k=dk(r.a);D(k).ses.push({k:r.k,id:r.id,a:r.a,b});settle(k);toast(`${esc(runName(r))} 專注 <b>${fm(len/M)}</b>，已記錄`)}
-function start(k,id){if(k==='n')unlockAudio();act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k,id,a:Date.now()}})}
+  const k=dk(r.a);D(k).ses.push({k:r.k,id:r.id,a:r.a,b});settle(k);toast(`${esc(runName(r))} 專注 <b>${fm(len/M)}</b>，已記錄`);if(r.k==='s'&&len>=15*M&&S.plan&&S.plan.on&&['xue','yan'].includes(thOf(r.id)))SEEDASK=Date.now()}
+function start(k,id){if(k==='n')unlockAudio();act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k,id,a:Date.now()}});if(k==='s'&&S.plan&&S.plan.on){const t=thOf(id);if(t)toast(`落子${THD[t].n}線：${esc(((S.plan.why||{})[t]||THD[t].why).slice(0,40))}…`)}}
 
 // ---------- render ----------
 function radar(a){const keys=Object.keys(ATTR),vals=keys.map(k=>Math.floor((a[k]||0)/10)),mx=Math.max(10,...vals)*1.15,cx=150,cy=140,r=92;
@@ -1348,7 +1469,7 @@ function render(){
   $('arc').style.strokeDashoffset=540.35*(1-v.rest/need(v.L));
   $('total').textContent=v.total.toLocaleString();$('today').textContent=dayXp(k);
   $('stones').textContent=v.stones.toLocaleString();$('stones2').textContent=v.stones.toLocaleString()+' 靈石';
-  $('dao').innerHTML=`<b class="ttl">${TITLES[Math.min(8,Math.floor(v.L/9))]}</b>${esc(S.identity||'寫下你的道心宣言')}`;
+  $('dao').innerHTML=`<b class="ttl">${TITLES[Math.min(8,Math.floor(v.L/9))]}</b>${(S.badges||[]).slice(-2).map(x=>`<b class="ttl" style="background:var(--gold)">${esc(x)}</b>`).join('')}${esc(S.identity||'寫下你的道心宣言')}`;
   $('ck').disabled=!!td.ck;$('ck').textContent=td.ck?'今日已簽到':'每日簽到';
   $('streak').textContent=`連續簽到 ${v.streak} 天`;{const done=R(TK()).ck,n=v.streak%7||(v.streak&&done?7:0);$('wk7').innerHTML=Array.from({length:7},(_,i)=>`<span class="${i<n?'on':''}${i===n&&!done?' now':''}">${i===6?'令':i+1}</span>`).join('')+`<small>${n===7?'本輪圓滿，機緣令已到手':`再 ${7-n} 天得機緣令`}</small>`}
   $('ckinfo').textContent=td.ck?`+${td.ck} 修為`:`今日可得 ${10+Math.min(v.streak,30)*2}`;
@@ -1368,6 +1489,8 @@ function render(){
   const on=achSet(v);$('achn').textContent=`已解鎖 ${on.size} / ${ACH.length}`;
   $('ach').innerHTML=ACH.map(([n,d])=>`<li class="${on.has(n)?'on':'off'}"><b>${on.has(n)?'★ ':''}${n}</b><span>${d}</span></li>`).join('');
   renderGoals(k);renderLinks();renderMail();renderEvents();renderRules();
+  planTick();renderBoard();renderChain();renderPlan();
+  if(syncLtrib())local();renderLtrib();renderHeart();renderDsrc();renderJd();renderAuc(v);
   renderTrib(v);renderQiyu();renderLife();renderSeal();renderHome(v);renderMini(v);renderChests();renderNext(v);renderLoot();renderQuick();renderHT();renderZ();juiceAfter(v);renderWR();renderGF();renderAlchemy(v);renderBag();renderSect();renderGear();renderWheel();renderSlots();renderShut(k);renderWeek();renderDistract();renderQuotes();renderCfg();renderGuide();renderDeep();
   renderSetup();renderRun();if(typeof applyFolds==='function')applyFolds();
 }
@@ -1500,18 +1623,18 @@ async function loadGoals(fresh){
 function scrub(t){t=String(t??'');for(const w of S.cfg.redact||[])if(w)t=t.split(w).join('某人');
   return t.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email]').replace(/https?:\/\/\S+/g,'[連結]').replace(/(\+?886[-\s]?|0)9\d{2}[-\s]?\d{3}[-\s]?\d{3}/g,'[電話]').replace(/\b[A-Z][12]\d{8}\b/g,'[ID]').replace(/\d[\d\s-]{5,}\d/g,'[數字]')}
 const pt=t=>S.cfg.privText?scrub(t):'';
-const ICO={"cloud2":"M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 1 1 17.5 18zM9 21h6","home": "M2 21h20M4 21V11M20 21V11M3 11h18M5 11l2-4h10l2 4M7 7l5-4 5 4M10 21v-5h4v5M1 8c1 0 2-1 2-2M23 8c-1 0-2-1-2-2", "scroll": "M6 4h11a2 2 0 0 1 0 4H8M6 4a2 2 0 0 0 0 4h2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 0-4h-2V8M11 11h4M11 14h3", "hourglass": "M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9M10 18h4", "bagua": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9M12 7.2v.1M12 16.7v.1", "gourd": "M12 2v2M10 4h4M12 4c-2 0-3 1.5-3 3s1 2.4 1 2.4C7 10.4 5 12.6 5 15.5a7 7 0 0 0 14 0c0-2.9-2-5.1-5-6.1 0 0 1-.9 1-2.4s-1-3-3-3zM9 15c1 1 2 1.5 3 1.5", "sword": "M14.5 3H21v6.5L10 20.5 3.5 14zM7 13l4 4M4.5 17.5l2 2M3 21l2-2M17 7l-7 7", "wheel": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3", "bell": "M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5zM12 5.5V3M10.5 20a1.5 1.5 0 0 0 3 0M9 11h6M10 3h4", "pouch": "M8 7h8M9 7c-4 3-6 7-5 10 1 3.5 15 3.5 16 0 1-3-1-7-5-10M9.5 3.5 12 7l2.5-3.5M12 11v5M10 13.5h4", "trophy": "M7 4h10v4a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.5 3 4.5M17 6h3c0 3-1 4.5-3 4.5M12 13v4M8 21h8M9 17h6v4H9z", "gear": "M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1", "cauldron": "M3 10h18M5 10c0 5.5 2.5 8.5 7 8.5s7-3 7-8.5M8 18l-1.5 3M16 18l1.5 3M12 18.5V21M9 7c0-1.2 1.2-1.2 1.2-2.4M13.5 7c0-1.2 1.2-1.2 1.2-2.4M7 13h10", "bolt": "M13 2 5 13h6l-1 9 8-11h-6z", "star": "M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z", "coin": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM10 10h4v4h-4zM12 5.5v1M12 17.5v1", "bowl": "M3 11h18a9 9 0 0 1-18 0zM8 21h8M9 3.5c0 2-1 2-1 4M12 3.5c0 2-1 2-1 4M15 3.5c0 2-1 2-1 4", "heart": "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z", "book": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 10h5M19 19v2H6", "pagoda": "M12 2v2M6 7l6-3 6 3M7 7v3h10V7M5 13l7-3 7 3M7 13v3h10v-3M4 19l8-3 8 3M6 19v2h12v-2", "flame": "M12 21c-4 0-6.5-2.8-6.5-6.2 0-4 4-6 4-10.3 3 2 4.5 4.3 4.5 6.5 1-.8 1.4-2 1.4-3.2 2 2 3.1 4.4 3.1 7 0 3.4-2.5 6.2-6.5 6.2zM12 21c-1.6 0-2.6-1.2-2.6-2.6 0-1.8 2.6-3.4 2.6-3.4s2.6 1.6 2.6 3.4c0 1.4-1 2.6-2.6 2.6z", "gem": "M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 6 3-6M12 9v12", "lotus": "M12 20c-4.5 0-8.5-3-8.5-7 3 0 5.2 1.2 6.4 3M12 20c4.5 0 8.5-3 8.5-7-3 0-5.2 1.2-6.4 3M12 20c-2.2-2-3.3-5-3.3-8 0-2.8 3.3-6 3.3-6s3.3 3.2 3.3 6c0 3-1.1 6-3.3 8z", "mountain": "M2 20h20L15 8l-3 4-3-5zM9 7l1.5 2.5M15 8l1.5 2.5", "moon": "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z", "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", "cal": "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3", "eye": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z", "mail": "M3 6h18v12H3zM3 6l9 7 9-7", "chart": "M4 20V10M10 20V4M16 20v-8M22 20H2"};
+const ICO={"go":"M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16","eye2":"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 10v4M12 7v.1","cloud2":"M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 1 1 17.5 18zM9 21h6","home": "M2 21h20M4 21V11M20 21V11M3 11h18M5 11l2-4h10l2 4M7 7l5-4 5 4M10 21v-5h4v5M1 8c1 0 2-1 2-2M23 8c-1 0-2-1-2-2", "scroll": "M6 4h11a2 2 0 0 1 0 4H8M6 4a2 2 0 0 0 0 4h2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 0-4h-2V8M11 11h4M11 14h3", "hourglass": "M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9M10 18h4", "bagua": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9M12 7.2v.1M12 16.7v.1", "gourd": "M12 2v2M10 4h4M12 4c-2 0-3 1.5-3 3s1 2.4 1 2.4C7 10.4 5 12.6 5 15.5a7 7 0 0 0 14 0c0-2.9-2-5.1-5-6.1 0 0 1-.9 1-2.4s-1-3-3-3zM9 15c1 1 2 1.5 3 1.5", "sword": "M14.5 3H21v6.5L10 20.5 3.5 14zM7 13l4 4M4.5 17.5l2 2M3 21l2-2M17 7l-7 7", "wheel": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3", "bell": "M6 17h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v4.5zM12 5.5V3M10.5 20a1.5 1.5 0 0 0 3 0M9 11h6M10 3h4", "pouch": "M8 7h8M9 7c-4 3-6 7-5 10 1 3.5 15 3.5 16 0 1-3-1-7-5-10M9.5 3.5 12 7l2.5-3.5M12 11v5M10 13.5h4", "trophy": "M7 4h10v4a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.5 3 4.5M17 6h3c0 3-1 4.5-3 4.5M12 13v4M8 21h8M9 17h6v4H9z", "gear": "M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1", "cauldron": "M3 10h18M5 10c0 5.5 2.5 8.5 7 8.5s7-3 7-8.5M8 18l-1.5 3M16 18l1.5 3M12 18.5V21M9 7c0-1.2 1.2-1.2 1.2-2.4M13.5 7c0-1.2 1.2-1.2 1.2-2.4M7 13h10", "bolt": "M13 2 5 13h6l-1 9 8-11h-6z", "star": "M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z", "coin": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM10 10h4v4h-4zM12 5.5v1M12 17.5v1", "bowl": "M3 11h18a9 9 0 0 1-18 0zM8 21h8M9 3.5c0 2-1 2-1 4M12 3.5c0 2-1 2-1 4M15 3.5c0 2-1 2-1 4", "heart": "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z", "book": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 10h5M19 19v2H6", "pagoda": "M12 2v2M6 7l6-3 6 3M7 7v3h10V7M5 13l7-3 7 3M7 13v3h10v-3M4 19l8-3 8 3M6 19v2h12v-2", "flame": "M12 21c-4 0-6.5-2.8-6.5-6.2 0-4 4-6 4-10.3 3 2 4.5 4.3 4.5 6.5 1-.8 1.4-2 1.4-3.2 2 2 3.1 4.4 3.1 7 0 3.4-2.5 6.2-6.5 6.2zM12 21c-1.6 0-2.6-1.2-2.6-2.6 0-1.8 2.6-3.4 2.6-3.4s2.6 1.6 2.6 3.4c0 1.4-1 2.6-2.6 2.6z", "gem": "M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 6 3-6M12 9v12", "lotus": "M12 20c-4.5 0-8.5-3-8.5-7 3 0 5.2 1.2 6.4 3M12 20c4.5 0 8.5-3 8.5-7-3 0-5.2 1.2-6.4 3M12 20c-2.2-2-3.3-5-3.3-8 0-2.8 3.3-6 3.3-6s3.3 3.2 3.3 6c0 3-1.1 6-3.3 8z", "mountain": "M2 20h20L15 8l-3 4-3-5zM9 7l1.5 2.5M15 8l1.5 2.5", "moon": "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z", "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", "cal": "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3", "eye": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z", "mail": "M3 6h18v12H3zM3 6l9 7 9-7", "chart": "M4 20V10M10 20V4M16 20v-8M22 20H2"};
 const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[n]||ICO.gem}"/></svg>`;
-const VT={home:['洞府','home'],today:['今日修煉','scroll'],focus:['專注計時','hourglass'],review:['覆盤統計','bagua'],life:['生活紀錄','gourd'],quest:['主線任務','sword'],wheel:['轉盤','wheel'],gear:['法寶','bell'],shop:['坊市','pouch'],ach:['成就','trophy'],setup:['系統設定','gear'],guide:['使用說明','book']};
-const DOCK=['home','today','focus','life','shop'];
+const VT={home:['洞府','home'],plan:['布局','go'],today:['今日修煉','scroll'],focus:['專注計時','hourglass'],review:['覆盤統計','bagua'],life:['生活紀錄','gourd'],quest:['主線任務','sword'],wheel:['轉盤','wheel'],gear:['法寶','bell'],shop:['坊市','pouch'],ach:['成就','trophy'],setup:['系統設定','gear'],guide:['使用說明','book']};
+const DOCK=['home','today','plan','focus','life'];
 function renderNav(v){$('dock').innerHTML=DOCK.map(x=>`<a href="#${x}" class="${x===v?'on':''}">${ico(VT[x][1])}<span>${VT[x][0]}</span></a>`).join('');$('mtitle').innerHTML=VT[v]?ico(VT[v][1])+VT[v][0]:''}
 const H2ICO=[[/每日任務|今日任務/,'scroll'],[/三要事|今日要事/,'flame'],[/閉關|深度/,'moon'],[/計時|專注/,'hourglass'],[/心境/,'heart'],[/三餐/,'bowl'],[/帳本|記帳/,'coin'],[/煉丹/,'cauldron'],[/背包/,'pouch'],[/商店|兌換/,'gem'],[/宗門/,'pagoda'],[/功法/,'book'],[/詞條|裝備|法寶|符咒|心魔|修為加成/,'bell'],[/抽獎|轉盤|找事做/,'wheel'],[/主線|任務/,'sword'],[/覆盤|平衡/,'bagua'],[/週報|統計|熱力|分心|數據/,'chart'],[/日曆|目標|行程|時間塊/,'cal'],[/信|郵件/,'mail'],[/連結|傳送陣/,'link'],[/成就/,'trophy'],[/收工|日落|早晨|作息|睡/,'moon'],[/設定|系統|規則|捷徑|教學/,'gear'],[/隱私/,'eye'],[/渡劫|天劫/,'bolt'],[/奇遇/,'star']];
 function decorateHeads(){for(const h of document.querySelectorAll('.view h2:not(.noicon):not([data-ico])')){h.dataset.ico=1;const t=h.textContent;const m=H2ICO.find(([re])=>re.test(t));if(m)h.insertAdjacentHTML('afterbegin',ico(m[1],'hi'))}}
 function renderHT(){const k=TK(),d=R(k),act0=activeOn(k),un=act0.filter(t=>!(d.done||{})[t.id]);$('htall').textContent=`全部 ${act0.length} 個 →`;$('htlist').innerHTML=un.slice(0,5).map(t=>rowTask(t,k)).join('')||'<li class="muted" style="padding:10px 0">今日任務全數完成 ✓</li>';$('htlist').className=$('daily').className}
 function renderHome(v){const k=TK(),d=R(k),act0=activeOn(k),dn=act0.filter(t=>(d.done||{})[t.id]).length,L=S.life||{},meal=d.meal||{},ms=(d.mood||[]).length,mc=['b','l','d'].filter(x=>(meal[x]||[]).length).length;
   const bag=(S.bag||[]).filter(x=>!x.used).length,tk=tickets(v).left,qs=S.quests.filter(q=>!q.done),due=qs.filter(q=>q.due&&q.due<=shift(k,3)).length,ach=achSet(v).size;
-  const st={today:[`${dn} / ${act0.length} 完成`,act0.length-dn],focus:[`今日 ${fm(sesMs(k,'s')/M)}`],review:[`連續 ${v.streak} 天`],life:[`心境 ${ms}・三餐 ${mc}/3`,(ms?0:1)+(L.inbox||[]).length],quest:[`${qs.length} 個進行中`,due],wheel:[`靈石 ${v.stones}`,S.freeSpins||0],gear:[`機緣令 ${tk}`,tk],shop:[`背包 ${bag} 件`],ach:[`已解鎖 ${ach}/${ACH.length}`],setup:['日曆・捷徑・規則'],guide:['怎麼玩']};
-  const C={today:'var(--jade)',focus:'#2e6f8e',review:'#6a5acd',life:'#b5446e',quest:'var(--seal)',wheel:'var(--gold)',gear:'#9c6700',shop:'#c0562f',ach:'#b8860b',setup:'var(--mute)',guide:'#3d8b8b'};
+  const st={plan:[S.plan&&S.plan.season?esc(S.plan.season.name.split('・').pop()):'人生攻略',S.plan&&S.plan.on?jieOn(TK()).filter(j=>!(R(TK()).ctr||[]).some(x=>x.j===j)).length:0],today:[`${dn} / ${act0.length} 完成`,act0.length-dn],focus:[`今日 ${fm(sesMs(k,'s')/M)}`],review:[`連續 ${v.streak} 天`],life:[`心境 ${ms}・三餐 ${mc}/3`,(ms?0:1)+(L.inbox||[]).length],quest:[`${qs.length} 個進行中`,due],wheel:[`靈石 ${v.stones}`,S.freeSpins||0],gear:[`機緣令 ${tk}`,tk],shop:[`背包 ${bag} 件`],ach:[`已解鎖 ${ach}/${ACH.length}`],setup:['日曆・捷徑・規則'],guide:['怎麼玩']};
+  const C={plan:'#6b5a2e',today:'var(--jade)',focus:'#2e6f8e',review:'#6a5acd',life:'#b5446e',quest:'var(--seal)',wheel:'var(--gold)',gear:'#9c6700',shop:'#c0562f',ach:'#b8860b',setup:'var(--mute)',guide:'#3d8b8b'};
   $('tiles').innerHTML=Object.keys(st).map(x=>`<a class="tile" href="#${x}" style="--c:${C[x]}">${st[x][1]?`<span class="badge">${st[x][1]}</span>`:''}<span class="tic">${ico(VT[x][1])}</span><b>${VT[x][0]}</b><small>${st[x][0]}</small></a>`).join('');
   const hr=new Date().getHours();$('homesub').textContent=(hr<5?'夜深了，道友早些歇息':hr<11?'晨光初照，宜修煉':hr<14?'日正當中，莫忘進食':hr<18?'午後靈氣平穩，宜閉關':hr<22?'暮色漸起，可覆盤今日':'夜色已深，準備收工')+`・${TITLES[Math.min(8,Math.floor(v.L/9))]}`}
 function renderMini(v){const r=realmOf(v.L);$('mrealm').textContent=r.r+(v.capped?'圓滿':r.l);$('mxp').style.width=(v.capped?100:Math.min(100,v.rest/need(v.L)*100))+'%';$('mst').textContent=v.stones}
@@ -1531,11 +1654,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();if((e.key=
 let ACX=null;function sfx(kind){if(S.cfg.sfx===false)return;try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();const a=ACX;if(a.state==='suspended')a.resume();const t=a.currentTime;
   const P={ding:[[880,0,.14],[1318,.07,.3]],coin:[[1568,0,.09],[2093,.06,.16],[2637,.12,.24]],chest:[[523,0,.14],[659,.09,.14],[784,.18,.14],[1046,.27,.5],[1568,.36,.6]],gong:[[98,0,2.6],[196,0,2],[294,.02,1.5],[392,.04,1.1],[587,.06,.8]],drop:[[988,0,.12],[1480,.08,.28]],rare:[[784,0,.12],[988,.08,.12],[1175,.16,.12],[1568,.24,.5]]}[kind]||[];
   for(const[f,dl,du]of P){const o=a.createOscillator(),g=a.createGain();o.type=kind==='coin'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(kind==='gong'?.28:.13,t+dl+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dl+du);o.connect(g);g.connect(a.destination);o.start(t+dl);o.stop(t+dl+du+.05)}}catch{}}
-const HZSEL='[data-chk],[data-inc],#ck,[data-chest],[data-next],#msave,[data-qf],[data-qm],[data-mw],[data-mq],.dock a,.tile,[data-brew],[data-buy],[data-buse],#gspin1,#gspin10,[data-sect],#qyclaim,#tribgo,[data-mt],[data-tt],[data-mp],#zbtn,#nwake,[data-qdone],#shutbtn,[data-deep],#tspin,[data-usech],.rw button,#ctestfx,[data-hz="embed"]';
+const HZSEL='[data-chk],[data-inc],#ck,[data-chest],[data-next],#msave,[data-qf],[data-qm],[data-mw],[data-mq],.dock a,.tile,[data-brew],[data-buy],[data-buse],#gspin1,#gspin10,[data-sect],#qyclaim,#tribgo,[data-mt],[data-tt],[data-mp],#zbtn,#nwake,[data-qdone],#shutbtn,[data-deep],#tspin,[data-usech],.rw button,#ctestfx,[data-hz="embed"],[data-stone],[data-sh],[data-jiedo],[data-card],[data-wkdone],[data-seedf] button';
 function armHz(){if(S.cfg.hap===false||(S.cfg.hapMode&&S.cfg.hapMode!=='embed'))return;for(const b of document.querySelectorAll(HZSEL)){if(!b.matches('button,a,.chest')||b.querySelector(':scope>.hzk'))continue;b.insertAdjacentHTML('beforeend','<label class="hzk" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>')}}
 let HZR=0;new MutationObserver(()=>{if(HZR)return;HZR=requestAnimationFrame(()=>{HZR=0;armHz()})}).observe(document.documentElement,{childList:true,subtree:true});
 for(const ev of['input','change'])document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.hzk'))e.stopPropagation()},true);
-document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('label.hzk')){e.stopPropagation();return}const l=t.closest&&t.closest('.hzk');if(!l)return;const host=l.parentElement;if(host.matches('button:disabled')){e.preventDefault();e.stopPropagation();return}const a=host.closest('a[href]');if(a&&a.getAttribute('href').startsWith('#')){location.hash=a.getAttribute('href')}},true);
+document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('label.hzk')){e.stopPropagation();return}const l=t.closest&&t.closest('.hzk');if(!l)return;const host=l.parentElement;if(host.matches('button:disabled')){e.preventDefault();e.stopPropagation();return}const a=host.closest('a[href]');if(a&&a.getAttribute('href').startsWith('#')){location.hash=a.getAttribute('href')}
+  if(host.matches('button')&&host.form&&(host.type||'submit')==='submit'&&t.matches('.hzk input')){setTimeout(()=>{try{host.form.requestSubmit(host)}catch{host.form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}},0)}},true);
 function hzOnce(){const m=S.cfg.hapMode||'label';const lb=document.createElement('label');lb.setAttribute('aria-hidden','true');lb.style.display='none';const ip=document.createElement('input');ip.type='checkbox';ip.setAttribute('switch','');lb.append(ip);(m==='head'?document.head:document.body).append(lb);if(m==='input')ip.click();else lb.click();lb.remove()}
 function haptic(n=1){if(S.cfg.hap===false)return;if(navigator.vibrate&&!/iPhone|iPad/.test(navigator.userAgent)){try{navigator.vibrate(n===1?14:n===2?[14,50,14]:[30,60,30,60,90])}catch{}return}if(!S.cfg.hapMode||S.cfg.hapMode==='embed')return;try{if(navigator.vibrate&&!/iPhone|iPad/.test(navigator.userAgent)){navigator.vibrate(n===1?14:n===2?[14,50,14]:[30,60,30,60,90]);return}hzOnce();for(let i=1;i<n;i++)setTimeout(hzOnce,i*110)}catch{}}
 const JSEL=HZSEL+',#mealf button,#spf button,[data-gok],#rstop,#nwake,[data-b3c],[data-chk],[data-unmini],[data-mini],textarea[data-r]';
@@ -1594,6 +1718,7 @@ function renderChests(){const k=TK(),d=R(k),hrs=Math.max(0,Math.ceil((new Date(s
 function nextStep(v){const k=TK(),d=R(k),hr=new Date().getHours(),meal=d.meal||{};
   if(!d.ck)return['開始今天','每日簽到',`修為 +${10+Math.min(v.streak,30)*2}`,'ck'];
   const rc=CHESTS.find(([id])=>!(d.chest||{})[id]&&chestReady(id,k));if(rc)return['機緣到手',`開啟${rc[1]}`,'裡面有靈石，可能有丹藥','chest:'+rc[0]];
+  if(aucOpen()){const A=aucToday(v);if(!Object.keys(A.bought).length)return['拍賣進行中','去坊市拍賣會看看','三件珍寶，午夜收攤','#shop']}
   if(!(d.mood||[]).length)return['觀心','記錄此刻的心境','每次記錄必掉靈石','#life'];
   const slot=hr<11?'b':hr<15?'l':hr<21?'d':null;if(slot&&!(meal[slot]||[]).length)return['靈食',`記錄${SLOT[slot]}`,'可能掉落丹藥','#life'];
   const t=activeOn(k).find(t=>!(d.done||{})[t.id]);if(t)return['下一步',`完成【${t.name}】`,`+${t.xp} 修為・15% 機率掉靈石`,'#today'];
@@ -1602,6 +1727,161 @@ function renderNext(v){const[tag,t,sub,go]=nextStep(v),k=TK(),d=R(k),hr=new Date
   if(hr>=20){const r=rateOn(k);if(r!==null&&r<.8&&!(d.chest||{}).g){const act0=activeOn(k),left=Math.max(1,Math.ceil(act0.length*.8)-Object.keys(d.done||{}).length);warn=`再完成 ${left} 個任務就能開圓滿寶箱，午夜後消失`}}
   const ty=dayXp(k),yy=dayXp(shift(k,-1)),beat=yy>0?(ty>=yy?`<span class="beat ok">⚔ 已超越昨天的自己（${ty} vs ${yy}）</span>`:`<span class="beat">⚔ 再 ${yy-ty} 修為超越昨天的自己</span>`):'';
   $('nextcard').innerHTML=`<div class="nx"><small>${tag}</small><b>${esc(t)}</b>${sub?`<span class="muted" style="font-size:12px;display:block">${esc(sub)}</span>`:''}${beat}${warn?`<span class="warn">⚠ ${warn}</span>`:''}</div><button class="sm main" data-next="${go}">前往</button>`}
+// ================= 天命棋局（人生攻略） =================
+const TH=['xue','yan','shen','qing'];
+const THD={xue:{n:'學',full:'醫學課業',c:'#0f7d59',why:'研究要問對問題，靠的是扎實的生理與解剖直覺。每一章，都是未來研究題目的地基。'},
+ yan:{n:'研',full:'研究與申請',c:'#b07a12',why:'直接推進終局：每一份產出、發表、申請，都是寫給 2027 的伏筆。'},
+ shen:{n:'身',full:'身心狀態',c:'#2e6f8e',why:'長期研究拚的是體力、睡眠和專注。身體垮了，什麼局都收不了網。'},
+ qing:{n:'情',full:'感情與人際',c:'#b5446e',why:'低潮時不讓你崩盤的後盾；被你照顧好的人，也是終局時為你鼓掌的人。'}};
+const JIE={post:{n:'考後劫',p:'考完的隔天，你會覺得「可以休息一下」，然後一休就是好幾天。',c:'若考完試的隔天，則我起床後先打開下一場考試的範圍，讀 25 分鐘就算贏。',done:'學線落子'},
+ bored:{n:'無聊劫',p:'讀到無聊時，你會滑手機，然後整晚放棄。',c:'若讀書覺得無聊，則我寫下一個「這可以變成什麼研究問題」，再換成考古題或講給自己聽。',done:'種下研究種子或研線落子'},
+ heart:{n:'情劫',p:'感情或人際讓你難過時，你會整天什麼都不做。',c:'若和重要的人之間有點難過，則我先傳一句真心的話，出門走 10 分鐘，再做一件最小的事。',done:'情線或身線落子'},
+ night:{n:'夜劫',p:'睡不夠的隔天，你會放棄所有計畫。',c:'若睡不到 6.5 小時，則今天只下兩步棋：一步學、一步身（午睡 20 分鐘也算）。',done:'任兩條線落子'},
+ miss:{n:'斷線劫',p:'斷了一天，你就會覺得破功，乾脆不開。',c:'若昨天一步棋都沒下，則今天只要落一子就算反殺。',done:'任一條線落子'}};
+const DEFPLAN=()=>({on:0,start:'',intro:0,end:'2027-12-31',endTitle:'以研究成果揭牌',endDesc:'發表或海報——醫師科學家的雛形',why:{},subj:{},ctr:{},week:{},seeds:[],fooled:0,past:[],season:null,wkp:{}});
+function season1(){const k=TK(),dw=new Date(k+'T12:00').getDay(),mon=dw===1?k:shift(k,((8-dw)%7)||7);
+  return{id:'s1',n:1,name:'第一局・冬至布局',a:k,b:shift(mon,27),goals:{xue:'渡過 CV 區段考與大體 exam III 兩道天劫',yan:'研究發表簡報與研究報告準時交出；種下 10 顆研究問題種子',shen:'每週至少 4 晚睡滿、運動 2 次',qing:'每週一次不看手機的高品質相處；重要的人的重要日子提前寫進日曆'},
+    cards:[['xue','CV 區段考渡劫'],['xue','大體 exam III 渡劫'],['yan','研究發表會簡報完成'],['yan','研究報告交出'],['yan','研究問題種子 10 顆'],['shen','連續 7 天睡滿'],['shen','一週運動 3 次'],['qing','一次完整、不看手機的約會'],['qing','把重要日子寫進日曆']].map(([th,t],i)=>({id:'c'+i,th,t,done:''}))}}
+function newSeason(prev){const a=shift(prev.b,1);return{id:'s'+(prev.n+1),n:prev.n+1,name:`第${'一二三四五六七八九十'[prev.n]||prev.n+1}局`,a,b:shift(a,27),goals:{xue:'',yan:'',shen:'',qing:''},cards:[]}}
+function planInit(){const P=S.plan;P.on=1;P.start=TK();P.season=P.season||season1();
+  if(!S.subjects.some(x=>thOf(x.id)==='yan')){const id=uid();S.subjects.push({id,name:'研究',c:'#b07a12',study:true});P.subj[id]='yan'}}
+function thOf(sid){const m=(S.plan&&S.plan.subj)||{};if(sid in m)return m[sid];const sb=S.subjects.find(x=>x.id===sid),n=sb?sb.name:'';
+  if(/研究|論文|報告|程式|code|paper|申請|簡報|海報/i.test(n))return'yan';if(/醫|課|解剖|生理|病理|藥|大體|anki|考|組織|生化|微免/i.test(n))return'xue';if(/運動|網球|游泳|健身|跑|瑜伽|爬山/.test(n))return'shen';return''}
+function movesOn(k){const d=R(k),o={xue:0,yan:0,shen:0,qing:0},mins={xue:0,yan:0,shen:0,qing:0};
+  for(const x of d.ses||[])if(x.k==='s'){const t=thOf(x.id);if(t)mins[t]+=(x.b-x.a)/M}
+  const r=S.run;if(r&&r.k==='s'&&k===TK()){const t=thOf(r.id);if(t)mins[t]+=(Date.now()-r.a)/M}
+  for(const t of TH)if(mins[t]>=15)o[t]=1;
+  for(const id of Object.keys(d.done||{})){const tk=S.tasks.find(y=>y.id===id);if(!tk)continue;if(tk.attr==='bond')o.qing=1;if(tk.attr==='body'&&tk.type!=='sleep')o.shen=1;if(tk.type==='study'){const t=thOf(tk.subj);if(t)o[t]=1}}
+  if(sleepOK(k))o.shen=1;if((d.mood||[]).some(m=>(m.tags||[]).includes('運動')))o.shen=1;
+  if(((S.plan||{}).seeds||[]).some(x=>x.k===k))o.yan=1;
+  for(const t of TH)if((d.mv||{})[t])o[t]=1;return o}
+const weaveN=k=>{const o=movesOn(k);return TH.filter(t=>o[t]).length};
+function planXp(k){const P=S.plan;if(!P||!P.on||!P.start||k<P.start)return{};const n=weaveN(k),d=R(k),sd=(P.seeds||[]).filter(x=>x.k===k).length;return{mind:[0,0,10,25,50][n]+(d.ctr||[]).length*30,wis:Math.min(5,sd)*5}}
+const planSum=k=>{const x=planXp(k);return(x.mind||0)+(x.wis||0)};
+function examDays(){const st=new Set();for(const t of Object.values(S.ltrib||{}))st.add(dk(new Date(t.due).getTime()));try{for(const g of allGoals().filter(isExam))st.add(dk(new Date(g.due).getTime()))}catch{}return st}
+const BOREW=['無聊','冷漠','疲倦','累','消沉','低落','灰心','氣餒','筋疲力盡','被掏空','耗盡','悶悶不樂'];
+function jieOn(k){const out=[],d=R(k),ex=examDays();
+  if(!ex.has(k)&&(ex.has(shift(k,-1))||ex.has(shift(k,-2))))out.push('post');
+  if((d.mood||[]).some(m=>(m.tags||[]).some(t=>/讀書|上課|實驗室/.test(t))&&(m.q==='b'||BOREW.includes(m.w))))out.push('bored');
+  if((d.mood||[]).some(m=>(m.q==='b'||m.q==='r')&&(m.tags||[]).some(t=>/女朋友|男朋友|家人|朋友|同學|社交/.test(t))))out.push('heart');
+  const z=sleepOf(k);if(z&&(z.h<6.5||z.bed>=26*60))out.push('night');
+  const y=shift(k,-1),P=S.plan;if(P&&P.start&&y>=P.start&&weaveN(y)===0)out.push('miss');
+  return out}
+function jieDone(j,k){const o=movesOn(k),n=TH.filter(t=>o[t]).length;return j==='post'?!!o.xue:j==='bored'?!!o.yan:j==='heart'?!!(o.qing||o.shen):j==='night'?n>=2:n>=1}
+const ctrText=j=>(S.plan.ctr||{})[j]||JIE[j].c;
+let REVQ=[];function bigReveal(sm,big,sub,lines){REVQ.push([sm,big,sub,lines]);if(REVQ.length===1)setTimeout(nextReveal,200)}
+function nextReveal(){const r=REVQ[0];if(!r)return;const[sm,big,sub,lines]=r;const o=document.createElement('div');o.className='bt';o.innerHTML=`<div class="btrays"></div><div class="btin"><small>${sm}</small><b style="font-size:min(14vw,72px)">${big}</b>${sub?`<span style="font-size:18px;max-width:86vw">${sub}</span>`:''}${(lines||[]).map(x=>`<em>${x}</em>`).join('')}<p>點一下繼續</p></div>`;document.body.append(o);sfx('gong');haptic(3);
+  let done=0;const close=()=>{if(done)return;done=1;o.remove();if(REVQ[0]===r)REVQ.shift();if(REVQ.length)setTimeout(nextReveal,250)};o.onclick=close;setTimeout(close,9000)}
+function planTick(){if(!S.plan)S.plan=DEFPLAN();const P=S.plan;if(!P.on){planInit();local();if(!P.intro){P.intro=1;local();bigReveal('天 命 棋 局','開局','天道替你寫好了平凡的劇本。你看穿了它。',['四條線：學・研・身・情','終局：2027 以研究成果揭牌'])}return}
+  const k=TK(),d=D(k);let ch=0;
+  // 天道出招 → 伏筆自動回收
+  for(const j of jieOn(k)){if((d.ctr||[]).some(x=>x.j===j))continue;if(jieDone(j,k)){(d.ctr||(d.ctr=[])).push({j,at:Date.now()});P.fooled=(P.fooled||0)+1;ch=1;bigReveal('伏 筆 回 收',JIE[j].n+'・破',`天道預言：「${JIE[j].p}」`,[`你的反制：${esc(ctrText(j))}`,'天道失算 +1・修為 +30'])}}
+  // 交織
+  const n=weaveN(k);if(n>(d.wv||0)){const was=d.wv||0;d.wv=n;ch=1;try{gas({action:'pulse',n}).catch(()=>{})}catch{}
+    if(was>0||n>1){if(n===4)bigReveal('四 線 合 圍','學・研・身・情','今天四條線全部落子，天道的劇本被你整頁改寫。',['修為 +50']);else if(n>=2)setTimeout(()=>{popAdd(`${n} 線交織！`,'rare');popAdd(`+${[0,0,10,25][n]} 修為`,'xp')},300)}}
+  // 本週天道預言
+  const wk=weekKey(k);if(!(P.wkp||{})[wk])ch=1;const pr=prophecy(wk);if(!pr.beat&&wkHours(wk,pr.from)>pr.h){pr.beat=1;P.fooled=(P.fooled||0)+1;S.extraStones=(S.extraStones||0)+100;ch=1;bigReveal('欺 騙 神 明','天道失算',`天道預言你${pr.from?'這幾天':'本週'}只會讀 ${pr.h} 小時。你已經超過了。`,['靈石 +100','天道失算 +1'])}
+  // 賽季收網
+  const se=P.season;if(se&&k>se.b&&!se.closed){se.closed=1;const sm=seasonSum(se);P.past.push({id:se.id,name:se.name,a:se.a,b:se.b,...sm});P.season=newSeason(se);ch=1;S.extraStones=(S.extraStones||0)+50*sm.cards;
+    bigReveal('收 網',se.name,`${sm.days} 天裡，學 ${sm.per.xue}・研 ${sm.per.yan}・身 ${sm.per.shen}・情 ${sm.per.qing} 天落子`,[`底牌揭曉 ${sm.cards}/${sm.total}`,`天道失算 ${sm.fooled} 次・研究種子 ${sm.seeds} 顆`,`新局開始：${P.season.name}`])}
+  if(ch)local()}
+function seasonSum(se){const days=[];for(let k=se.a;k<=se.b&&k<=TK();k=shift(k,1))days.push(k);const per={};for(const t of TH)per[t]=days.filter(k=>movesOn(k)[t]).length;
+  return{days:days.length,per,cards:se.cards.filter(c=>c.done).length,total:se.cards.length,fooled:days.reduce((a,k)=>a+(R(k).ctr||[]).length,0),seeds:(S.plan.seeds||[]).filter(x=>x.k>=se.a&&x.k<=se.b).length}}
+function wkHours(wk,from){let h=0;for(const w of weekDays(wk))if(!from||w>=from)for(const x of R(w).ses||[])if(x.k==='s'&&['xue','yan'].includes(thOf(x.id)))h+=(x.b-x.a)/H;const r=S.run;if(r&&r.k==='s'&&weekKey(TK())===wk&&['xue','yan'].includes(thOf(r.id)))h+=(Date.now()-r.a)/H;return h}
+function prophecy(wk){const p=S.plan.wkp||(S.plan.wkp={});if(p[wk])return p[wk];const first=Object.keys(S.days||{}).filter(x=>(R(x).ses||[]).length).sort()[0]||wk;
+  const prev=[1,2,3,4].map(i=>shift(wk,-7*i)).filter(w=>shift(w,6)>=first).map(w=>wkHours(w)),avg=prev.length?prev.reduce((a,b)=>a+b,0)/prev.length:3;
+  const st=S.plan.start,part=st&&st>wk&&st<=shift(wk,6)?Math.round((new Date(shift(wk,6))-new Date(st))/DAYMS)+1:7;
+  for(const k2 of Object.keys(p))if(k2<shift(wk,-70))delete p[k2];
+  return p[wk]=part<7?{h:Math.max(1,Math.round(avg*part/7)),beat:0,from:st,part}:{h:Math.max(3,Math.round(avg)),beat:0,n:prev.length}}
+// ---- 洞府：今日棋局 ----
+let SEEDASK=0,PLRT=0;
+function seedHtml(id){return`<div class="seed"><b>剛剛那段，有沒有可以變成研究問題的東西？</b><div class="muted" style="font-size:12px">一句話就好，種下就算研線落子（可略）</div><form data-seedf="${id}"><input type="text" placeholder="為什麼…？如果…會怎樣？" maxlength="140"><button class="sm main">種下</button><button type="button" class="sm" data-seedno="1">略過</button></form></div>`}
+function renderBoard(){const P=S.plan;if(!P||!P.on){$('board').innerHTML='';return}const k=TK(),o=movesOn(k),n=TH.filter(t=>o[t]).length,se=P.season,di=se?Math.round((new Date(k)-new Date(se.a))/DAYMS)+1:0,len=se?Math.round((new Date(se.b)-new Date(se.a))/DAYMS)+1:0;
+  const js=jieOn(k),fired=new Set((R(k).ctr||[]).map(x=>x.j));
+  $('board').innerHTML=`<div class="board"><div class="bh"><b>今日棋局</b><small>${se?esc(se.name)+`・第 ${di}/${len} 天`:''}・天道失算 ${P.fooled||0}</small></div>
+   <div class="stones">${TH.map(t=>`<button class="stone${o[t]?' on':''}" data-stone="${t}" style="--tc:${THD[t].c}"><i>${THD[t].n}</i><small>${THD[t].full}</small></button>`).join('')}</div>
+   <div class="weave">${n===0?'一子未落・天道正在等你照劇本頹廢':n===1?'已落一子・再一條線就交織（+10）':n===4?'四線合圍 ✦ 今日劇本已被改寫':`${n} 線交織・修為 +${[0,0,10,25][n]}・下一線 +${[0,0,25,50][n]}`}</div>
+   ${js.map(j=>`<div class="tdao${fired.has(j)?' fired':''}"><b>${fired.has(j)?'✓ 伏筆已回收：':'⚡ 天道出招：'}${JIE[j].n}</b><p>預言：${JIE[j].p}</p><p class="ctr">你的反制：${esc(ctrText(j))}</p>${fired.has(j)?'':`<div class="row" style="justify-content:space-between"><small style="color:#c9bb94">完成條件：${JIE[j].done}</small><button class="sm" data-jiedo="${j}">我已反制</button></div>`}</div>`).join('')}
+   ${SEEDASK&&Date.now()-SEEDASK<20*M?seedHtml('b'):''}</div>`;
+  $('seedbox2').innerHTML=SEEDASK&&Date.now()-SEEDASK<20*M?seedHtml('f'):''}
+function renderChain(){const r=S.run,P=S.plan;if(!P||!P.on||!r||r.k!=='s'){$('chainl').innerHTML='';return}const t=thOf(r.id);if(!t){$('chainl').innerHTML='<span>這個計時類別還沒歸屬任何一條線（到「布局」設定）</span>';return}
+  const g=(P.season&&P.season.goals||{})[t];$('chainl').innerHTML=`這一子 → <b>${THD[t].n}線</b>${g?` → 本局：${esc(g)}`:''} → 終局：<b>${esc(P.endTitle)}</b><br>${esc((P.why||{})[t]||THD[t].why)}`}
+// ---- 布局頁 ----
+const getP=(o,path)=>path.split('.').reduce((x,k2)=>x==null?undefined:x[k2],o);
+function setP(o,path,v){const ks=path.split('.');let x=o;for(let i=0;i<ks.length-1;i++)x=x[ks[i]]||(x[ks[i]]={});x[ks[ks.length-1]]=v}
+function renderPlan(){const P=S.plan;if(!P||!P.on)return;const ae=document.activeElement;if(ae&&$('v-plan').contains(ae)&&ae.matches('input,textarea,select'))return;
+  const k=TK(),se=P.season,left=Math.max(0,Math.round((new Date(P.end)-new Date(k))/DAYMS));
+  // 終局 + 交織圖
+  const per={};const sd=se?(()=>{const days=[];for(let x=se.a;x<=k&&x<=se.b;x=shift(x,1))days.push(x);return days})():[];for(const t of TH)per[t]=sd.filter(x=>movesOn(x)[t]).length;
+  const pos={xue:[50,40],yan:[370,40],shen:[50,200],qing:[370,200]};
+  const svg=`<svg viewBox="0 0 420 240">${TH.map(t=>{const[x,y]=pos[t];const dots=Array.from({length:Math.min(28,sd.length||1)},(_,i)=>{const f=(i+1)/((sd.length||1)+1),cx=x+(210-x)*f,cy=y+(120-y)*f;return`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="${i<per[t]?THD[t].c:'none'}" stroke="${THD[t].c}" stroke-width="1" opacity="${i<per[t]?1:.35}"/>`}).join('');
+    return`<path d="M${x} ${y} Q ${(x+210)/2} ${y<120?y+60:y-60} 210 120" fill="none" stroke="${THD[t].c}" stroke-width="2" opacity=".35"/>${dots}<circle cx="${x}" cy="${y}" r="22" fill="${THD[t].c}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Noto Serif TC,serif">${THD[t].n}</text>`}).join('')}<circle cx="210" cy="120" r="34" fill="var(--gold)" opacity=".9"/><text x="210" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#2a2010">終局</text><text x="210" y="133" text-anchor="middle" font-size="11" fill="#2a2010">2027</text></svg>`;
+  $('endg').innerHTML=`<div class="eyebrow">終 局</div><h2><input data-pl="endTitle" value="${esc(P.endTitle)}" style="text-align:center;font:inherit;border:none;background:none;color:inherit;width:100%"></h2><input data-pl="endDesc" value="${esc(P.endDesc)}" class="muted" style="text-align:center;border:none;background:none;width:100%"><p class="muted" style="margin:4px 0">${P.end.replace(/-/g,'/')} 揭牌・還有 ${left} 天</p>${svg}<p class="muted" style="font-size:12px;margin:4px 0 0">每一顆點是本局裡你在那條線落子的一天，四條線最後都收向終局。</p>`;
+  // 本局
+  if(se){const di=Math.round((new Date(k)-new Date(se.a))/DAYMS)+1,len=Math.round((new Date(se.b)-new Date(se.a))/DAYMS)+1;
+    $('seasonp').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">本局：${esc(se.name)}</h2><span class="muted">${se.a.slice(5).replace('-','/')}–${se.b.slice(5).replace('-','/')}・第 ${Math.min(di,len)}/${len} 天</span></div><div class="bar mt"><i style="width:${Math.min(100,di/len*100)}%;background:var(--gold)"></i></div>
+     ${TH.map(t=>`<div class="thr"><span class="tc" style="background:${THD[t].c}">${THD[t].n}</span><div><input data-pl="season.goals.${t}" value="${esc((se.goals||{})[t]||'')}" placeholder="本局${THD[t].full}的目標"><small class="muted">本局已落子 ${per[t]} 天</small></div></div>`).join('')}
+     <h3>底牌</h3><p class="note" style="margin:0">本局埋下的里程碑。達成時點一下翻牌——收網時一次結算。</p>
+     <div class="dcards">${se.cards.map(c=>`<button class="dcard${c.done?' done':''}" data-card="${c.id}" style="--tc:${THD[c.th].c}"><div class="in"><div class="b"><em>${THD[c.th].n}</em><span>${esc(c.t)}</span></div><div class="f"><span>✓ 底牌揭曉</span><span>${esc(c.t)}</span><small>${c.done?c.done.slice(5).replace('-','/'):''}</small></div></div></button>`).join('')}</div>
+     <form class="row mt" id="cardf" style="flex-wrap:nowrap"><select id="cardth" style="width:64px;flex:none">${TH.map(t=>`<option value="${t}">${THD[t].n}</option>`).join('')}</select><input id="cardt" placeholder="新底牌，如：海報投稿" style="min-width:0;flex:1" maxlength="40"><button class="sm" style="flex:none">埋下</button></form>
+     ${P.past.length?`<details class="mt"><summary class="muted" style="cursor:pointer">過去的局（${P.past.length}）</summary>${P.past.map(x=>`<p style="font-size:13px">${esc(x.name)}：學 ${x.per.xue}・研 ${x.per.yan}・身 ${x.per.shen}・情 ${x.per.qing} 天，底牌 ${x.cards}/${x.total}，天道失算 ${x.fooled}</p>`).join('')}</details>`:''}`}
+  // 天道劇本
+  $('jielist').innerHTML=Object.entries(JIE).map(([j,J])=>`<div class="jie"><b>${J.n}</b><p>天道預言：${J.p}</p><textarea data-pl="ctr.${j}" aria-label="${J.n}的反制">${esc(ctrText(j))}</textarea><small class="muted">系統判定反制成功：${J.done}</small></div>`).join('')+`<p class="muted" style="font-size:13px">累計天道失算：<b>${P.fooled||0}</b> 次</p>`;
+  const ex=examDays(),fs=[];for(let i=0;i<7;i++){const x=shift(k,i),js=[];if(!ex.has(x)&&(ex.has(shift(x,-1))||ex.has(shift(x,-2))))js.push('考後劫');if(ex.has(x))js.push('天劫：考試日');if(js.length)fs.push(`<span>${x.slice(5).replace('-','/')}（${WD[new Date(x+'T12:00').getDay()]}）${js.join('、')}</span>`)}
+  $('foresee').innerHTML=fs.length?`<div class="fs">${fs.join('')}</div><p class="muted" style="font-size:12px">考後劫的反制已經埋好，那天一開 app 就會提醒你。</p>`:'<p class="muted" style="font-size:13px">未來七天看不到明顯的劫數。</p>';
+  // 本週布局
+  const wk=weekKey(k),W=(P.week[wk]=P.week[wk]||{});$('weekbox').innerHTML=TH.map(t=>`<div class="thr"><span class="tc" style="background:${THD[t].c}">${THD[t].n}</span><div class="row" style="flex-wrap:nowrap;gap:6px"><input data-pl="week.${wk}.${t}.t" value="${esc((W[t]||{}).t||'')}" placeholder="本週${THD[t].n}線最關鍵的一件事"><button class="sm${(W[t]||{}).done?' main':''}" data-wkdone="${t}">${(W[t]||{}).done?'✓':'完成'}</button></div></div>`).join('');
+  const pr=prophecy(wk),h=wkHours(wk,pr.from);$('prophecy').innerHTML=`<p style="margin:4px 0">天道預言：${pr.from?`開局這 ${pr.part} 天`:'本週'}你只會讀 <b>${pr.h}</b> 小時（學＋研，${pr.from?'依你過去的平均折算':'依你前 '+(pr.n||4)+' 週的平均'}）。</p><div class="bar"><i style="width:${Math.min(100,h/pr.h*100)}%;background:${pr.beat?'var(--jade)':'var(--seal)'}"></i></div><small class="muted">${pr.beat?'✓ 已讓天道失算':`目前 ${h.toFixed(1)} 小時・超過它就是欺騙神明（+100 靈石）`}</small>`;
+  // 種子
+  $('seedlist').innerHTML=[...(P.seeds||[])].sort((a,b)=>(b.star-a.star)||(b.at-a.at)).slice(0,40).map(x=>`<li><div>${x.star?'⭐ ':''}${esc(x.t)}<div class="meta"><span>${x.k.slice(5).replace('-','/')}</span></div></div><div class="ctl"><button class="x" data-sstar="${x.id}" aria-label="標記">${x.star?'★':'☆'}</button><button class="x" data-sdel2="${x.id}" aria-label="刪除">✕</button></div></li>`).join('')||'<li class="muted">還沒有種子。下次讀書時想到「為什麼」就種下來。</li>';
+  // 意義與對應
+  $('whybox').innerHTML=TH.map(t=>`<div class="thr"><span class="tc" style="background:${THD[t].c}">${THD[t].n}</span><textarea data-pl="why.${t}" style="min-height:52px">${esc((P.why||{})[t]||THD[t].why)}</textarea></div>`).join('');
+  $('mapbox').innerHTML=S.subjects.map(sb=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(sb.name)}</span><select data-thmap="${sb.id}"><option value="">不屬於任何線</option>${TH.map(t=>`<option value="${t}"${thOf(sb.id)===t?' selected':''}>${THD[t].n}・${THD[t].full}</option>`).join('')}</select></div>`).join('');
+  // 推播設定
+  const u=S.cfg.gurl?S.cfg.gurl+'&action=pulse':'（先到系統設定連上 Apps Script）';
+  $('pushbox').innerHTML=`<ol style="padding-left:20px;line-height:1.7;font-size:14px"><li>打開「捷徑」→ 下方「自動化」→ 右上「＋」→ 選「特定時間」。</li><li>時間設 <b>21:00</b>、「每天」，下面選「<b>立即執行</b>」（不要選執行前詢問），按「下一步」→「新增空白自動化」。</li><li>加入動作「<b>取得 URL 的內容</b>」，URL 貼上：<span class="shot">${esc(u)}</span><button class="sm mt" data-copyurl="1"${S.cfg.gurl?'':' disabled'}>複製網址</button></li><li>加入動作「<b>如果</b>」：條件選「URL 的內容」「<b>包含</b>」，文字輸入 <b>⚡</b>。</li><li>在「如果」裡面加入「<b>顯示通知</b>」，內容選「URL 的內容」。</li><li>在「顯示通知」下面，貼上你「修仙早晨」捷徑裡<b>打開修仙系統的那個動作</b>（長按那個動作 → 拷貝 → 回來貼上）。</li><li>完成。今天已經落子的話，晚上 9 點什麼都不會發生；還沒的話，你會收到一句天道的挑釁，app 也會自動打開。</li></ol><button class="sm" data-pulsetest="1"${S.cfg.gurl?'':' disabled'}>現在測試一次</button> <span class="muted" id="pulsetest" style="font-size:13px"></span>`}
+// ---- 落子選單 ----
+const SHEET={xue:[['timer','開始計時（學線科目）'],['mv','已經在學線做了一件事（手動落子）']],yan:[['timer','開始計時（研究）'],['seed','種下一顆研究問題種子'],['mv','已經推進了研究或申請（手動落子）']],shen:[['mv','運動了 / 好好吃了一餐 / 散步（手動落子）'],['sleep','去睡覺或午睡']],qing:[['mv:主動關心了一個人','主動關心了一個人'],['mv:高品質相處','高品質相處（不看手機）'],['mv:記下重要的日子','把重要的人的重要日子寫進日曆']]};
+function openSheet(t){const sh=$('sheet');sh.innerHTML=`<h3><span style="color:${THD[t].c}">${THD[t].n}線</span>・落子</h3><p class="muted" style="margin:0 0 4px;font-size:13px">${esc((S.plan.why||{})[t]||THD[t].why)}</p>${SHEET[t].map(([a,l])=>`<button class="sm${a.startsWith('mv')?'':' main'}" data-sh="${t}|${a}">${l}</button>`).join('')}<button class="sm" data-sh="x|x">取消</button>`;sh.hidden=false}
+function doMove(t,note){const k=TK();act(()=>{const d=D(k);(d.mv||(d.mv={}))[t]=1;(d.mvn||(d.mvn=[])).push({t,n:note||'',at:Date.now()})});toast(`${THD[t].n}線落子${note?'：'+esc(note):''}`)}
+function addSeed(txt){const t=(txt||'').trim();if(!t)return false;act(()=>{(S.plan.seeds||(S.plan.seeds=[])).push({id:uid(),k:TK(),at:Date.now(),t,star:0})});SEEDASK=0;popAdd('種下研究種子 🌱','rare');popAdd('+5 悟性・研線落子','xp');sfx('drop');return true}
+
+// ================= 雷劫倒數（考試＝天劫） =================
+const isExam=g=>g.cat==='考試'||/考|exam|quiz|test/i.test(g.title||'');
+const BOLT='<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>';
+function trDone(t){let h=0;const studyIds=new Set(S.subjects.filter(x=>x.study!==false).map(x=>x.id)),endK=dk(new Date(t.due).getTime());for(const[w,d]of Object.entries(S.days))if(w>=t.start&&w<=endK)for(const x of d.ses||[])if(x.k==='s'&&studyIds.has(x.id))h+=(x.b-x.a)/H;const r=S.run;if(r&&r.k==='s'&&studyIds.has(r.id))h+=(Date.now()-r.a)/H;return h}
+function syncLtrib(){const L=S.ltrib||(S.ltrib={});let ch=0;for(const g of allGoals().filter(isExam)){const d=dleft(g.due);if(d<0||d>21||L[g.id])continue;L[g.id]={id:g.id,title:g.title,due:g.due,start:TK(),needH:Math.max(6,Math.min(45,d*2)),seen:0,res:''};ch=1}return ch}
+function renderLtrib(){const L=S.ltrib||{},act0=Object.values(L).filter(t=>!t.res).sort((a,b)=>new Date(a.due)-new Date(b.due)).slice(0,2);
+  $('ltribbox').innerHTML=act0.map(t=>{const d=dleft(t.due),past=new Date(t.due).getTime()<Date.now(),h=trDone(t),n=Math.min(9,Math.floor(h/t.needH*9)),per=t.needH/9;
+    if(n>t.seen){const gain=n-t.seen;t.seen=n;local();if(gain&&rewardTap!==undefined)setTimeout(()=>{popAdd(`⚡ 擊碎劫雷 ×${gain}！`,'epic');popAdd(`剩 ${9-n} 道`,'rare');haptic(2);sfx('gong')},400);if(n===9&&!t.nine){t.nine=1;S.extraStones=(S.extraStones||0)+100;local();setTimeout(()=>rewardCard('九雷盡碎',['考前護體靈光圓滿','靈石 +100']),1200)}}
+    return`<div class="ltrib"><h3>⚡ 雷劫・${esc(t.title)}</h3><small>${past?'天劫已降，渡過了嗎？':d===0?'今日渡劫！':`D-${d}`}・護體靈光 ${h.toFixed(1)} / ${t.needH} 小時・每 ${per.toFixed(1)} 小時擊碎一道</small>
+      <div class="bolts">${Array.from({length:9},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'x':''}">${BOLT}</svg>`).join('')}</div>
+      <div class="row" style="justify-content:space-between;gap:8px"><small>${n>=9?'九道劫雷盡碎，安心應考':`已碎 ${n} 道，還差 ${(Math.max(0,(n+1)*per-h)).toFixed(1)} 小時碎下一道`}</small>${past?`<span class="row" style="gap:6px"><button class="sm" data-trres="${esc(t.id)}|pass">渡劫成功</button><button class="sm" data-trres="${esc(t.id)}|fail" style="background:#ffffff22;color:#fff">沒過</button></span>`:`<button class="sm" data-trneed="${esc(t.id)}">調整目標</button>`}</div></div>`}).join('')}
+// ================= 道心之源 =================
+function dsrcList(){const o={},T=TK();for(let i=0;i<30;i++)for(const x of R(shift(T,-i)).mood||[])for(const t of x.tags||[]){(o[t]||(o[t]=[])).push(x.p)}
+  return Object.entries(o).filter(e=>e[1].length>=2).map(([t,a])=>[t,a.reduce((x,y)=>x+y,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1])}
+function renderDsrc(){const L=dsrcList();$('dsrc').innerHTML=L.length?`<div class="dsrc">${L.slice(0,6).map(([t,v,n],i)=>`<div><b>${i<3?['一','二','三'][i]+'・':''}${esc(t)}</b><div class="bar"><i style="width:${Math.max(4,(v+5)/10*100)}%;background:${v>=0?'var(--jade)':'#4a7fc1'}"></i></div><span class="muted">${v>0?'+':''}${v.toFixed(1)}</span></div>`).join('')}</div>`:'<p class="muted" style="font-size:13px">記心境時多選幾個標籤，累積兩次以上就會出現。</p>'}
+function heartTrigger(q){if(q!=='r'&&q!=='b')return;const k=TK();if(S.heart&&S.heart.day===k)return;const L=dsrcList().filter(x=>x[1]>0),tag=(L[0]||['運動'])[0];S.heart={day:k,tag,q,at:Date.now(),due:Date.now()+3*H,done:0};
+  setTimeout(()=>rewardCard('道心蒙塵',[`系統任務：去做【${esc(tag)}】30 分鐘`,'3 小時內回來領取淨化','獎勵：機緣令 +1'],'rare'),500)}
+function renderHeart(){const h=S.heart,b=$('heartbox');if(!h||h.day!==TK()||h.done){b.innerHTML='';return}const now=Date.now(),ready=now-h.at>=30*M,late=now>h.due;
+  b.innerHTML=`<div class="heart"><b>道心蒙塵</b>：去做【${esc(h.tag)}】30 分鐘，淨化心境。<div class="row mt" style="justify-content:space-between"><small class="muted">${late?'時限已過':`剩 ${fm((h.due-now)/M)}`}</small>${late?'':`<button class="sm${ready?' main':''}" data-heart="1"${ready?'':' disabled'}>${ready?'我做完了，淨化':`${Math.ceil((30*M-(now-h.at))/M)} 分後可領`}</button>`}</div></div>`}
+// ================= 帳本鑑寶 =================
+function ruleCat(t){const R0=S.life.mrules||{};for(const[k2,v]of Object.entries(R0))if(k2&&t.includes(k2)&&S.life.cats.includes(v))return v;return null}
+function renderJd(){const L=[];for(const[w,d]of Object.entries(S.days))for(const x of d.spend||[])if(x.cat==='其他'&&!x.inc&&!x.jd)L.push([w,x]);L.sort((a,b)=>b[1].t-a[1].t);
+  $('jdbox').innerHTML=L.length?`<div class="jd"><b>未鑑定之物（${L.length}）</b><span class="muted" style="font-size:12px">・選對分類＝鑑定，每件 +5 靈石，同一商家會記住</span><ul class="ed">${L.slice(0,8).map(([w,x])=>`<li><div><b>${money(x.amt)}</b> <span class="muted">${esc(x.note||'')}・${w.slice(5)}</span></div><div class="row" style="gap:6px"><select data-jdc="${x.id}">${S.life.cats.filter(c=>c!=='其他').map(c=>`<option${c===(ruleCat(x.note||'')||guessCat(x.note||''))?' selected':''}>${esc(c)}</option>`).join('')}</select><button class="sm main" data-jd="${w}|${x.id}">鑑定</button><button class="x" data-jdok="${w}|${x.id}" title="確實是其他">✓</button></div></li>`).join('')}</ul></div>`:''}
+// ================= 拍賣會、洞府 =================
+const AUCPOOL=[['sleepin','睡到自然醒券','reward','moon'],['cheat','放縱餐券','reward','bowl'],['xm','免罰金牌（續命符）','xm','bell'],['xp30','今日修為 +30%','buff','flame'],['tk2','機緣令 ×2','ticket','star'],['spin3','免費抽獎 ×3','spin','wheel'],['charm','隨機符咒','charm','scroll'],['pill','神品丹藥','pill','cauldron']];
+function aucOpen(){const n=new Date(),dw=n.getDay(),h=n.getHours();return(dw===1||dw===4)&&h>=19}
+function nextAuc(){const n=new Date();for(let i=0;i<8;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i,19);if((d.getDay()===1||d.getDay()===4)&&d>n)return d}}
+function aucToday(v){const k=dkey(new Date());if(S.auc[k])return S.auc[k];const h=hash(k+(S.cfg.seed||'')),pool=[...AUCPOOL],items=[];let x=h;while(items.length<3){const i=x%pool.length;const it=pool.splice(i,1)[0];const f=.2+((x>>3)%21)/100;items.push({id:it[0],price:Math.max(80,Math.round(v.stones*f/10)*10)});x=Math.floor(x/5)+17}
+  for(const k2 of Object.keys(S.auc))if(k2<shift(k,-14))delete S.auc[k2];return S.auc[k]={items,bought:{}}}
+function aucGrant(id,k){const d=D(k);if(id==='sleepin'||id==='cheat'){S.bag.push({id:uid(),kind:'reward',name:AUCPOOL.find(x=>x[0]===id)[1],at:Date.now(),used:''})}
+  else if(id==='xm'){S.charms.push({id:uid(),def:'xm',v:(AFXM.xm.v||[1])[0]})}else if(id==='xp30'){S.active.push({id:uid(),def:'q_all',n:'拍賣：今日修為',v:30,a:k,b:shift(k,1)});syncFx()}
+  else if(id==='tk2')S.bonusTickets=(S.bonusTickets||0)+2;else if(id==='spin3')S.freeSpins=(S.freeSpins||0)+3;else if(id==='charm')S.charms.push(rollAfx(true));
+  else if(id==='pill'){const pl=[...S.pills].sort((a,b)=>b.r-a.r)[0];if(pl)S.bag.push({id:uid(),kind:'pill',pid:pl.id,name:pl.n,real:pl.real,r:pl.r,at:Date.now(),used:''})}}
+function renderAuc(v){const op=aucOpen();if(!op){const n=nextAuc();$('auc').innerHTML=`<p class="muted">下一場：${n.getMonth()+1}/${n.getDate()}（${WD[n.getDay()]}）晚上 7 點，還有 ${fm((n-Date.now())/M)}</p>`}
+  else{const A=aucToday(v),end=new Date();end.setHours(24,0,0,0);$('auc').innerHTML=`<p style="margin:0 0 6px"><b style="color:var(--seal)">拍賣進行中</b> <span class="muted">・剩 ${fm((end-Date.now())/M)}</span></p><div class="auc">${A.items.map(it=>{const P=AUCPOOL.find(x=>x[0]===it.id);const got=A.bought[it.id];return`<div class="auci">${ico(P[3])}<div><b>${P[1]}</b><small>${got?'已得標':'起標價'} ${it.price} 靈石</small></div>${got?'<span class="chip on">已得標</span>':`<button class="sm main" data-auc="${it.id}"${v.stones<it.price?' disabled':''}>出價</button>`}</div>`}).join('')}</div>`}
+  const lv=S.dongfu||0,cost=300*Math.pow(2,lv);$('dongfu').innerHTML=`<div class="dfx"><span class="lv">Lv${lv}</span><div style="flex:1"><b>修為加成 +${lv*2}%</b><small class="muted" style="display:block">升到 Lv${lv+1}：${cost} 靈石，加成變 +${(lv+1)*2}%</small></div><button class="sm main" data-dongfu="1"${v.stones<cost?' disabled':''}>升級</button></div>`}
 // ---------- 生活紀錄 ----------
 let DROPQ=null,LDAY=null,MSEL=null,MW=null,MT=[];const LD=()=>LDAY&&LDAY<TK()?LDAY:TK();
 const lifeXp=d=>{const ms=Math.min(3,(d.mood||[]).length),sl=['b','l','d','s'].filter(x=>((d.meal||{})[x]||[]).length).length,full=['b','l','d'].every(x=>((d.meal||{})[x]||[]).length);return{mind:ms*5,vital:sl*4+(full?10:0),wis:Math.min(3,(d.spend||[]).length)*3}};
@@ -1642,7 +1922,7 @@ function renderLife(){const k=LD(),d=R(k),L=S.life;if(!$('privpanel').contains(d
   const cur=$('spcat').value;$('spcat').innerHTML=L.cats.map(c=>`<option>${esc(c)}</option>`).join('')+'<option>收入</option>';if(cur)$('spcat').value=cur;
   $('splist').innerHTML=(d.spend||[]).map(x=>`<li><div><b class="${x.inc?'up':''}">${x.inc?'+':''}${money(x.amt)}</b> ${esc(x.cat)}${x.note?` <span class="muted">${esc(x.note)}</span>`:''}<div class="meta"><span>${{g:'Gmail',meal:'三餐',m:'手動'}[x.src]||'手動'}</span></div></div><div class="ctl"><button class="x" data-spdel="${x.id}" aria-label="刪除">✕</button></div></li>`).join('')||'<li class="muted">這天還沒記帳。</li>';
   $('gmnote').textContent=S.cfg.gurl?(L.inbox.length?`有 ${L.inbox.length} 筆待確認。確認金額和分類後按「記入」，重複或不是消費的按「忽略」。`:`沒有待確認的扣款${L.gmAt?'（'+new Date(L.gmAt).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+' 讀取）':''}。同步時會自動讀近 14 天的消費通知信。`):'連上 Apps Script 後會自動讀取 Gmail 裡的刷卡／扣款通知。';
-  $('gminbox').innerHTML=L.inbox.slice(0,20).map(x=>`<li style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(x.subj)}</b><div class="meta"><span>${esc(x.from)}</span><span>${new Date(x.t).toLocaleDateString('zh-TW')}</span></div><div class="muted" style="font-size:12px">${esc(x.snip)}</div></div><div class="row" style="gap:6px"><input type="number" data-gamt="${esc(x.id)}" value="${x.amt||''}" placeholder="金額" style="max-width:100px" inputmode="decimal"><select data-gcat="${esc(x.id)}">${L.cats.map(c=>`<option${c===guessCat(x.subj+' '+x.from+' '+x.snip)?' selected':''}>${esc(c)}</option>`).join('')}</select><button class="sm main" data-gok="${esc(x.id)}">記入</button><button class="sm" data-gno="${esc(x.id)}">忽略</button></div></li>`).join('');
+  $('gminbox').innerHTML=L.inbox.slice(0,20).map(x=>`<li style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(x.subj)}</b><div class="meta"><span>${esc(x.from)}</span><span>${new Date(x.t).toLocaleDateString('zh-TW')}</span></div><div class="muted" style="font-size:12px">${esc(x.snip)}</div></div><div class="row" style="gap:6px"><input type="number" data-gamt="${esc(x.id)}" value="${x.amt||''}" placeholder="金額" style="max-width:100px" inputmode="decimal"><select data-gcat="${esc(x.id)}">${L.cats.map(c=>`<option${c===(ruleCat(x.from||'')||guessCat(x.subj+' '+x.from+' '+x.snip))?' selected':''}>${esc(c)}</option>`).join('')}</select><button class="sm main" data-gok="${esc(x.id)}">記入</button><button class="sm" data-gno="${esc(x.id)}">忽略</button></div></li>`).join('');
   if(document.activeElement!==$('gmq'))$('gmq').value=L.mq||'';
   $('catlib').innerHTML=L.cats.map(c=>`<button data-catdel="${esc(c)}" title="刪除">${esc(c)} ✕</button>`).join('');
   const T=TK(),wk=weekDays(T),pw=wk.map(w=>shift(w,-7)),sum=ks=>ks.reduce((a,w)=>a+spendOn(w).o,0),mon=T.slice(0,7),byC={};let mt=0;
@@ -1690,6 +1970,7 @@ function dataText(n,title){const T=TK(),ks=Array.from({length:n},(_,i)=>shift(T,
     parts.push('任務完成率 '+(r==null?'—':Math.round(r*100)+'%'),'修為 '+dayXp(k),'計時 '+(sesMs(k,'s')/H).toFixed(1)+'時');
     if(z)parts.push(`睡 ${z.h.toFixed(1)}時（${z.bs}–${z.ws}）`);const dp=(d.deeps||[]).filter(x=>x.done).length;if(dp)parts.push('閉關 '+dp+' 次');
     const db=debuffs(k);if(db.length)parts.push('心魔 '+db.map(x=>(DB[x]||{}).n||x).join('/'));
+    if(S.plan&&S.plan.on&&k>=S.plan.start){const o=movesOn(k),th=TH.filter(t=>o[t]).map(t=>THD[t].n).join('');parts.push('落子 '+(th||'無'));const js=jieOn(k);if(js.length)parts.push('天道出招 '+js.map(j=>JIE[j].n+((R(k).ctr||[]).some(x=>x.j===j)?'(已反制)':'')).join('/'))}
     if((d.mood||[]).length)parts.push('心境：'+d.mood.map(x=>`${hm(new Date(x.t))} ${MQ[x.q].n}・${x.w}${(x.tags||[]).length?'('+scrub(x.tags.join('/'))+')':''}${pt(x.note)?'「'+pt(x.note)+'」':''}`).join('；'));
     const m=d.meal||{};const mm=Object.entries(SLOT).filter(([s2])=>(m[s2]||[]).length).map(([s2,nn])=>nn+' '+m[s2].map(x=>scrub(x.n)+'('+FCAT[x.c][0]+')').join('、'));if(mm.length)parts.push('三餐：'+mm.join('；'));
     if(ss.o||ss.i)parts.push(`支出 ${money(ss.o)}${ss.i?'、收入 '+money(ss.i):''}（${(d.spend||[]).map(x=>scrub(x.cat)+' '+x.amt).join('、')}）`);
@@ -1762,8 +2043,11 @@ function snapData(v){const k=TK(),last=Array.from({length:7},(_,i)=>shift(k,-i))
     days:k14.map(w=>{const z=sleepOf(w),r=rateOn(w);return[w.slice(5),Math.round((r||0)*100),dayXp(w),+(sesMs(w,'s')/H).toFixed(1),z?+z.h.toFixed(1):null,(R(w).deeps||[]).filter(x=>x.done).length,debuffs(w).join('/')]}),
     tasks:activeOn(k).length,paused:S.tasks.length-activeOn(k).length,eq:(S.equip||[]).length,afx:(S.afx||[]).length,ch:(S.charms||[]).length,tk:tickets(v).left,bag:(S.bag||[]).filter(x=>!x.used).length,
     qy:(S.qy[k]||{}).ev||'',sect:(()=>{const W=sectOf(weekKey(k));return W.qs.map(q=>q.id+':'+Math.round(sectProg(q,weekKey(k)))+'/'+q.n).join(',')})(),
-    gf:Object.entries(catHours()).map(([id,h])=>scrub((S.subjects.find(x=>x.id===id)||{}).name||'?')+':'+Math.round(h)).join(','),
-    use:S.usage[shift(k,-1)]||{},useToday:S.usage[k]||{},err:(S.errs||[]).slice(-3).map(e=>scrub(e.m)),cal:!!S.raw,sc:!!S.cfg.useSC}}
+    gf:Object.entries(catHours()).map(([id,h])=>scrub((S.subjects.find(x=>x.id===id)||{}).name||'已刪除類別')+':'+Math.round(h)).join(','),
+    useY:S.usage[shift(k,-1)]||{},useToday:S.usage[k]||{},use7:(()=>{const o={};for(let i=0;i<7;i++)for(const[a,b]of Object.entries(S.usage[shift(k,-i)]||{}))o[a]=(o[a]||0)+b;return o})(),
+    deeps:k14.slice(0,7).flatMap(w=>(R(w).deeps||[]).map(x=>[w.slice(5),hm(new Date(x.a)),x.min,Math.round((x.b-x.a)/M),x.done?1:0,x.why||''])),
+    plan:S.plan&&S.plan.on?{season:S.plan.season?{n:S.plan.season.n,a:S.plan.season.a,b:S.plan.season.b,cards:S.plan.season.cards.filter(c=>c.done).length+'/'+S.plan.season.cards.length}:null,fooled:S.plan.fooled||0,seeds:(S.plan.seeds||[]).length,days:k14.map(w=>{const o=movesOn(w);return[w.slice(5),TH.filter(t=>o[t]).map(t=>THD[t].n).join(''),jieOn(w).map(j=>JIE[j].n).join('/'),(R(w).ctr||[]).map(x=>JIE[x.j].n).join('/')]}),wk:(()=>{const wk=weekKey(k),p=prophecy(wk);return{pro:p.h,h:+wkHours(wk,p.from).toFixed(1),beat:p.beat,set:TH.filter(t=>((S.plan.week[wk]||{})[t]||{}).t).length,done:TH.filter(t=>((S.plan.week[wk]||{})[t]||{}).done).length}})()}:null,
+    ltrib:Object.values(S.ltrib||{}).map(t=>({d:dleft(t.due),need:t.needH,done:+trDone(t).toFixed(1),res:t.res||''})),err:(S.errs||[]).slice(-3).map(e=>scrub(e.m)),cal:!!S.raw,sc:!!S.cfg.useSC}}
 function gasPost(params,body){const u=S.cfg.gurl;return fetch(u+(u.includes('?')?'&':'?')+new URLSearchParams(params).toString()+'&t='+Date.now(),{method:'POST',body,cache:'no-store'}).then(r=>r.text()).then(t=>{try{return JSON.parse(t)}catch{return{error:/doPost/.test(t)?'unknown action':/授權|authoriz|permission/i.test(t)?'DriveApp permission':'中樞回傳了非預期內容（可能還沒重新部署）'}}})}
 function snapMsg(o){if(!o)return'沒有回應';if(o.ok)return'';if(o.error==='unauthorized')return'token 不對';if(o.error==='unknown action'||(!o.error&&!o.ok))return'中樞還是舊版：貼上新 Code.gs 後要「管理部署 → 編輯 → 新版本 → 部署」';if(/DriveApp|權限|permission|authoriz/i.test(o.error))return'雲端硬碟還沒授權：在 Apps Script 選 authorizeDrive 按「執行」並允許';return String(o.error).slice(0,120)}
 function maybeSnap(force){if(!S.cfg.gurl)return Promise.resolve();const k=TK();if(!force&&S.cfg.lastSnap===k+':'+new Date().getHours())return Promise.resolve();const v=derive();
@@ -1873,8 +2157,8 @@ function startDeep(min,task){use('deep');min=Math.max(5,Math.min(240,+min||50));
   task=(task||'').trim()||((D(TK()).big3.find(x=>x.t&&!x.d)||{}).t)||nextGoal()||'深度工作';
   act(()=>{if(S.run)stopRaw();S.brk=null;S.run={k:'s',id:subj,a:now,deep:1};S.deep={start:now,end:now+min*M,min,task};toast(`叮！閉關 <b>${min}</b> 分鐘：${esc(task)}`,1)});
   gas({action:'deep',min,task,src:'app'}).catch(()=>{});runSC('修仙閉關',min)}
-function finishDeep(done){const dp=S.deep;if(!dp)return;const end=done?dp.end:Date.now();
-  act(()=>{if(S.run&&S.run.deep)stopRaw(end);const d=D(dk(dp.start));const x2=done&&S.deep2>0?1:0;if(x2)S.deep2--;(d.deeps||(d.deeps=[])).push({a:dp.start,b:end,min:dp.min,task:dp.task,done:done?1:0,x2});S.deep=null});
+let DEEPWHY='';function finishDeep(done){const dp=S.deep;if(!dp)return;const end=done?dp.end:Date.now();
+  act(()=>{if(S.run&&S.run.deep)stopRaw(end);const d=D(dk(dp.start));const x2=done&&S.deep2>0?1:0;if(x2)S.deep2--;(d.deeps||(d.deeps=[])).push({a:dp.start,b:end,min:dp.min,task:dp.task,done:done?1:0,x2,why:done?'time':(DEEPWHY||'early')});DEEPWHY='';S.deep=null});
   toast(done?`叮！出關成功，閉關 ${dp.min} 分鐘，心境 <b>+20</b>`:'提前出關，這段時間仍有記錄。',1);
   gas({action:'deep',state:'off'}).catch(()=>{});if(!done)runSC('修仙出關')}
 function syncDeep(){const g=S.raw&&S.raw.deep,now=Date.now();if(!g||!g.end||g.end<=now)return;
@@ -2277,7 +2561,7 @@ $('v-life').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(ds.fdel)act(()=>{S.life.foods=S.life.foods.filter(x=>x.id!==ds.fdel)});
   else if(ds.spdel)act(()=>{const d=D(k),x=(d.spend||[]).find(y=>y.id===ds.spdel);d.spend=d.spend.filter(y=>y.id!==ds.spdel);if(x&&x.src==='meal'&&d.meal)for(const sl in d.meal)for(const it of d.meal[sl])if(it.sid===x.id)delete it.sid;if(x&&x.mid)delete S.life.seen[x.mid]});
   else if(ds.gok){const it=S.life.inbox.find(x=>x.id===ds.gok),amt=+document.querySelector(`[data-gamt="${CSS.escape(ds.gok)}"]`).value,cat=document.querySelector(`[data-gcat="${CSS.escape(ds.gok)}"]`).value;if(!it||!(amt>0)){toast('先填金額');return}
-    act(()=>{addSpend(dk(it.t),{t:it.t,amt,cat,note:(it.from||'').slice(0,20),src:'g',mid:it.id});S.life.seen[it.id]=1;S.life.inbox=S.life.inbox.filter(x=>x.id!==it.id);use('spend');snapSoon();showDrop(logDrop('spend'));toast(`已記入 ${money(amt)}（${esc(cat)}）`)})}
+    act(()=>{if(cat!=='其他'&&it.from)S.life.mrules[(it.from||'').slice(0,20)]=cat;addSpend(dk(it.t),{t:it.t,amt,cat,note:(it.from||'').slice(0,20),src:'g',mid:it.id});S.life.seen[it.id]=1;S.life.inbox=S.life.inbox.filter(x=>x.id!==it.id);use('spend');snapSoon();showDrop(logDrop('spend'));toast(`已記入 ${money(amt)}（${esc(cat)}）`)})}
   else if(ds.gno)act(()=>{S.life.seen[ds.gno]=1;S.life.inbox=S.life.inbox.filter(x=>x.id!==ds.gno)});
   else if(ds.catdel){if(S.life.cats.length<=1)return;act(()=>{S.life.cats=S.life.cats.filter(x=>x!==ds.catdel)})}});
 $('ldprev').onclick=()=>{LDAY=shift(LD(),-1);renderLife()};$('ldnext').onclick=()=>{LDAY=LD()<TK()?shift(LD(),1):null;renderLife()};$('ldtoday').onclick=()=>{LDAY=null;renderLife()};
@@ -2285,7 +2569,7 @@ $('privsave').onclick=()=>{act(()=>{S.cfg.privText=$('privText').checked;S.cfg.p
 $('privpanel').addEventListener('toggle',()=>{try{$('privprev').textContent=dataText(3)}catch{}},true);
 $('lcopy').onclick=()=>{use('copyClaude');copyClaude(dataText(7))};
 $('wrcopy').onclick=()=>{use('copyClaude');const wk=weekKey(TK());copyClaude(dataText(14,`以下是我「修仙系統」近 14 天的紀錄（本週從 ${wk} 開始）。請幫我寫一份週報：本週 vs 上週的變化、作息／情緒／飲食／花費／讀書之間的關聯、我的自評和數據哪裡不一致、下週最該調整的 3 件事。`))};
-$('msave').onclick=()=>{if(!MSEL||MW===null)return;const k=LD(),ep=mqEP(MSEL,MW),w=MQ[MSEL].w[MW];act(()=>{const d=D(k);(d.mood||(d.mood=[])).push({id:uid(),t:ldT(),q:MSEL,w,e:ep.e,p:ep.p,tags:[...MT],note:$('mnote').value.trim()});use('mood');snapSoon();DROPQ=logDrop('mood');checkLogMs()});showDrop(DROPQ);toast(`記下心境：<b>${esc(w)}</b>`);MSEL=null;MW=null;MT=[];$('mnote').value='';renderLife()};
+$('msave').onclick=()=>{if(!MSEL||MW===null)return;const k=LD(),ep=mqEP(MSEL,MW),w=MQ[MSEL].w[MW];act(()=>{const d=D(k);(d.mood||(d.mood=[])).push({id:uid(),t:ldT(),q:MSEL,w,e:ep.e,p:ep.p,tags:[...MT],note:$('mnote').value.trim()});use('mood');snapSoon();DROPQ=logDrop('mood');checkLogMs();heartTrigger(MSEL)});showDrop(DROPQ);toast(`記下心境：<b>${esc(w)}</b>`);MSEL=null;MW=null;MT=[];$('mnote').value='';renderLife()};
 $('mtagf').onsubmit=e=>{e.preventDefault();const t=$('mtagn').value.trim();if(!t)return;act(()=>{if(!S.life.tags.includes(t))S.life.tags.push(t)});if(!MT.includes(t))MT.push(t);$('mtagn').value='';renderLife()};
 $('mfood').oninput=()=>{const f=S.life.foods.find(x=>x.n===$('mfood').value.trim());if(f)$('mcat').value=f.c};
 $('mealf').onsubmit=e=>{e.preventDefault();const n=$('mfood').value.trim(),sl=$('mslot').value,c=$('mcat').value,amt=Math.max(0,+$('mamt').value||0),k=LD();if(!n)return;
@@ -2313,6 +2597,43 @@ $('csfx').onchange=()=>{act(()=>{S.cfg.sfx=$('csfx').checked})};$('chap').onchan
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;const old=S.cfg.hapMode;if(b.dataset.hz!=='embed'){S.cfg.hapMode=b.dataset.hz;hzOnce();S.cfg.hapMode=old}$('hzres').innerHTML=`剛剛測了 ${b.textContent}。如果這個有震動，按 <button class="sm main" data-hzset="${b.dataset.hz}">用這個方式</button>`});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hzset]');if(!b)return;act(()=>{S.cfg.hapMode=b.dataset.hzset;S.cfg.hap=true});toast('震動方式已設定');haptic(1)});
 $('ctestfx').onclick=()=>{const r=$('ctestfx').getBoundingClientRect();floatTxt('+88 修為','xp',r.left+r.width/2,r.top);burst(r.left+r.width/2,r.top,16,'#2fbf85');sfx('chest');haptic(2)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset,k=TK();
+  if(ds.trres){const[id,r]=ds.trres.split('|'),t=S.ltrib[id];if(!t)return;act(()=>{t.res=r;if(r==='pass'){S.extraStones=(S.extraStones||0)+300;S.bonusTickets=(S.bonusTickets||0)+2;S.badges.push(`渡「${t.title}」劫`)}else{S.bonusTickets=(S.bonusTickets||0)+1}});
+    if(r==='pass'){const o=document.createElement('div');o.className='bt';o.innerHTML=`<div class="btrays"></div><div class="btin"><small>渡 劫 成 功</small><b>${esc(t.title.slice(0,6))}</b><em>獲得稱號【渡「${esc(t.title)}」劫】</em><span style="font-size:18px">靈石 +300・機緣令 +2</span><p>點一下繼續</p></div>`;document.body.append(o);sfx('gong');haptic(3);o.onclick=()=>o.remove()}
+    else rewardCard('劫後餘生',['這次沒過不代表道途斷絕','機緣令 +1','下一道天劫，從今天開始積累護體靈光']);return}
+  if(ds.trneed){const t=S.ltrib[ds.trneed];const v=prompt(`「${t.title}」考前目標要讀幾小時？`,t.needH);const n=Math.round(+v);if(n>=1&&n<=200)act(()=>{t.needH=n;t.seen=Math.min(9,Math.floor(trDone(t)/n*9))});return}
+  if(ds.heart){act(()=>{S.heart.done=1;S.bonusTickets=(S.bonusTickets||0)+1});rewardCard('道心淨化',['機緣令 +1',`你的道心之源：${esc(S.heart.tag)}`]);return}
+  if(ds.jd||ds.jdok){const[w,id]=(ds.jd||ds.jdok).split('|'),x=(D(w).spend||[]).find(y=>y.id===id);if(!x)return;
+    if(ds.jdok){act(()=>{x.jd=1});return}const cat=document.querySelector(`[data-jdc="${CSS.escape(id)}"]`).value;
+    act(()=>{x.cat=cat;x.jd=1;if(x.note)S.life.mrules[x.note]=cat;S.extraStones=(S.extraStones||0)+5;S.life.jd=(S.life.jd||0)+1;if(S.life.jd===10&&!S.badges.includes('慧眼'))S.badges.push('慧眼')});
+    popAdd(`鑑定完成：${esc(cat)}`,'done');popAdd('+5 靈石','st');sfx('coin');if(S.life.jd===10)setTimeout(()=>rewardCard('獲得稱號【慧眼】',['已鑑定 10 件未知之物','同一商家之後會自動分類']),900);return}
+  if(ds.auc){const v=derive(),A=aucToday(v),it=A.items.find(x=>x.id===ds.auc);if(!it||A.bought[it.id]||v.stones<it.price)return;
+    act(()=>{D(k).buy.push({n:'拍賣：'+AUCPOOL.find(x=>x[0]===it.id)[1],c:it.price});A.bought[it.id]=1;aucGrant(it.id,k);use('auction')});rewardCard('落槌！得標',[AUCPOOL.find(x=>x[0]===it.id)[1],`花費 ${it.price} 靈石`]);return}
+  if(ds.dongfu){const v=derive(),lv=S.dongfu||0,cost=300*Math.pow(2,lv);if(v.stones<cost)return;act(()=>{D(k).buy.push({n:`洞府升級 Lv${lv+1}`,c:cost});S.dongfu=lv+1;syncFx();use('dongfu')});
+    const o=document.createElement('div');o.className='bt';o.innerHTML=`<div class="btrays"></div><div class="btin"><small>洞 府 擴 建</small><b>Lv${lv+1}</b><span>修為 +${(lv+1)*2}%</span><p>點一下繼續</p></div>`;document.body.append(o);sfx('gong');haptic(3);o.onclick=()=>o.remove();return}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(ds.stone){const t=ds.stone;if(movesOn(TK())[t]&&!(R(TK()).mv||{})[t]){toast(`${THD[t].n}線今天已經落子（自動偵測）`);return}openSheet(t);return}
+  if(ds.sh){const[t,a]=ds.sh.split('|');$('sheet').hidden=true;if(t==='x')return;
+    if(a==='timer'){const sb=S.subjects.find(x=>thOf(x.id)===t);if(sb){start('s',sb.id);location.hash='#focus'}else{location.hash='#plan';toast('先在「布局」把一個計時類別歸到這條線')}}
+    else if(a==='seed'){const v=prompt('研究問題種子：讀到什麼讓你想問「為什麼」？');if(v)addSeed(v)}
+    else if(a==='sleep'){location.hash='#focus'}
+    else doMove(t,a.startsWith('mv:')?a.slice(3):'');return}
+  if(ds.jiedo){const j=ds.jiedo,k=TK();act(()=>{const d=D(k);if((d.ctr||[]).some(x=>x.j===j))return;(d.ctr||(d.ctr=[])).push({j,at:Date.now(),man:1});S.plan.fooled=(S.plan.fooled||0)+1});bigReveal('伏 筆 回 收',JIE[j].n+'・破',`天道預言：「${JIE[j].p}」`,[`你的反制：${esc(ctrText(j))}`,'天道失算 +1・修為 +30']);return}
+  if(ds.seedno){SEEDASK=0;render();return}
+  if(ds.card){const se=S.plan.season,c=se&&se.cards.find(x=>x.id===ds.card);if(!c)return;if(c.done){if(confirm('把這張底牌蓋回去？'))act(()=>{c.done=''});return}
+    act(()=>{c.done=TK();S.extraStones=(S.extraStones||0)+50});setTimeout(()=>bigReveal('底 牌 揭 曉',THD[c.th].n+'線',esc(c.t),['靈石 +50']),650);return}
+  if(ds.wkdone){const wk=weekKey(TK()),t=ds.wkdone;act(()=>{const W=S.plan.week[wk]||(S.plan.week[wk]={});W[t]=W[t]||{};W[t].done=W[t].done?0:1;if(W[t].done){const d=D(TK());(d.mv||(d.mv={}))[t]=1}});return}
+  if(ds.sstar){act(()=>{const x=S.plan.seeds.find(y=>y.id===ds.sstar);if(x)x.star=x.star?0:1});return}
+  if(ds.sdel2){act(()=>{S.plan.seeds=S.plan.seeds.filter(y=>y.id!==ds.sdel2)});return}
+  if(ds.copyurl){const u=S.cfg.gurl+'&action=pulse';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('已複製'),()=>{fallbackCopy(u);toast('已複製')});return}
+  if(ds.pulsetest){$('pulsetest').textContent='查詢中…';fetch(S.cfg.gurl+'&action=pulse&t='+Date.now()).then(r=>r.text()).then(t=>{$('pulsetest').textContent='中樞回覆：'+t.slice(0,80)}).catch(()=>{$('pulsetest').textContent='連不到中樞（記得更新 Code.gs 並重新部署）'});return}
+});
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('[data-seedf]')){e.preventDefault();addSeed(f.querySelector('input').value);render()}
+  else if(f.id==='seedf'){e.preventDefault();if(addSeed($('seedin2').value))$('seedin2').value='';render()}
+  else if(f.id==='cardf'){e.preventDefault();const t=$('cardt').value.trim();if(!t)return;act(()=>{S.plan.season.cards.push({id:uid(),th:$('cardth').value,t,done:''})});toast('底牌已埋下')}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.pl){setP(S.plan,el.dataset.pl,el.value);local();clearTimeout(PLRT);PLRT=setTimeout(()=>{if(!$('v-plan').contains(document.activeElement)||!document.activeElement.matches('input,textarea,select'))render()},1500)}
+  else if(el.dataset&&el.dataset.thmap!==undefined){act(()=>{S.plan.subj[el.dataset.thmap]=el.value})}});
+document.addEventListener('pointerdown',e=>{const sh=$('sheet');if(!sh.hidden&&!e.target.closest('#sheet')&&!e.target.closest('[data-stone]'))sh.hidden=true},true);
 $('pform').onsubmit=e=>{e.preventDefault();const n=$('pn').value.trim(),real=$('preal').value.trim();if(!n||!real)return;act(()=>S.pills.push({id:uid(),n,real,r:+$('pr').value,eff:$('peff').value,a:$('pa').value,v:+$('pv').value||0,price:Math.max(1,+$('pprice').value||100),gacha:$('pg').checked}));$('pn').value='';$('preal').value='';toast('已加入丹方')};
 $('drawbtn').onclick=()=>{use('draw');const v=derive();if(!tickets(v).left)return;const it=rollAfx(),def=AFXM[it.def],[rn,rc]=RAR[def.r],c=$('dcin');
   c.classList.remove('flip','glow');void c.offsetWidth;c.style.setProperty('--rc',rc);c.classList.add('flip');c.innerHTML='？';$('drawbtn').disabled=true;
@@ -2386,8 +2707,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.dg){S.cfg.showDone=e.target.open;save()}},true);
 setupFolds();
 // routing
-const VIEWS=['home','today','focus','review','life','quest','wheel','gear','shop','ach','setup','guide'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';document.body.dataset.view=v;for(const o of document.querySelectorAll('.rw,.pop,.bt'))o.remove();POP=null;try{renderNav(v)}catch{}scrollTo(0,0);try{use('tab:'+v)}catch{}for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
+const VIEWS=['home','plan','today','focus','review','life','quest','wheel','gear','shop','ach','setup','guide'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';document.body.dataset.view=v;for(const o of document.querySelectorAll('.rw,.pop,.bt'))o.remove();POP=null;REVQ=[];try{renderNav(v)}catch{}scrollTo(0,0);try{use('tab:'+v)}catch{}for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
 addEventListener('hashchange',route);route();decorateHeads();setupTips();
 
 // persistence (on-device)
